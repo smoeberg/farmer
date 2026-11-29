@@ -59,5 +59,16 @@ jobs:
           codes = {awgs[0].get("anwendungsbereich")} | {a.get("auflage") for a in auf[:5]}
           for code in filter(None, codes):
               show(f"kode {code}", get("kode", kode=code), 3)
-          show("kodeliste_feldname", get("kodeliste_feldname"), 50)
+          for code in ("LH", "KH", "GH", "MH", "LA", "KA", "GL", "GK", "D", "T", "W", "SXX", "GX", "FX", "F", "G",
+                       "NW605", "NW606", "NW607", "NW607-1", "NW608", "NW609", "NW706", "NW701", "NT101",
+                       "NT102", "NT103", "NT108", "NT109", "BF"):
+              rows = [r for r in get("kode", kode=code) if r.get("sprache") == "DE"]
+              for r in rows:
+                  print(f"KODE {code} list={r['kodeliste']} sperre={r.get('sperre')}: {r['kodetext']}")
+          show("auflage_redu 60901211", get("auflage_redu", auflagenr=60901211), 10)
+          units = get("kode", kodeliste=25)
+          print("\nkodeliste 25 rows:", len(units))
+          for r in units:
+              if r.get("sprache") == "DE":
+                  print("U", r["kode"], "=", r["kodetext"])
           PY
