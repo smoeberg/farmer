@@ -88,7 +88,10 @@ class TestCropProtection(FarmCase):
         self.assertEqual(len(demo.use_ids), 2)
         use = demo.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-001")
         self.assertEqual(use.max_per_crop, 2)
-        self.assertEqual(use.max_dose(), (1.5, "l/ha"))
+        self.assertEqual(use.max_dose(), (1.5, "LH"))
+        self.assertEqual(self.env["farm.ppp.code"].text_for("LH", list_no=25), "l/ha")
+        self.assertEqual(self.env["farm.ppp.code"].text_for("FX"), "Freiland", "unblocked code wins")
+        self.assertEqual((use.max_per_crop, use.max_per_infestation, use.bbch_from, use.bbch_to), (2, 1, "13", "49"))
         self.assertEqual(sorted(use.crop_ids.mapped("crop_code")), ["APUGD", "XWURZ"])
         self.assertTrue(use.crop_ids.filtered(lambda c: c.crop_code == "APUGD").excluded)
         old = Product.search([("kennr", "=", "000002-00")])
@@ -285,7 +288,7 @@ class TestCropProtection(FarmCase):
 
     # ---------------------------------------------------------------- review fixes
     def _code(self, code, text):
-        self.env["farm.ppp.code"].create({"code": code, "list_no": 5, "lang": "DE", "text": text})
+        self.env["farm.ppp.code"].create({"code": code, "list_no": 4, "lang": "DE", "text": text})
 
     def test_area_of_use_against_production_system(self):
         """ANWENDUNGSBEREICH: a greenhouse-only use blocks on open-field beds and vice versa."""
@@ -382,8 +385,10 @@ class TestCropProtection(FarmCase):
     def test_sync_substances_conditions_partners(self):
         demo = self.fungicide.farm_ppp_product_id
         self.assertEqual(demo.substance_text, "Demostrobin 250 g/l")
-        self.assertEqual(sorted(demo.condition_ids.mapped("code")), ["NW605", "SF245-02"])
-        nw = demo.condition_ids.filtered(lambda c: c.code == "NW605")
+        self.assertEqual(sorted(demo.condition_ids.mapped("code")), ["NW262", "NW606", "SF245-02"])
+        self.assertFalse(demo.condition_ids.filtered(lambda c: c.code == "NW262").has_distance,
+                         "hazard statement, no distance")
+        nw = demo.condition_ids.filtered(lambda c: c.code == "NW606")
         self.assertEqual((nw.kind, nw.distance_m, nw.is_regulation), ("water", 10.0, True))
         self.assertEqual(nw.text, "Abstand zu Oberflächengewässern (Test)")
         self.assertEqual(nw.required_distance(None)[0], 10.0)
@@ -392,8 +397,6 @@ class TestCropProtection(FarmCase):
         use1 = demo.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-001")
         self.assertEqual(use1.partner_ids.partner_kennr, "000002-00")
         self.assertFalse(use1.partner_ids.required)
-        use2 = demo.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-002")
-        self.assertTrue(use2.partner_ids.required)
         # crop-specific condition only for its crop
         self.assertNotIn("WH951", use1.all_conditions("DAUCS").mapped("code"))
         self.assertIn("WH951", use1.all_conditions("APUGD").mapped("code"))
@@ -407,29 +410,61 @@ class TestCropProtection(FarmCase):
             "farm.ppp.condition.reduction")])
 
     def test_water_distance(self):
+        """NW606: 10 m without drift reduction, 5/5/1 m with 50/75/90 %. NW607-1 (use level):
+        only with drift-reducing equipment, 20/15/15 m."""
         bed = self.carrot_cycle.bed_id
         m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2)])
         m.action_ppp_check()
         self.assertEqual(set(self._msgs(m, "water_distance").mapped("level")), {"info"})   # no water nearby
-        bed.write({"farm_water_adjacent": True})
+        bed.write({"farm_water_adjacent": True, "farm_water_distance_m": 3})
+        self._assert_blocked(m, "water_distance")                     # no drift class: NW607-1 not allowed
+        msgs = self._msgs(m, "water_distance").filtered(lambda c: c.level == "block").mapped("message")
+        self.assertTrue(any("NW607-1" in x for x in msgs) and any("NW606" in x for x in msgs))
+        self.tractor.farm_drift_class = "75"                          # NW606 5 m, NW607-1 15 m
         m.action_ppp_check()
-        self.assertEqual(set(self._msgs(m, "water_distance").mapped("level")), {"warning"})  # distance unknown
-        bed.farm_water_distance_m = 3
-        self._assert_blocked(m, "water_distance")                     # 10 m needed
-        self.tractor.farm_drift_class = "75"
-        m.action_ppp_check()
-        self.assertIn("block", self._msgs(m, "water_distance").mapped("level"))   # 5 m needed, 3 kept
-        m.ppp_water_distance_m = 6                                    # untreated strip on this application
+        self.assertIn("block", self._msgs(m, "water_distance").mapped("level"))
+        m.ppp_water_distance_m = 16                                   # untreated strip on this application
         m.action_ppp_check()
         self.assertNotIn("block", self._msgs(m, "water_distance").mapped("level"))
         m.ppp_water_distance_m = 0
-        self.tractor.farm_drift_class = "90"                          # 1 m needed
+        self.tractor.farm_drift_class = "90"                          # NW606 1 m, NW607-1 still 15 m
+        m.action_ppp_check()
+        self.assertIn("block", self._msgs(m, "water_distance").mapped("level"))
+        bed.farm_water_distance_m = 15
         m.action_ppp_check()
         self.assertNotIn("block", self._msgs(m, "water_distance").mapped("level"))
         m.action_confirm()
         rec = m.ppp_application_ids
-        self.assertEqual((rec.water_distance_m, rec.drift_class), (3.0, "90"))
+        self.assertEqual((rec.water_distance_m, rec.drift_class), (15.0, "90"))
         self.assertEqual(rec.active_substances, "Demostrobin 250 g/l")
+
+    def test_reductions_parsed_from_text(self):
+        """Without auflage_redu rows the REDU_ABSTAND text is parsed ('*' = Landesrecht)."""
+        cond = self.env["farm.ppp.condition"].create({
+            "code": "NW607-1", "condition_nr": "999", "reducible": "50 % 20,75 % 15,90 % *"})
+        self.assertEqual(cond._reductions(), {50.0: 20.0, 75.0: 15.0, 90.0: None})
+        self.assertEqual(cond.required_distance(None)[0], None)
+        self.assertEqual(cond.required_distance("75")[0], 15.0)
+        distance, note = cond.required_distance("90")
+        self.assertEqual(distance, 15.0)
+        self.assertTrue(note)
+
+    def test_bbch_range(self):
+        m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2)])
+        m.line_ids.bbch_stage = "41"
+        m.action_ppp_check()
+        self.assertFalse(self._msgs(m, "bbch"))
+        m.line_ids.bbch_stage = "61"
+        m.action_ppp_check()
+        self.assertEqual(self._msgs(m, "bbch").mapped("level"), ["warning"])
+
+    def test_unit_codes(self):
+        """BVL delivers unit codes (list 25); LA = l/100 m2 = 100 l/ha."""
+        self.env["farm.ppp.code"].create({"code": "LA", "list_no": 25, "lang": "DE", "text": "l/100 m²"})
+        item = self._spray(self.carrot_cycle, self.fungicide, 1.5).input_ids
+        self.assertAlmostEqual(item._ppp_dose_in("LH"), 1.5)
+        self.assertAlmostEqual(item._ppp_dose_in("LA"), 0.015)
+        self.assertIsNone(item._ppp_dose_in("KH"))
 
     def test_tank_mix(self):
         m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2), (self.old_insecticide, 0.1)])
@@ -441,10 +476,14 @@ class TestCropProtection(FarmCase):
         m2.action_ppp_check()
         self.assertIn("warning", self._msgs(m2, "tank_mix").filtered(
             lambda c: c.product_id == self.fungicide).mapped("level"))          # 0.2 > 0.15 l/ha in the mix
-        # lettuce use requires partner 000003-00
+        # a use that prescribes a tank mix partner blocks without it
+        self.env["farm.ppp.code"].create({"code": "VM", "list_no": 82, "lang": "DE",
+                                          "text": "Tankmischung vorgeschrieben (Test)"})
+        use2 = self.fungicide.farm_ppp_product_id.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-002")
+        use2.write({"partner_ids": [(0, 0, {"partner_kennr": "000003-00", "mix_type": "VM"})]})
+        self.assertTrue(use2.partner_ids.required)
         m3 = self._spray_with(self.lettuce_cycle, [(self.fungicide, 0.8)])
-        m3.action_ppp_check()
-        self.assertIn("warning", self._msgs(m3, "tank_mix").mapped("level"))
+        self._assert_blocked(m3, "tank_mix")
 
     def test_dose_per_square_metre(self):
         """BVL dose in l/m2: 1.5 l/ha = 0.00015 l/m2 (was multiplied instead of divided)."""
@@ -454,7 +493,8 @@ class TestCropProtection(FarmCase):
         self.assertIsNone(item._ppp_dose_in("kg/ha"))
 
     def test_export_has_substances_and_distance(self):
-        self.carrot_cycle.bed_id.write({"farm_water_adjacent": True, "farm_water_distance_m": 12})
+        self.carrot_cycle.bed_id.write({"farm_water_adjacent": True, "farm_water_distance_m": 16})
+        self.tractor.farm_drift_class = "90"
         m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2)])
         m.action_confirm()
         wiz = self.env["farm.ppp.export"].create({"date_from": "2027-01-01", "date_to": "2027-12-31"})

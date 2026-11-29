@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:03+0000\n"
-"PO-Revision-Date: 2026-11-29 19:03+0000\n"
+"POT-Creation-Date: 2026-11-29 22:09+0000\n"
+"PO-Revision-Date: 2026-11-29 22:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -95,6 +95,14 @@ msgid "%s: below significant amounts; no fertilizer requirement needed yet."
 msgstr ""
 
 #. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%s: no approved P2O5 soil analysis in the last 6 years (§ 4 (4) DüV, fields "
+"of 1 ha or more)."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.actions.report,print_report_name:farm_nutrient.action_report_anlage5
 msgid "'Anlage5_DueV_%s' % object.year"
 msgstr ""
@@ -136,7 +144,7 @@ msgstr ""
 
 #. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__deadline
-msgid "31 March of the following year."
+msgid "31 March of the calendar year after the fertilizer year."
 msgstr ""
 
 #. module: farm_nutrient
@@ -587,6 +595,15 @@ msgid "Deduction given"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__p2o5_requirement_ha
+msgid ""
+"Default: removal with the expected harvest. On soils with high P supply "
+"(above 20 mg P2O5/100 g CAL, § 3 (6) DüV) at most the removal may be "
+"applied; on lower supply classes the requirement can be higher - enter it "
+"from the advisory recommendation."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__date
 msgid "Determined on"
 msgstr ""
@@ -641,6 +658,14 @@ msgid "DüV rule sets"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_res_company__farm_fertilizer_year_start
+msgid ""
+"Düngejahr (§ 2 DüV): calendar year by default; a farm may use another "
+"12-month period. Annual summary, significant amounts and the 170 kg limit "
+"follow this period."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__end_day
 msgid "End Day"
 msgstr ""
@@ -648,6 +673,12 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__end_month
 msgid "End Month"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "Enter the reason for reopening %s."
 msgstr ""
 
 #. module: farm_nutrient
@@ -803,6 +834,11 @@ msgid "Fertilizer type"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_res_company__farm_fertilizer_year_start
+msgid "Fertilizer year starts in month"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_res_company__farm_organic
 msgid ""
 "Fertilizers must be marked as permitted in organic production; others are "
@@ -892,6 +928,11 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__soil_p2o5
+msgid "From the latest approved soil sample of the bed/field."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__harvest_year
 msgid "Harvest Year"
 msgstr ""
@@ -905,6 +946,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__has_message
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid ""
+"High P supply (> 20 mg P2O5/100 g): at most the removal may be applied."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1300,6 +1348,12 @@ msgid "No fertilizer rule set (DüV) is valid on %s."
 msgstr ""
 
 #. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "No soil P2O5 analysis: the phosphate requirement is the removal only."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__exempt_greenhouse
 msgid "Not for greenhouses"
 msgstr ""
@@ -1354,6 +1408,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_nutrient/models/application.py:0
 msgid "Only a stock manager can override blocking fertilizer checks."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "Only a stock manager can reopen a final annual summary."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1449,6 +1509,11 @@ msgid "Override Reason"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__p_note
+msgid "P Note"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
 msgid "P2O5"
 msgstr ""
@@ -1524,6 +1589,16 @@ msgid "Per yield step (kg N/ha)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__period_end
+msgid "Period End"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__period_start
+msgid "Period Start"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_organic_permitted
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_organic_permitted
 msgid "Permitted in organic production"
@@ -1569,6 +1644,11 @@ msgid "Reason for later surcharge"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__reset_reason
+msgid "Reason for reopening"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
 msgid "Recalculate defaults"
 msgstr ""
@@ -1610,6 +1690,24 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__remaining_n_ha
 msgid "Remaining N (kg/ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid ""
+"Removal-based value; on lower supply classes the requirement may be higher."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "Reopened by %(u)s: %(r)s"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__reset_reason
+msgid "Required to reopen a final summary."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1673,6 +1771,11 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__significant_p
 msgid "Significant P (kg P2O5/ha/year)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__soil_p2o5
+msgid "Soil P2O5 (mg/100 g)"
 msgstr ""
 
 #. module: farm_nutrient

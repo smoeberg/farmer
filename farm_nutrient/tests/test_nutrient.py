@@ -193,7 +193,6 @@ class TestNutrient(FarmCase):
         measure.return_reason = "Falsches Beet"
         measure.action_return()
         self.assertEqual(measure.nutrient_application_ids.state, "reversed")
-        plan.invalidate_recordset(["applied_n_available_ha"])
         self.assertAlmostEqual(plan.applied_n_available_ha, 0)
 
     def test_11_organic_previous_year(self):
@@ -295,3 +294,35 @@ class TestNutrient(FarmCase):
         self.assertIn(b"016", html)
         self.assertIn(b"KAS 27", html)
         self.assertIn(b"Fertilizing (D", html)
+
+    def test_19_fertilizer_year(self):
+        """Düngejahr July-June: a record of March 2027 belongs to the year 2026."""
+        self.env.company.farm_fertilizer_year_start = "7"
+        self.assertEqual(self.env.company.farm_fertilizer_year(date(2027, 3, 1)),
+                         (date(2026, 7, 1), date(2027, 6, 30), 2026))
+        self._plan()
+        self._fert_measure(self.kas, 200, day=datetime(2027, 3, 1, 8)).action_confirm()
+        annual = self.env["farm.nutrient.annual"].create({"year": 2026})
+        self.assertEqual((annual.period_start, annual.period_end, annual.deadline),
+                         (date(2026, 7, 1), date(2027, 6, 30), date(2028, 3, 31)))
+        annual.action_compute()
+        self.assertAlmostEqual(annual.n_total_mineral, 21.6)
+
+    def test_20_reopen_needs_reason(self):
+        annual = self.env["farm.nutrient.annual"].create({"year": 2027})
+        annual.action_finalize()
+        with self.assertRaises(UserError):
+            annual.action_reset_draft()
+        annual.reset_reason = "Korrektur Gülleanalyse"
+        annual.action_reset_draft()
+        self.assertEqual(annual.state, "draft")
+        self.assertIn("Korrektur Gülleanalyse", annual.message_ids[:1].body)
+
+    def test_21_soil_p_analysis_every_6_years(self):
+        self._plan()
+        measure = self._fert_measure(self.slurry, 10)
+        self.assertEqual(self._levels(measure, "soil_p"), ["warning"])
+        self._sample(self.cycle.bed_id, [("p2o5", 18, "mg_100g")])
+        self.assertFalse(self._levels(measure, "soil_p"))
+        plan = self._plan(cycle=self.cycles[1], approve=False)
+        self.assertEqual(plan.soil_p2o5, 0.0, "the sample is on bed 016-1, not 016-2")

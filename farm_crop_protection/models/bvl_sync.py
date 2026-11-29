@@ -138,8 +138,13 @@ class FarmPppBvl(models.AbstractModel):
                 "purpose": v(row, "WIRKUNGSBEREICH"),
                 "crop_text": v(row, "KULTUR_ERL"),
                 "target_text": v(row, "SCHADORG_ERL"),
-                "max_per_crop": int(v(row, "ANWENDUNGEN_MAX_JE_KULTUR") or 0),
+                # live API (2026): ANWENDUNGEN_MAX_JE_VEGETATION and _ANZ_JE_BEFALL; _JE_KULTUR is not delivered
+                "max_per_crop": int(v(row, "ANWENDUNGEN_MAX_JE_KULTUR")
+                                    or v(row, "ANWENDUNGEN_MAX_JE_VEGETATION") or 0),
                 "max_per_season": int(v(row, "ANWENDUNGEN_MAX_JE_VEGETATION") or 0),
+                "max_per_infestation": int(v(row, "ANWENDUNGEN_ANZ_JE_BEFALL") or 0),
+                "bbch_from": (v(row, "STADIUM_KULTUR_VON") or "").strip() or False,
+                "bbch_to": (v(row, "STADIUM_KULTUR_BIS") or "").strip() or False,
                 "interval_from": float(v(row, "AW_ABSTAND_VON") or 0),
                 "interval_to": float(v(row, "AW_ABSTAND_BIS") or 0),
                 "interval_unit": v(row, "AW_ABSTAND_EINHEIT"),
@@ -159,7 +164,7 @@ class FarmPppBvl(models.AbstractModel):
                              for c in self._get("awg_kultur", awg_id=awg_id)],
                 "dose_ids": [(0, 0, {
                     "sequence": int(v(d, "SORTIER_NR") or 0),
-                    "condition": v(d, "AUFWANDBEDINGUNG"),
+                    "condition": (v(d, "AUFWANDBEDINGUNG") or "").strip() or False,
                     "max_amount": float(v(d, "M_AUFWAND") or 0),
                     "unit": v(d, "M_AUFWAND_EINHEIT"),
                     "water_from": float(v(d, "W_AUFWAND_VON") or 0),
@@ -215,7 +220,8 @@ class FarmPppBvl(models.AbstractModel):
         for code in codes:
             for row in self._get("kode", kode=code, sprache="DE"):
                 vals = {"code": code, "list_no": int(self._v(row, "KODELISTE") or 0),
-                        "lang": self._v(row, "SPRACHE") or "DE", "text": self._v(row, "KODETEXT")}
+                        "lang": self._v(row, "SPRACHE") or "DE", "text": self._v(row, "KODETEXT"),
+                        "blocked": self._v(row, "SPERRE") == "J"}
                 existing = Code.search([("code", "=", code), ("list_no", "=", vals["list_no"]),
                                         ("lang", "=", vals["lang"])], limit=1)
                 if existing:

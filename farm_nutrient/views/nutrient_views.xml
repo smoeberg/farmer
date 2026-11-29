@@ -86,7 +86,9 @@
                             <field name="n_reduced_ha" invisible="not nitrate_area"/>
                         </group>
                         <group string="Phosphate and status">
+                            <field name="soil_p2o5" readonly="state != 'draft'"/>
                             <field name="p2o5_requirement_ha" readonly="state != 'draft'"/>
+                            <field name="p_note" nolabel="1" colspan="2" class="text-muted"/>
                             <field name="p2o5_requirement_total"/>
                             <field name="applied_n_available_ha"/>
                             <field name="remaining_n_ha"/>
@@ -224,8 +226,11 @@
                         <group>
                             <field name="year" readonly="state != 'draft'"/>
                             <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
                             <field name="deadline"/>
                             <field name="rule_set_id"/>
+                            <field name="reset_reason" invisible="state != 'final'" groups="stock.group_stock_manager"/>
                             <field name="area_ha"/>
                             <field name="late_record_count"/>
                         </group>
@@ -445,6 +450,7 @@
                 <page string="Farm" name="farm">
                     <group>
                         <field name="farm_organic"/>
+                        <field name="farm_fertilizer_year_start"/>
                     </group>
                 </page>
             </xpath>

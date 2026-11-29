@@ -8,6 +8,10 @@ from collections import deque
 from odoo import api, fields, models
 
 
+# BVL code lists of the fields used here (endpoint kodeliste_feldname)
+CODE_LISTS = {"area": 4, "unit": 25, "technique": 27, "condition": 28, "interval": 29, "condition_code": 74,
+              "mix": 82}
+
 class FarmPppProduct(models.Model):
     _name = "farm.ppp.product"
     _description = "Plant protection product (BVL Mittel)"
@@ -58,11 +62,14 @@ class FarmPppUse(models.Model):
     purpose = fields.Char()                                                 # WIRKUNGSBEREICH
     crop_text = fields.Char("Crops (text)")                                 # KULTUR_ERL
     target_text = fields.Char("Targets (text)")                             # SCHADORG_ERL
-    max_per_crop = fields.Integer("Max. applications per crop")             # ANWENDUNGEN_MAX_JE_KULTUR
+    max_per_crop = fields.Integer("Max. applications per crop")             # ANWENDUNGEN_MAX_JE_KULTUR (if given)
     max_per_season = fields.Integer("Max. applications per season")         # ANWENDUNGEN_MAX_JE_VEGETATION
     interval_from = fields.Float("Min. interval")                           # AW_ABSTAND_VON
     interval_to = fields.Float("Max. interval")                             # AW_ABSTAND_BIS
-    interval_unit = fields.Char()                                           # AW_ABSTAND_EINHEIT
+    interval_unit = fields.Char()                                           # AW_ABSTAND_EINHEIT (list 29)
+    max_per_infestation = fields.Integer("Max. applications per infestation")  # ANWENDUNGEN_ANZ_JE_BEFALL
+    bbch_from = fields.Char("BBCH from")                                     # STADIUM_KULTUR_VON
+    bbch_to = fields.Char("BBCH to")                                         # STADIUM_KULTUR_BIS
     approval_end = fields.Date("Use approved until")                        # awg_zulassung.ZUL_ENDE
     crop_ids = fields.One2many("farm.ppp.use.crop", "use_id", "Crops")
     dose_ids = fields.One2many("farm.ppp.use.dose", "use_id", "Doses")
@@ -87,7 +94,7 @@ class FarmPppUse(models.Model):
         code = self.area_code if code is None else code
         if not code:
             return None
-        text = ("%s %s" % (code, self.env["farm.ppp.code"].text_for(code))).lower()
+        text = ("%s %s" % (code, self.env["farm.ppp.code"].text_for(code, list_no=CODE_LISTS["area"]))).lower()
         protected = any(k in text for k in ("gewächshaus", "gewaechshaus", "unter glas", "geschützt"))
         open_field = "freiland" in text
         if protected and not open_field:
@@ -225,12 +232,21 @@ class FarmPppCode(models.Model):
     list_no = fields.Integer("Code list")
     lang = fields.Char(default="DE")
     text = fields.Char()
+    blocked = fields.Boolean(help="SPERRE = J: code no longer used by BVL.")
 
     _code_unique = models.Constraint("UNIQUE(code, list_no, lang)", "Code exists.")
 
     @api.model
-    def text_for(self, code, lang="DE"):
-        rec = self.search([("code", "=", code), ("lang", "=", lang)], limit=1)
+    def text_for(self, code, lang="DE", list_no=None):
+        """Text of a BVL code. The same code exists in several code lists (FX =
+        'Freiland' in list 4, 'Frankreich' in list 3), so pass ``list_no`` where the
+        field's list is known (kodeliste_feldname); otherwise unblocked codes win."""
+        if not code:
+            return code
+        domain = [("code", "=", code), ("lang", "=", lang)]
+        if list_no:
+            domain.append(("list_no", "=", list_no))
+        rec = self.search(domain, order="blocked, list_no", limit=1)
         return rec.text or code
 
 

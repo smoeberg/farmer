@@ -72,7 +72,13 @@ class FarmNutrientPlan(models.Model):
     later_surcharge_ha = fields.Float("13 Later surcharge", tracking=True,
                                       help="§ 3 (3): only for later events (crop development, weather), with reason.")
     later_surcharge_reason = fields.Text("Reason for later surcharge", tracking=True)
-    p2o5_requirement_ha = fields.Float("P2O5 requirement (kg/ha)")
+    p2o5_requirement_ha = fields.Float(
+        "P2O5 requirement (kg/ha)",
+        help="Default: removal with the expected harvest. On soils with high P supply (above 20 mg "
+             "P2O5/100 g CAL, § 3 (6) DüV) at most the removal may be applied; on lower supply classes "
+             "the requirement can be higher - enter it from the advisory recommendation.")
+    soil_p2o5 = fields.Float("Soil P2O5 (mg/100 g)", help="From the latest approved soil sample of the bed/field.")
+    p_note = fields.Char(compute="_compute_p_note")
 
     # Results (Anlage 4 Tabelle 1) - depend only on the frozen inputs above.
     yield_diff_dt = fields.Float("5 Yield difference (dt/ha)", compute="_compute_requirement", store=True)
@@ -120,7 +126,9 @@ class FarmNutrientPlan(models.Model):
         humus, hunit = sample.value_of("humus") if sample else (None, None)
         previous = self._farm_previous_cycle(cycle)
         avg = self._farm_history_yield_dt(cycle) or value.yield_level_dt
+        p2o5, punit = sample.value_of("p2o5") if sample else (None, None)
         return {
+            "soil_p2o5": p2o5 if p2o5 is not None and punit == "mg_100g" else 0.0,
             "rule_set_id": rules.id,
             "crop_value_id": value.id,
             "area_ha": cycle.area_ha,
@@ -152,10 +160,10 @@ class FarmNutrientPlan(models.Model):
 
     @api.model
     def _farm_organic_prev(self, cycle):
-        year = cycle.harvest_year - 1
+        start, end = cycle.company_id.farm_fertilizer_year_bounds(cycle.harvest_year - 1)
         records = self.env["farm.nutrient.application"].search([
             ("bed_id", "=", cycle.bed_id.id), ("state", "=", "done"),
-            ("date", ">=", "%s-01-01" % year), ("date", "<=", "%s-12-31" % year),
+            ("date", ">=", start), ("date", "<=", end),
             ("fertilizer_kind", "in", list(ORGANIC_KINDS))])
         area = cycle.bed_id.area_ha
         return sum(records.mapped("n_total_kg")) / area if area else 0.0
@@ -232,6 +240,16 @@ class FarmNutrientPlan(models.Model):
             factor = 1 - rules.red_area_reduction_pct / 100.0 if rec.nitrate_area else 1.0
             rec.n_reduced_ha = rec.n_requirement_ha * factor
             rec.p2o5_requirement_total = rec.p2o5_requirement_ha * rec.area_ha
+
+    @api.depends("soil_p2o5", "p2o5_requirement_ha")
+    def _compute_p_note(self):
+        for rec in self:
+            if not rec.soil_p2o5:
+                rec.p_note = _("No soil P2O5 analysis: the phosphate requirement is the removal only.")
+            elif rec.soil_p2o5 > 20:
+                rec.p_note = _("High P supply (> 20 mg P2O5/100 g): at most the removal may be applied.")
+            else:
+                rec.p_note = _("Removal-based value; on lower supply classes the requirement may be higher.")
 
     def _compute_applied(self):
         for rec in self:

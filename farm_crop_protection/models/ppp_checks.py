@@ -10,15 +10,28 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 # BVL dose units (M_AUFWAND_EINHEIT) -> (uom xmlid, factor to that uom) per hectare.
+# The live API delivers codes of list 25 (LH = l/ha, KH = kg/ha, LA = l/100 m2 ...);
+# they are translated with the synced code texts, then looked up here.
 BVL_DOSE_UNITS = {
     "l/ha": ("uom.product_uom_litre", 1.0),
     "ml/ha": ("uom.product_uom_milliliter", 1.0),
     "kg/ha": ("uom.product_uom_kgm", 1.0),
     "g/ha": ("uom.product_uom_gram", 1.0),
+    "l/100m2": ("uom.product_uom_litre", 100.0),
+    "ml/100m2": ("uom.product_uom_milliliter", 100.0),
+    "kg/100m2": ("uom.product_uom_kgm", 100.0),
+    "g/100m2": ("uom.product_uom_gram", 100.0),
     "l/m2": ("uom.product_uom_litre", 10000.0),
-    "l/m²": ("uom.product_uom_litre", 10000.0),
+    "ml/m2": ("uom.product_uom_milliliter", 10000.0),
+    "kg/m2": ("uom.product_uom_kgm", 10000.0),
+    "g/m2": ("uom.product_uom_gram", 10000.0),
 }
 DAY_UNITS = {"t", "tag", "tage", "d", "day", "days", "tag(e)"}
+WEEK_UNITS = {"w", "woche", "wochen", "woche(n)", "week", "weeks"}
+
+
+def _unit_key(text):
+    return (text or "").strip().lower().replace(" ", "").replace("²", "2").replace("je100", "/100")
 
 
 def _uom_root(uom):
@@ -73,7 +86,10 @@ class FarmMeasureInput(models.Model):
         """Dose per ha of this input expressed in the BVL unit (e.g. 'l/ha', 'l/m2');
         None if the unit is unknown or not convertible."""
         self.ensure_one()
-        spec = BVL_DOSE_UNITS.get((bvl_unit or "").strip().lower().replace(" ", ""))
+        spec = BVL_DOSE_UNITS.get(_unit_key(bvl_unit))
+        if not spec and bvl_unit:
+            text = self.env["farm.ppp.code"].text_for(bvl_unit.strip(), list_no=25)
+            spec = BVL_DOSE_UNITS.get(_unit_key(text))
         if not spec:
             return None
         bvl_uom = self.env.ref(spec[0])
@@ -195,6 +211,10 @@ class FarmMeasure(models.Model):
                         p=ppp.name, c=eppo, s=dict(cycle.bed_id._fields["production_system"].selection).get(system),
                         a=", ".join(sorted({self.env["farm.ppp.code"].text_for(u.area_code) for u in uses})))))
                     continue
+                if fitting and unknown:
+                    results.append(dict(cbase, level="info", rule="area", message=_(
+                        "%(p)s: uses %(u)s with an unknown area of use were not considered.",
+                        p=ppp.name, u=", ".join(unknown.mapped("awg_id")))))
                 uses = fitting or unknown
                 use, dose_msg = self._ppp_pick_use(uses, item)
                 if dose_msg:
@@ -244,7 +264,7 @@ class FarmMeasure(models.Model):
             use, amount, unit, dose = max(checked, key=lambda c: c[1])
             return use, {"level": "block", "rule": "dose", "message": _(
                 "Dose %(d).3f %(u)s exceeds the permitted maximum %(m).3f %(u)s (%(a)s).",
-                d=dose, u=unit, m=amount, a=use.awg_id)}
+                d=dose, u=self.env["farm.ppp.code"].text_for(unit, list_no=25), m=amount, a=use.awg_id)}
         use = unknown[0]
         return use, {"level": "warning", "rule": "dose", "message": _(
             "Dose not checked automatically for %s (unit not comparable). Check the label.", use.awg_id)}
@@ -261,11 +281,14 @@ class FarmMeasure(models.Model):
                 p=ppp.name, n=len(previous) + 1, m=limit, c=cycle.name)})
         if previous and use.interval_from:
             unit = (use.interval_unit or "").strip().lower()
+            text = (self.env["farm.ppp.code"].text_for(use.interval_unit.strip(), list_no=29) or "").lower() \
+                if use.interval_unit else ""
+            days = use.interval_from * (7 if unit in WEEK_UNITS or text in WEEK_UNITS else 1)
             gap = (day - previous[0].date).days
-            if unit in DAY_UNITS and gap < use.interval_from:
+            if (unit in DAY_UNITS | WEEK_UNITS or text in DAY_UNITS | WEEK_UNITS) and gap < days:
                 out.append({"level": "warning", "rule": "interval", "message": _(
                     "Only %(g)s days since the last application of %(p)s; minimum interval %(m)s days.",
-                    g=gap, p=ppp.name, m=int(use.interval_from))})
+                    g=gap, p=ppp.name, m=int(days))})
         return out
 
     # ------------------------------------------------------------------ confirm

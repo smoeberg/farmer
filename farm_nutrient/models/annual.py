@@ -21,7 +21,11 @@ class FarmNutrientAnnual(models.Model):
     name = fields.Char(compute="_compute_name", store=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company)
     year = fields.Integer(required=True, default=lambda self: fields.Date.context_today(self).year - 1)
-    deadline = fields.Date(compute="_compute_name", store=True, help="31 March of the following year.")
+    deadline = fields.Date(compute="_compute_name", store=True,
+                           help="31 March of the calendar year after the fertilizer year.")
+    period_start = fields.Date(compute="_compute_name", store=True)
+    period_end = fields.Date(compute="_compute_name", store=True)
+    reset_reason = fields.Text("Reason for reopening", help="Required to reopen a final summary.")
     state = fields.Selection([("draft", "Draft"), ("final", "Final")], default="draft", required=True,
                              tracking=True)
     rule_set_id = fields.Many2one("farm.nutrient.rule.set", readonly=True)
@@ -47,11 +51,16 @@ class FarmNutrientAnnual(models.Model):
 
     _year_uniq = models.Constraint("unique(company_id, year)", "There is already a summary for this year.")
 
-    @api.depends("year")
+    @api.depends("year", "company_id.farm_fertilizer_year_start")
     def _compute_name(self):
         for rec in self:
             rec.name = _("Anlage 5 DüV %s", rec.year)
-            rec.deadline = date(rec.year + 1, 3, 31) if rec.year else False
+            if not rec.year:
+                rec.deadline = rec.period_start = rec.period_end = False
+                continue
+            start, end = rec.company_id.farm_fertilizer_year_bounds(rec.year)
+            rec.period_start, rec.period_end = start, end
+            rec.deadline = date(end.year + 1, 3, 31)
 
     def action_compute(self):
         for rec in self:
@@ -63,7 +72,7 @@ class FarmNutrientAnnual(models.Model):
 
     def _compute_totals(self):
         self.ensure_one()
-        start, end = date(self.year, 1, 1), date(self.year, 12, 31)
+        start, end = self.company_id.farm_fertilizer_year_bounds(self.year)
         rules = self.env["farm.nutrient.rule.set"]._for_date(end)
         plans = self.env["farm.nutrient.plan"].search([
             ("company_id", "=", self.company_id.id), ("state", "=", "approved"),
@@ -127,7 +136,14 @@ class FarmNutrientAnnual(models.Model):
         return True
 
     def action_reset_draft(self):
-        self.write({"state": "draft"})
+        """Reopening a final summary needs a stock manager and a reason, kept in the chatter."""
+        if not self.env.user.has_group("stock.group_stock_manager"):
+            raise UserError(_("Only a stock manager can reopen a final annual summary."))
+        for rec in self.filtered(lambda r: r.state == "final"):
+            if not (rec.reset_reason or "").strip():
+                raise UserError(_("Enter the reason for reopening %s.", rec.name))
+            rec.message_post(body=_("Reopened by %(u)s: %(r)s", u=self.env.user.name, r=rec.reset_reason))
+            rec.write({"state": "draft", "reset_reason": False})
         return True
 
     # ------------------------------------------------------------------ export
@@ -163,7 +179,7 @@ class FarmNutrientAnnual(models.Model):
         self.ensure_one()
         records = self.env["farm.nutrient.application"].search([
             ("company_id", "=", self.company_id.id),
-            ("date", ">=", date(self.year, 1, 1)), ("date", "<=", date(self.year, 12, 31))], order="date, id")
+            ("date", ">=", self.period_start), ("date", "<=", self.period_end)], order="date, id")
         buf = io.StringIO()
         writer = csv.writer(buf, delimiter=";")
         writer.writerow([c[0] for c in self.RECORD_COLUMNS])

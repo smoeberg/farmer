@@ -53,8 +53,8 @@ class FarmMeasure(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            if vals.get("name", _("New")) == _("New"):
-                vals["name"] = self.env["ir.sequence"].next_by_code("farm.measure") or _("New")
+            if not vals.get("name") or vals["name"] in ("New", "/", _("New")):
+                vals["name"] = self.env["ir.sequence"].next_by_code("farm.measure") or "/"
         return super().create(vals_list)
 
     @api.depends("line_ids.area_ha")

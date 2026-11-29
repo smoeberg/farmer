@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:56+0000\n"
-"PO-Revision-Date: 2026-11-29 20:56+0000\n"
+"POT-Creation-Date: 2026-11-29 22:09+0000\n"
+"PO-Revision-Date: 2026-11-29 22:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -81,15 +81,15 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_crop_protection/models/bvl_conditions.py:0
 msgid ""
-"%(p)s: %(c)s requires %(d)g m to surface water; %(b)s does not border water."
+"%(p)s: %(c)s requires %(d)g m to surface water; the distance kept on %(b)s "
+"is not recorded."
 msgstr ""
 
 #. module: farm_crop_protection
 #. odoo-python
 #: code:addons/farm_crop_protection/models/bvl_conditions.py:0
 msgid ""
-"%(p)s: %(c)s requires %(d)g m to surface water; the distance kept on %(b)s "
-"is not recorded."
+"%(p)s: %(c)s sets distances to surface water; %(b)s does not border water."
 msgstr ""
 
 #. module: farm_crop_protection
@@ -112,9 +112,24 @@ msgstr ""
 
 #. module: farm_crop_protection
 #. odoo-python
+#: code:addons/farm_crop_protection/models/bvl_conditions.py:0
+msgid ""
+"%(p)s: BBCH %(s)s is outside the approved stages %(f)s-%(t)s of use %(u)s."
+msgstr ""
+
+#. module: farm_crop_protection
+#. odoo-python
 #: code:addons/farm_crop_protection/models/ppp_checks.py:0
 msgid ""
 "%(p)s: application %(n)s exceeds the maximum of %(m)s per crop on %(c)s."
+msgstr ""
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/bvl_conditions.py:0
+msgid ""
+"%(p)s: next to surface water %(c)s only with drift-reducing equipment of "
+"class %(k)s (equipment used: %(e)s)."
 msgstr ""
 
 #. module: farm_crop_protection
@@ -132,7 +147,20 @@ msgstr ""
 #. module: farm_crop_protection
 #. odoo-python
 #: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "%(p)s: uses %(u)s with an unknown area of use were not considered."
+msgstr ""
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
 msgid "%s has no plant protection certificate (Sachkundenachweis)."
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_condition__has_distance
+msgid ""
+"A distance applies: ABSTAND (without drift-reducing equipment) or reduced "
+"distances per drift class (REDU_ABSTAND / auflage_redu)."
 msgstr ""
 
 #. module: farm_crop_protection
@@ -275,6 +303,16 @@ msgid "BBCH"
 msgstr ""
 
 #. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__bbch_from
+msgid "BBCH from"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__bbch_to
+msgid "BBCH to"
+msgstr ""
+
+#. module: farm_crop_protection
 #: model:ir.model,name:farm_crop_protection.model_farm_ppp_bvl
 msgid "BVL PSM-DB client"
 msgstr ""
@@ -319,6 +357,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__bed_id
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "Bed"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__blocked
+msgid "Blocked"
 msgstr ""
 
 #. module: farm_crop_protection
@@ -825,6 +868,11 @@ msgid "Harvest from"
 msgstr ""
 
 #. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_condition__has_distance
+msgid "Has Distance"
+msgstr ""
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_bed__id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_field_passport__id
@@ -986,6 +1034,11 @@ msgstr ""
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__max_per_crop
 msgid "Max. applications per crop"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__max_per_infestation
+msgid "Max. applications per infestation"
 msgstr ""
 
 #. module: farm_crop_protection
@@ -1324,6 +1377,11 @@ msgid "Rule"
 msgstr ""
 
 #. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_code__blocked
+msgid "SPERRE = J: code no longer used by BVL."
+msgstr ""
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,help:farm_crop_protection.field_hr_employee__farm_sachkunde_number
 msgid "Sachkundenachweis Pflanzenschutz"
 msgstr ""
@@ -1530,7 +1588,8 @@ msgstr ""
 #. module: farm_crop_protection
 #. odoo-python
 #: code:addons/farm_crop_protection/models/bvl_conditions.py:0
-msgid "reduced distance '%(v)s' for %(c)s %% equipment (Landesrecht / label)"
+msgid ""
+"reduced distance for %(c)g %% equipment is set by Landesrecht (label: '*')"
 msgstr ""
 
 #. module: farm_crop_protection

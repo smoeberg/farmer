@@ -35,11 +35,11 @@ odoo-bin -d farm_test --addons-path=<odoo>/addons,<repo> \
   --test-tags /farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi --stop-after-init
 ```
 
-76 tests, 0 fejl på friske Odoo 20.0 Community-databaser (alle moduler; `l10n_de` + `de_DE`; `farm_core` alene: 29). `.github/workflows/tests.yml` kører de samme tre kombinationer på GitHub ved hvert push og ugentligt mod den nyeste Odoo 20.0, så ændringer i de hooks, modulerne bygger på (`_get_analytic_distribution`, `_get_valid_moves_domain`, timesheet-forbehandling), opdages.
+85 tests, 0 fejl på friske Odoo 20.0 Community-databaser (alle moduler: 82; `l10n_de` + `de_DE`; `farm_core` alene: 29; demogården: 3). `.github/workflows/tests.yml` kører de samme tre kombinationer på GitHub ved hvert push og ugentligt mod den nyeste Odoo 20.0, så ændringer i de hooks, modulerne bygger på (`_get_analytic_distribution`, `_get_valid_moves_domain`, timesheet-forbehandling), opdages.
 
 ## Åbne punkter før produktion
 
-1. Første rigtige synkronisering mod BVL-API'et, inkl. dosisenheder, koderne for anvendelsesområde, pålægskoder (NW/NT), reducerede afstande og blandingstyper.
+1. BVL-API'et er nu afprøvet live fra CI (se `docs/bvl-live-2026-11.md`); feltnavne, enhedskoder og afstande er rettet efter de rigtige data. Tilbage: en synk med kundens egne midler og en stikprøve mod etiketterne, især tankblandingstyper.
 2. DüV-tabelværdier stikprøvekontrolleres mod originalteksten; delstatsregler lægges ind som eget regelsæt.
 3. Optegnelser (plantebeskyttelse og gødskning) og eksportformater valideres af Landwirtschaftskammer.
 4. Mobilbrug af hurtigregistreringen afprøves i marken; offline er ikke understøttet.

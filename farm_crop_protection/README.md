@@ -41,10 +41,22 @@ Blokerende kontroller kan kun tilsidesættes af en **lagerchef** (`stock.group_s
 
 **Andet:** Sachkundenachweis (nr. + gyldig til) på medarbejderen. BBCH pr. dyrkningsforløb og skadegører pr. middel på Maßnahmen. Hurtigregistreringen har felterne skadegører og BBCH og sætter automatisk typen *Pflanzenschutz*, når der vælges et plantebeskyttelsesmiddel. Produktformularen viser koblingen til BVL-midlet.
 
+## Afprøvet mod det rigtige BVL-API (29.11.2026)
+
+GitHub Actions kan nå `psm-api.bvl.bund.de`. Docker-smoketesten synkroniserer et rigtigt middel, og workflowet *BVL API probe* viser de rå svar. Det rettede modulet på disse punkter (detaljer i `docs/bvl-live-2026-11.md`):
+
+- **Enheder er koder** (kodeliste 25): `LH` = l/ha, `KH` = kg/ha, `GH` = g/ha, `LA` = l/100 m², `GL` = g/l; intervalenhed `D` = dage (kodeliste 29). Dosiskontrollen slog tidligere aldrig til med live-data; nu oversættes koderne.
+- **Samme kode i flere kodelister** (`FX` = "Freiland" i liste 4, "Frankreich" i liste 3): opslag sker pr. kodeliste, spærrede koder (`SPERRE = J`) bruges ikke.
+- **Maks. anvendelser** står i `anwendungen_max_je_vegetation` (og `anwendungen_anz_je_befall`); `…_je_kultur` leveres ikke.
+- **Aktivstofindhold** står i `gehalt_rein_grundstruktur`, når `gehalt_rein` er 0.
+- **Afstand til vand:** `abstand` er ofte tom; afstanden pr. abdriftsklasse står i `auflage_redu` ("50 %" / " 20") og i `redu_abstand` som tekst ("50 % 20,75 % 15,90 % 15"). Tom `abstand` med reducerede afstande betyder: kun med abdriftmindernde udstyr – det blokerer nu uden udstyrsklasse.
+- **BBCH-interval** pr. anvendelse (`stadium_kultur_von/bis`) kontrolleres nu mod bedets BBCH (advarsel).
+- **Påkrævet tankblandingspartner** blokerer nu (med override som de øvrige blokeringer).
+
 ## Før produktion: skal afklares
 
-1. **Første rigtige synkronisering mod BVL-API'et.** Feltnavnene er taget fra BVL's OpenAPI-spec (bundesAPI/pflanzenschutzmittelzulassung-api). ORDS kan returnere nøgler med små bogstaver. Modulet læser begge varianter, men det er ikke afprøvet mod live-data.
-2. **Dosisenheder:** BVL's faktiske værdier i `M_AUFWAND_EINHEIT` skal sammenlignes med tabellen `BVL_DOSE_UNITS`. Ukendte enheder giver en advarsel, ikke en blokering.
+1. **Synk med kundens egne midler** og stikprøve mod etiketterne (live-API'et er afprøvet med andre midler).
+2. **Dosisenheder:** de almindelige arealenheder er kortlagt; sjældne enheder (pr. plante, pr. m³, pr. 100 l) giver en advarsel, ikke en blokering.
 3. **Anvendelsesområde (`ANWENDUNGSBEREICH`)** kontrolleres nu mod bedets dyrkningsform ud fra BVL's kodetekst (Freiland / Gewächshaus): forkert område blokerer, ukendt kode giver en advarsel, folietunnel blokerer aldrig (etiketten afgør). Kodeteksterne skal bekræftes ved første live-synk.
 4. **Intervalenhed:** Mindsteintervallet kontrolleres kun, når enheden er dage (`T`/`Tag`).
 5. **Optegnelsernes indhold og eksportformat** skal bekræftes af Landwirtschaftskammer eller en rådgiver ud fra VO (EU) 2023/564 og den tyske gennemførelse. Formatet for den maskinlæsbare levering er ikke fastlagt her.

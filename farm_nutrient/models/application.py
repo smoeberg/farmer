@@ -46,6 +46,19 @@ class FarmNutrientApplication(models.Model):
     state = fields.Selection([("done", "Done"), ("reversed", "Reversed")], default="done", required=True,
                              readonly=True, index=True)
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        res = super().create(vals_list)
+        self.env["farm.nutrient.plan"].invalidate_model(
+            ["applied_n_available_ha", "applied_p2o5_ha", "remaining_n_ha"])
+        return res
+
+    def write(self, vals):
+        res = super().write(vals)
+        self.env["farm.nutrient.plan"].invalidate_model(
+            ["applied_n_available_ha", "applied_p2o5_ha", "remaining_n_ha"])
+        return res
+
     @api.model
     def _create_for_measure(self, measure):
         day = fields.Date.to_date(measure.date_start)
@@ -194,12 +207,22 @@ class FarmMeasure(models.Model):
                                     "harvest of the last main crop (vegetables: N allowed until 1 Dec).",
                                     cycle.name)})
             # cumulative values on the bed in the calendar year (significant amounts)
+            fy_start, fy_end, _fy = self.company_id.farm_fertilizer_year(day)
             year_records = Record.search([
                 ("bed_id", "=", bed.id), ("state", "=", "done"), ("measure_id", "!=", self.id),
-                ("date", ">=", "%s-01-01" % day.year), ("date", "<=", "%s-12-31" % day.year)])
+                ("date", ">=", fy_start), ("date", "<=", fy_end)])
             bed_area = bed.area_ha or area or 1.0
             year_n_ha = (sum(year_records.mapped("n_total_kg")) + this["n_total"]) / bed_area
             year_p_ha = (sum(year_records.mapped("p2o5_kg")) + this["p2o5"]) / bed_area
+            if this["p2o5"] > 0 and (bed.field_id.area_ha or 0) >= 1.0:
+                since = day.replace(year=day.year - 6)
+                has_p = self.env["farm.soil.sample.result"].search_count([
+                    ("analyte", "=", "p2o5"), ("sample_id.state", "=", "approved"),
+                    ("sample_id.field_id", "=", bed.field_id.id), ("sample_id.sample_date", ">=", since)])
+                if not has_p:
+                    out.append({"level": "warning", "rule": "soil_p", "crop_cycle_id": cycle.id, "message": _(
+                        "%s: no approved P2O5 soil analysis in the last 6 years (§ 4 (4) DüV, fields of 1 ha "
+                        "or more).", bed.field_id.display_name)})
             plan = cycle.nutrient_plan_id
             if not plan:
                 if year_n_ha > rules.significant_n + 1e-6 or year_p_ha > rules.significant_p + 1e-6:
@@ -247,7 +270,8 @@ class FarmMeasure(models.Model):
         records = self.env["farm.nutrient.application"].search([
             ("company_id", "=", self.company_id.id), ("state", "=", "done"), ("is_organic", "=", True),
             ("measure_id", "!=", self.id),
-            ("date", ">=", "%s-01-01" % day.year), ("date", "<=", "%s-12-31" % day.year)])
+            ("date", ">=", self.company_id.farm_fertilizer_year(day)[0]),
+            ("date", "<=", self.company_id.farm_fertilizer_year(day)[1])])
         farm_area = sum(self.env["farm.field"].search([("company_id", "=", self.company_id.id)]).mapped("area_ha"))
         if not farm_area:
             return []

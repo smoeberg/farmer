@@ -9,6 +9,8 @@ import re
 
 from odoo import _, api, fields, models
 
+from .bvl_data import CODE_LISTS
+
 DRIFT_CLASSES = [("50", "50 %"), ("75", "75 %"), ("90", "90 %"), ("95", "95 %"), ("99", "99 %")]
 REQUIRED_MIX_WORDS = ("vorgeschrieben", "zwingend", "notwendig", "obligator", "nur in mischung", "pflicht")
 
@@ -50,8 +52,10 @@ class FarmPppProductSubstance(models.Model):
 
     @api.depends("substance_id.name", "content", "unit")
     def _compute_display(self):
+        Code = self.env["farm.ppp.code"]
         for rec in self:
-            amount = ("%g %s" % (rec.content, rec.unit or "")).strip() if rec.content else ""
+            unit = Code.text_for(rec.unit, list_no=CODE_LISTS["unit"]) if rec.unit else ""
+            amount = ("%g %s" % (rec.content, unit)).strip() if rec.content else ""
             rec.display = ("%s %s" % (rec.substance_id.name or "", amount)).strip()
 
 
@@ -76,35 +80,55 @@ class FarmPppCondition(models.Model):
     kind = fields.Selection([("water", "Distance to surface water"), ("terrestrial", "Distance to field margins"),
                              ("other", "Other")], compute="_compute_kind", store=True)
 
-    @api.depends("code")
+    has_distance = fields.Boolean(compute="_compute_kind", store=True,
+                                  help="A distance applies: ABSTAND (without drift-reducing equipment) or "
+                                       "reduced distances per drift class (REDU_ABSTAND / auflage_redu).")
+
+    @api.depends("code", "distance_m", "reducible")
     def _compute_kind(self):
         for rec in self:
             code = (rec.code or "").upper()
             rec.kind = "water" if code.startswith("NW") else "terrestrial" if code.startswith("NT") else "other"
+            rec.has_distance = bool(rec.distance_m) or (rec.reducible or "").strip().upper() not in ("", "N")
 
     def _compute_text(self):
         Code = self.env["farm.ppp.code"]
         for rec in self:
-            rec.text = Code.text_for(rec.code)
+            rec.text = Code.text_for(rec.code, list_no=CODE_LISTS["condition_code"])
+
+    def _reductions(self):
+        """{drift class: reduced distance or None ('*' = Landesrecht)} from auflage_redu,
+        or parsed from REDU_ABSTAND ('50 % 20,75 % 15,90 % 15')."""
+        self.ensure_one()
+        out = {}
+        for row in self.env["farm.ppp.condition.reduction"].search([("condition_nr", "=", self.condition_nr)]):
+            category = _num(row.category)
+            if category is not None:
+                out[category] = _num(row.reduced)
+        if not out and self.reducible:
+            # entries are separated by commas that are followed by the next class ("20,75 % 15")
+            for part in re.split(r",(?=\s*\d+\s*%)", self.reducible):
+                match = re.match(r"\s*(\d+)\s*%\s*(\*|\d+(?:[.,]\d+)?)", part)
+                if match:
+                    out[float(match.group(1))] = _num(match.group(2))
+        return out
 
     def required_distance(self, drift_class):
         """Distance (m) that applies with equipment of ``drift_class`` (None = no
-        drift-reducing equipment). Returns (metres or None if not determinable, note)."""
+        drift-reducing equipment). Returns (metres, note); metres is None if the
+        application is not allowed without drift-reducing equipment of a listed class."""
         self.ensure_one()
+        base = self.distance_m or None
         if not drift_class:
-            return self.distance_m, ""
-        best, note = self.distance_m, ""
-        rows = self.env["farm.ppp.condition.reduction"].search([("condition_nr", "=", self.condition_nr)])
-        for row in rows:
-            category = _num(row.category)
-            if category is None or category > float(drift_class):
+            return base, ""
+        best, note = base, ""
+        for category, value in sorted(self._reductions().items()):
+            if category > float(drift_class):
                 continue
-            value = _num(row.reduced)
             if value is None:
-                note = _("reduced distance '%(v)s' for %(c)s %% equipment (Landesrecht / label)",
-                         v=row.reduced, c=row.category)
+                note = _("reduced distance for %(c)g %% equipment is set by Landesrecht (label: '*')", c=category)
                 continue
-            if value < best:
+            if best is None or value < best:
                 best = value
         return best, note
 
@@ -135,7 +159,7 @@ class FarmPppUsePartner(models.Model):
     def _compute_mix_text(self):
         Code = self.env["farm.ppp.code"]
         for rec in self:
-            rec.mix_text = Code.text_for(rec.mix_type) if rec.mix_type else ""
+            rec.mix_text = Code.text_for(rec.mix_type, list_no=CODE_LISTS["mix"]) if rec.mix_type else ""
             rec.required = any(w in (rec.mix_text or "").lower() for w in REQUIRED_MIX_WORDS)
 
 
@@ -220,8 +244,12 @@ class FarmPppBvl(models.AbstractModel):
                 substance.write(svals)
             else:
                 substance = Substance.create(dict({"name": wirknr}, **svals))
+            # live API: GEHALT_REIN is often 0, the content is in GEHALT_REIN_GRUNDSTRUKTUR
+            content = float(v(row, "GEHALT_REIN") or 0) or float(v(row, "GEHALT_REIN_GRUNDSTRUKTUR") or 0)
             lines.append((0, 0, {"substance_id": substance.id, "variant": v(row, "WIRKVAR"),
-                                 "content": float(v(row, "GEHALT_REIN") or 0), "unit": v(row, "GEHALT_EINHEIT")}))
+                                 "content": content, "unit": v(row, "GEHALT_EINHEIT")}))
+            if v(row, "GEHALT_EINHEIT"):
+                codes.add(v(row, "GEHALT_EINHEIT"))
         product.write({"substance_ids": lines})
         # conditions on the product and on each use
         product.condition_ids.unlink()
@@ -245,6 +273,10 @@ class FarmPppBvl(models.AbstractModel):
                 "condition_ids": [(0, 0, vals) for vals in self._condition_vals(use.awg_id, codes)],
                 "partner_ids": [(0, 0, vals) for vals in partners.values()],
             })
+        for use in product.use_ids:
+            codes.update(filter(None, [use.area_code, use.interval_unit, use.technique]))
+            codes.update(filter(None, use.dose_ids.mapped("unit") + use.wait_ids.mapped("area_code")
+                                + use.partner_ids.mapped("unit")))
         self._sync_codes(codes)
         return True
 
@@ -319,14 +351,22 @@ class FarmMeasure(models.Model):
         others = []
         for cond in use.all_conditions(cycle.eppo_code):
             label = "%s (%s)" % (cond.code, cond.text) if cond.text and cond.text != cond.code else cond.code
-            if cond.kind == "water" and cond.distance_m:
+            if cond.kind == "water" and cond.has_distance:
                 if not bed.farm_water_adjacent:
                     out.append(dict(base, level="info", rule="water_distance", message=_(
-                        "%(p)s: %(c)s requires %(d)g m to surface water; %(b)s does not border water.",
-                        p=name, c=label, d=cond.distance_m, b=bed.name)))
+                        "%(p)s: %(c)s sets distances to surface water; %(b)s does not border water.",
+                        p=name, c=label, b=bed.name)))
                     continue
                 required, note = cond.required_distance(drift)
                 kept = max(bed.farm_water_distance_m or 0.0, self.ppp_water_distance_m or 0.0)
+                if required is None:
+                    classes = sorted(c for c, v in cond._reductions().items())
+                    out.append(dict(base, level="block" if not note else "warning", rule="water_distance",
+                                    message=note and _("%(p)s: %(n)s.", p=name, n=note) or _(
+                        "%(p)s: next to surface water %(c)s only with drift-reducing equipment of class %(k)s "
+                        "(equipment used: %(e)s).", p=name, c=label,
+                        k=", ".join("%g %%" % c for c in classes) or "-", e=drift and ("%s %%" % drift) or "-")))
+                    continue
                 if not kept:
                     out.append(dict(base, level="warning", rule="water_distance", message=_(
                         "%(p)s: %(c)s requires %(d)g m to surface water; the distance kept on %(b)s is not "
@@ -350,6 +390,13 @@ class FarmMeasure(models.Model):
         if others:
             out.append(dict(base, level="info", rule="conditions", message=_(
                 "%(p)s: observe conditions of use %(l)s.", p=name, l="; ".join(sorted(set(others))))))
+        # BBCH stage of the crop within the approved range of the use
+        stage = self.line_ids.filtered(lambda l: l.crop_cycle_id == cycle)[:1].bbch_stage
+        lo, hi, st = _num(use.bbch_from), _num(use.bbch_to), _num(stage)
+        if st is not None and ((lo is not None and st < lo) or (hi is not None and st > hi)):
+            out.append(dict(base, level="warning", rule="bbch", message=_(
+                "%(p)s: BBCH %(s)s is outside the approved stages %(f)s-%(t)s of use %(u)s.",
+                p=name, s=stage, f=use.bbch_from or "", t=use.bbch_to or "", u=use.awg_id)))
         return out
 
     def _ppp_mix_checks(self, item, use, other_items, base):
@@ -359,7 +406,7 @@ class FarmMeasure(models.Model):
         present = {i.product_id.farm_ppp_approval_number: i for i in other_items}
         for kennr, partner in partners.items():
             if partner.required and kennr not in present:
-                out.append(dict(base, level="warning", rule="tank_mix", message=_(
+                out.append(dict(base, level="block", rule="tank_mix", message=_(
                     "%(p)s: use %(u)s requires the tank mix partner %(k)s (%(t)s).",
                     p=name, u=use.awg_id, k=kennr, t=partner.mix_text)))
         for kennr, other in present.items():
