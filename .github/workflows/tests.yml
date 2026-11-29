@@ -26,12 +26,19 @@ jobs:
         include:
           - name: all-modules
             modules: farm_core,farm_crop_protection,farm_nutrient,farm_bi
+            tags: /farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi
             extra: ""
           - name: farm-core-only
             modules: farm_core
+            tags: /farm_core
             extra: ""
           - name: german-localisation
             modules: l10n_de,farm_core,farm_crop_protection,farm_nutrient,farm_bi
+            tags: /farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi
+            extra: "--load-language=de_DE"
+          - name: demo-farm
+            modules: l10n_de,farm_demo
+            tags: /farm_demo
             extra: "--load-language=de_DE"
     name: ${{ matrix.name }}
     steps:
@@ -64,9 +71,41 @@ jobs:
             --db_host=localhost --db_user=odoo --db_password=odoo \
             -d test_${{ matrix.name }} \
             -i ${{ matrix.modules }} ${{ matrix.extra }} \
-            --test-tags=/farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi \
+            --test-tags=${{ matrix.tags }} \
             --stop-after-init --log-level=test 2>&1 | tee test.log
           if grep -E "(ERROR|CRITICAL) .*(odoo\.(tests|modules|addons)|FAIL)" test.log; then
             echo "::error::Test failures"; exit 1
           fi
           grep -E "tests? when loading database" test.log
+
+  docker:
+    name: docker-compose-smoke
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build
+      - name: Wait for Odoo (database setup incl. demo farm)
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fs -o /dev/null http://localhost:8069/web/login; then echo "up after $((i*10))s"; exit 0; fi
+            sleep 10
+          done
+          docker compose logs odoo | tail -100; exit 1
+      - name: Check modules, demo data and login
+        run: |
+          n=$(docker compose exec -T db psql -U odoo -d farm -tAc \
+            "SELECT count(*) FROM ir_module_module WHERE name LIKE 'farm%' AND state = 'installed'")
+          echo "installed farm modules: $n"; test "$n" -eq 5
+          c=$(docker compose exec -T db psql -U odoo -d farm -tAc "SELECT count(*) FROM farm_report_cycle")
+          echo "crop cycles in BI: $c"; test "$c" -ge 6
+          curl -fs -X POST -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","params":{"db":"farm","login":"admin","password":"admin"}}' \
+            http://localhost:8069/web/session/authenticate | grep -q '"uid": *[0-9]'
+          if docker compose logs odoo | grep -E " (ERROR|CRITICAL) "; then exit 1; fi
+      - name: Logs
+        if: always()
+        run: docker compose logs odoo | tail -50
+      - name: Stop
+        if: always()
+        run: docker compose down -v

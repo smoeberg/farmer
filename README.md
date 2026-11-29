@@ -10,6 +10,7 @@ Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 | `farm_crop_protection/` | Farm Crop Protection (20.0.1.2.0) | BVL PSM-DB-synk med aktivstoffer, pålæg og tankblandingspartnere; kontrol af godkendelse, anvendelsesområde, dosis, antal, interval, Sachkunde, afstand til vand (med abdriftsklasse) og tankblanding før bogføring; karenstid der blokerer høst; optegnelser efter EU 2023/564, CSV/JSON-eksport |
 | `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.0.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170 kg, 14-dages registrering, økologisk drift), § 10-optegnelser, Anlage 5-årsopgørelse |
 | `farm_bi/` | Farm BI (20.0.1.0.0) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
+| `farm_demo/` | Farm Demo Data (20.0.1.0.0) | Eksempelgård til test og fremvisning: 3 marker, 9 bede, jordprøver, sæson 2026 bogført (gødningsbehov, arbejder, høst, salg, Anlage 5) og sæson 2027 planlagt. **Ikke til produktion** |
 | `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Uden for addons-stien |
 | `docs/` | — | Specifikationer, review-svar og roadmap |
 
@@ -17,6 +18,14 @@ Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 
 - Odoo 20 **Community** (alle afhængigheder er LGPL-moduler fra odoo/odoo 20.0, også `project_stock_account`): `stock_account`, `project_stock_account`, `hr_timesheet`, `maintenance`, `sale_stock` (kun `farm_bi`)
 - `farm_crop_protection`: Python-pakken `requests` og netadgang til `https://psm-api.bvl.bund.de`
+
+## Testinstans med Docker
+
+```bash
+docker compose up -d        # første start opretter databasen (et par minutter)
+```
+
+Åbn http://localhost:8069 og log ind med **admin / admin** (skift adgangskoden). Databasen `farm` oprettes automatisk med Odoo 20.0 Community, tysk kontoplan (`l10n_de`), tysk sprog, alle fire moduler og demogården. `FARM_DEMO: "0"` i `docker-compose.yml` giver en tom database. Data ligger i Docker-volumes (`docker compose down -v` sletter dem). Imaget bygges fra `docker/Dockerfile` og afprøves i CI ved hvert push (start, login, moduler og demodata).
 
 ## Tests
 

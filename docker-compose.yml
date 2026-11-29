@@ -1,0 +1,42 @@
+# Test / demo instance:  docker compose up -d   then open http://localhost:8069
+# Login: admin / admin  (change it). First start takes a few minutes (database setup).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  odoo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: odoo
+      DB_PASSWORD: odoo
+      DB_NAME: farm
+      FARM_DEMO: "1"          # 0 = empty database without the demo farm
+      FARM_LANG: de_DE
+      # ODOO_MASTER_PASSWORD: set-a-long-secret
+    ports:
+      - "8069:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  odoo-data:

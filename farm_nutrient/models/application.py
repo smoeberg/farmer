@@ -84,7 +84,7 @@ class FarmNutrientApplication(models.Model):
                     "n_available_ha": nut["n_available"] / area,
                     "p2o5_ha": nut["p2o5"] / area,
                     "plan_id": cycle.nutrient_plan_id.id,
-                    "override_reason": measure.nutrient_override_reason,
+                    "override_reason": measure.nutrient_override_reason if measure.nutrient_override_by_id else False,
                 })
         return self.create(vals_list)
 
