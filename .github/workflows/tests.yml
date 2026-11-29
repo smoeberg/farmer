@@ -103,6 +103,32 @@ jobs:
             -d '{"jsonrpc":"2.0","params":{"db":"farm","login":"admin","password":"admin"}}' \
             http://localhost:8069/web/session/authenticate | grep -q '"uid": *[0-9]'
           if docker compose logs odoo | grep -E " (ERROR|CRITICAL) "; then exit 1; fi
+      - name: Live BVL API (informational)
+        continue-on-error: true
+        run: |
+          docker compose exec -T odoo python /opt/odoo/odoo-bin shell -c /etc/odoo/odoo.conf \
+            --db_host=db --db_user=odoo --db_password=odoo -d farm --no-http <<'PY'
+          bvl = env["farm.ppp.bvl"]
+          print("stand:", bvl._get("stand")[:1])
+          rows = bvl._get("mittel")
+          print("mittel rows:", len(rows), "keys:", sorted(rows[0].keys()) if rows else None)
+          kennr = rows[0].get("kennr") or rows[0].get("KENNR")
+          print("first:", kennr, bvl._v(rows[0], "MITTELNAME"))
+          for ep in ("awg", "wirkstoff_gehalt", "auflagen"):
+              key = "ebene" if ep == "auflagen" else "kennr"
+              r = bvl._get(ep, **{key: kennr})
+              print(ep, len(r), sorted(r[0].keys()) if r else None)
+          env["product.product"].create({"name": "BVL live test", "type": "consu",
+                                         "farm_ppp_approval_number": kennr})
+          bvl.sync_all()
+          prod = env["farm.ppp.product"].search([("kennr", "=", kennr)])
+          print("synced:", prod.name, "uses:", len(prod.use_ids), "substances:", prod.substance_text,
+                "conditions:", prod.condition_ids.mapped("code")[:10])
+          use = prod.use_ids[:1]
+          print("use:", use.awg_id, use.area_code, use.max_dose(), [(d.condition, d.unit) for d in use.dose_ids][:5])
+          print("errors:", env["ir.config_parameter"].sudo().get_str("farm_crop_protection.last_sync_errors"))
+          env.cr.rollback()
+          PY
       - name: Logs
         if: always()
         run: docker compose logs odoo | tail -50
