@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Bioland-Richtlinien 23./24.03.2026: 5.3.1 (outdoor vegetables at most 110 kg N/ha and year
+         from farm manure and organic fertilizers; greenhouse: no fixed figure), Anhang 5.12.1
+         (purchase ceiling vegetables except greenhouse 110 kg N), Anhang 5.12.2 (credited N:
+         slow-acting 50 %, fast-acting 75 %, approved green waste / bio-bin compost 2 kg N/t FM),
+         Anhang 5.12.3 (positive list). -->
+    <record id="association_bioland" model="farm.organic.association">
+        <field name="name">Bioland</field>
+        <field name="rules_version">Bioland-Richtlinien 23./24.03.2026</field>
+        <field name="verified" eval="True"/>
+        <field name="n_limit_ha">110</field>
+        <field name="purchased_n_limit_ha">110</field>
+        <field name="credit_slow_pct">50</field>
+        <field name="credit_fast_pct">75</field>
+        <field name="compost_flat_kg_per_t">2</field>
+        <field name="note">Gemüsebau (außer Gewächshaus). Ackerbau/Grünland: Zukauf 40 kg N/ha. Dünger mit mehr als 1,5 % Gesamt-N in der TM: nur der real verfügbare Anteil wird angerechnet – dann den Anteil am Produkt prüfen. Landesvorgaben zusätzlich beachten.</field>
+    </record>
+    <!-- Naturland: outdoor vegetables 110 kg N/ha and year (average of the vegetable area).
+         Not yet checked against the current Naturland-Richtlinien Erzeugung. -->
+    <record id="association_naturland" model="farm.organic.association">
+        <field name="name">Naturland</field>
+        <field name="verified" eval="False"/>
+        <field name="n_limit_ha">110</field>
+        <field name="note">Werte vor Gebrauch mit den aktuellen Naturland-Richtlinien abgleichen (Zukaufsgrenze, Anrechnung von Kompost, Kompostmenge).</field>
+    </record>
+</odoo>

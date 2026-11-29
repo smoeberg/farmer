@@ -12,11 +12,15 @@ FERTILIZER_KINDS = [
     ("organo_mineral", "Organic-mineral"),
     ("liquid_manure", "Liquid manure / digestate"),
     ("solid_manure", "Solid manure (hoofed / cloven-hoofed animals)"),
-    ("compost", "Compost"),
+    ("compost", "Compost (other)"),
+    ("compost_green", "Green waste compost"),
     ("organic_other", "Other organic"),
 ]
-ORGANIC_KINDS = {"organo_mineral", "liquid_manure", "solid_manure", "compost", "organic_other"}
-SOLID_KINDS = {"solid_manure", "compost"}
+ORGANIC_KINDS = {"organo_mineral", "liquid_manure", "solid_manure", "compost", "compost_green", "organic_other"}
+SOLID_KINDS = {"solid_manure", "compost", "compost_green"}
+COMPOST_KINDS = {"compost", "compost_green"}
+# Anlage 3 DüV: minimum N efficiency in the year of application (% of total N), arable land
+ANLAGE3_DEFAULT_PCT = {"liquid_manure": 60.0, "solid_manure": 25.0, "compost": 5.0, "compost_green": 3.0}
 
 
 class FarmNutrientRuleSet(models.Model):
@@ -41,6 +45,14 @@ class FarmNutrientRuleSet(models.Model):
                                      help="§ 3 (3): later surcharges for crop development or weather.")
     red_area_reduction_pct = fields.Float("Nitrate area reduction (%)", default=20, help="§ 13a (2) no. 1 DüV.")
     organic_n_limit = fields.Float("Organic N limit (kg N/ha farm average)", default=170, help="§ 6 (4) DüV.")
+    compost_years = fields.Integer("Compost: averaging period (years)", default=3,
+                                   help="§ 6 (4) Satz 2: compost N may be averaged over three years (510 kg/ha).")
+    compost_followup_first_pct = fields.Float("Compost: N credited 1st following year (%)", default=4,
+                                              help="§ 4 (1) Nr. 5 DüV.")
+    compost_followup_next_pct = fields.Float("Compost: N credited 2nd and 3rd following year (%)", default=3)
+    bioabfv_limit_t = fields.Float("BioAbfV: dry matter limit (t/ha in 3 years)", default=20, help="§ 6 (1) BioAbfV.")
+    bioabfv_limit_low_metal_t = fields.Float("BioAbfV: limit with low heavy metals (t/ha)", default=30,
+                                             help="§ 6 (1) Satz 2 BioAbfV: heavy metals below § 4 (3) Satz 2.")
     yield_step_pct = fields.Float("Yield step (%)", default=20, help="Anlage 4 Tabelle 5.")
     crop_value_ids = fields.One2many("farm.nutrient.crop.value", "rule_set_id", "N requirement values")
     blackout_ids = fields.One2many("farm.nutrient.blackout", "rule_set_id", "Blackout periods")

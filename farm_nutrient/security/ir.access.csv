@@ -12,3 +12,5 @@ access_farm_nutrient_crop_value_manager,farm.nutrient.crop.value.manager,farm.nu
 access_farm_nutrient_blackout_manager,farm.nutrient.blackout.manager,farm.nutrient.blackout,stock.group_stock_manager,crud,
 access_farm_nutrient_annual_manager,farm.nutrient.annual.manager,farm.nutrient.annual,stock.group_stock_manager,crud,
 access_farm_nutrient_annual_line_manager,farm.nutrient.annual.line.manager,farm.nutrient.annual.line,stock.group_stock_manager,crud,
+access_farm_organic_association_user,farm.organic.association.user,farm.organic.association,stock.group_stock_user,r,
+access_farm_organic_association_manager,farm.organic.association.manager,farm.organic.association,stock.group_stock_manager,crud,

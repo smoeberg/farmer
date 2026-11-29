@@ -8,7 +8,7 @@ Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 |---|---|---|
 | `farm_core/` | Farm Core (20.0.1.3.0) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport og import af laboratoriefiler (CSV/Excel), afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
 | `farm_crop_protection/` | Farm Crop Protection (20.0.1.2.0) | BVL PSM-DB-synk med aktivstoffer, pålæg og tankblandingspartnere; kontrol af godkendelse, anvendelsesområde, dosis, antal, interval, Sachkunde, afstand til vand (med abdriftsklasse) og tankblanding før bogføring; karenstid der blokerer høst; optegnelser efter EU 2023/564, CSV/JSON-eksport |
-| `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.0.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170 kg, 14-dages registrering, økologisk drift), § 10-optegnelser, Anlage 5-årsopgørelse |
+| `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.1.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170/510 kg inkl. kompost, BioAbfV-tørstof, Nmin-kilde, 14-dages registrering, økologisk drift og Anbauverband), § 10-optegnelser, Anlage 5-årsopgørelse |
 | `farm_bi/` | Farm BI (20.0.1.0.0) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
 | `farm_demo/` | Farm Demo Data (20.0.1.0.0) | Eksempelgård til test og fremvisning: 3 marker, 9 bede, jordprøver, sæson 2026 bogført (gødningsbehov, arbejder, høst, salg, Anlage 5) og sæson 2027 planlagt. **Ikke til produktion** |
 | `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Uden for addons-stien |
@@ -35,7 +35,7 @@ odoo-bin -d farm_test --addons-path=<odoo>/addons,<repo> \
   --test-tags /farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi --stop-after-init
 ```
 
-85 tests, 0 fejl på friske Odoo 20.0 Community-databaser (alle moduler: 82; `l10n_de` + `de_DE`; `farm_core` alene: 29; demogården: 3). `.github/workflows/tests.yml` kører de samme tre kombinationer på GitHub ved hvert push og ugentligt mod den nyeste Odoo 20.0, så ændringer i de hooks, modulerne bygger på (`_get_analytic_distribution`, `_get_valid_moves_domain`, timesheet-forbehandling), opdages.
+93 tests, 0 fejl på friske Odoo 20.0 Community-databaser (alle moduler: 90; `l10n_de` + `de_DE`; `farm_core` alene: 29; demogården: 3). `.github/workflows/tests.yml` kører de samme tre kombinationer på GitHub ved hvert push og ugentligt mod den nyeste Odoo 20.0, så ændringer i de hooks, modulerne bygger på (`_get_analytic_distribution`, `_get_valid_moves_domain`, timesheet-forbehandling), opdages.
 
 ## Åbne punkter før produktion
 

@@ -38,6 +38,8 @@ class TestNutrient(FarmCase):
         plan = self.env["farm.nutrient.plan"].create(dict({"crop_cycle_id": (cycle or self.cycle).id,
                                                            "date": date(2027, 3, 20)}, **vals))
         if approve:
+            if not plan.nmin_source:
+                plan.write({"nmin_source": "authority", "nmin_reference": "LWK Nmin-Richtwerte (Test)"})
             plan.action_approve()
         return plan
 
@@ -326,3 +328,145 @@ class TestNutrient(FarmCase):
         self.assertFalse(self._levels(measure, "soil_p"))
         plan = self._plan(cycle=self.cycles[1], approve=False)
         self.assertEqual(plan.soil_p2o5, 0.0, "the sample is on bed 016-1, not 016-2")
+
+    def test_22_compost_three_years(self):
+        """§ 6 (4): compost counts with a third per year for the 170 kg limit; § 4 (1) Nr. 5:
+        4 % / 3 % / 3 % of its N are credited in the three following years."""
+        kg = self.env.ref("uom.product_uom_kgm")
+        compost = self.env["product.product"].create({
+            "name": "Biokompost", "type": "consu", "is_storable": True, "uom_id": kg.id,
+            "farm_fertilizer_kind": "compost", "farm_n_per_unit": 0.012, "farm_n_available_pct": 5.0})
+        self.env["stock.quant"]._update_available_quantity(compost, self.stock, 10 ** 6)
+        old = self.env["farm.crop.cycle"].create({
+            "bed_id": self.cycle.bed_id.id, "product_id": self.carrot.id, "harvest_year": 2025, "area_ha": 0.4})
+        m = self._fert_measure(compost, 30000, cycle=old, day=datetime(2025, 9, 1, 8))   # 360 kg N/ha
+        m.nutrient_override_reason = "test"
+        m.action_confirm()
+        ledger = self.env["farm.nutrient.ledger"]
+        n = m.nutrient_application_ids.n_total_kg                                          # 144 kg
+        for year in (2025, 2026, 2027):
+            self.assertAlmostEqual(ledger.organic_n_kg(self.env.company, year), n / 3)
+        self.assertAlmostEqual(ledger.organic_n_kg(self.env.company, 2028), 0.0)
+        plan = self._plan(approve=False)                        # carrot 2027, planted April 2027
+        self.assertAlmostEqual(plan.compost_n2_ha, 360)          # compost 2 fertilizer years before
+        self.assertAlmostEqual(plan.organic_prev_n_ha, 0.0)
+        self.assertAlmostEqual(plan.organic_deduction, 360 * 0.03)
+
+    def test_23_bioabfv_dry_matter(self):
+        """BioAbfV § 6: 20 t (low heavy metals 30 t) dry matter per ha in three years."""
+        kg = self.env.ref("uom.product_uom_kgm")
+        bio = self.env["product.product"].create({
+            "name": "Bioabfallkompost", "type": "consu", "is_storable": True, "uom_id": kg.id,
+            "farm_fertilizer_kind": "compost", "farm_n_per_unit": 0.001, "farm_n_available_pct": 5.0,
+            "farm_bioabfv": True, "farm_dry_matter_pct": 65.0, "farm_quality_reference": "RAL GZ 251 / 2027-03"})
+        self.env["stock.quant"]._update_available_quantity(bio, self.stock, 10 ** 6)
+        first = self._fert_measure(bio, 25000, day=datetime(2027, 3, 1, 8))           # 16.25 t TM/ha
+        self.assertEqual(self._levels(first, "bioabfv"), ["info"])
+        first.action_confirm()
+        self.assertAlmostEqual(first.nutrient_application_ids.dry_matter_t, 25000 * 0.4 * 0.65 / 1000)
+        second = self._fert_measure(bio, 10000, day=datetime(2027, 9, 1, 8))          # +6.5 -> 22.75
+        self.assertIn("block", self._levels(second, "bioabfv"))
+        bio.farm_bioabfv_low_metal = True                                                # 30 t
+        self.assertNotIn("block", self._levels(second, "bioabfv"))
+        bio.farm_dry_matter_pct = 0
+        self.assertEqual(self._levels(second, "bioabfv"), ["warning"])
+
+    def test_24_nitrate_area_farm_total(self):
+        self.field.farm_nitrate_area = True
+        self._plan()                                            # 125 kg/ha x 0.4 ha = 50 kg -> 40 kg reduced
+        ok = self._fert_measure(self.kas, 300)                  # 32.4 kg available
+        self.assertFalse(self._levels(ok, "nitrate_farm"))
+        ok.action_confirm()
+        more = self._fert_measure(self.kas, 100)                # +10.8 -> 43.2 > 40
+        self.assertEqual(self._levels(more, "nitrate_farm"), ["warning"])
+        annual = self.env["farm.nutrient.annual"].create({"year": 2027})
+        annual.action_compute()
+        self.assertAlmostEqual(annual.n_requirement_nitrate, 40.0)
+
+    def test_25_nmin_source_required(self):
+        plan = self._plan(approve=False)
+        self.assertFalse(plan.nmin_source)
+        with self.assertRaises(ValidationError):
+            plan.action_approve()
+        plan.nmin_source = "authority"
+        with self.assertRaises(ValidationError):
+            plan.action_approve()                                # reference missing
+        plan.nmin_reference = "LWK Niedersachsen Nmin 2027"
+        plan.action_approve()
+        sampled = self._plan(cycle=self.cycles[1], approve=False)
+        self._sample(self.cycles[2].bed_id, [("nmin", 30, "kg_ha")])
+        sampled2 = self._plan(cycle=self.cycles[2], approve=False)
+        self.assertEqual((sampled2.nmin_source, sampled2.nmin), ("sample", 30))
+        sampled2.action_approve()
+        self.assertFalse(sampled.nmin_source)
+
+    def test_26_annual_by_harvest_year_and_limit(self):
+        """A requirement determined in December for next year's crop counts in that year."""
+        plan = self._plan(date=date(2026, 12, 15))
+        plan.write({"later_surcharge_ha": 10, "later_surcharge_reason": "Starkregen"})
+        annual = self.env["farm.nutrient.annual"].create({"year": 2027})
+        annual.action_compute()
+        self.assertAlmostEqual(annual.n_requirement, 125 * 0.4)
+        self.assertAlmostEqual(annual.n_limit, 135 * 0.4)
+        self.assertAlmostEqual(annual.line_ids.n_limit, 135 * 0.4)
+
+    def test_27_anlage3_defaults(self):
+        form = Form(self.env["product.template"])
+        form.name = "Grüngutkompost Test"
+        form.farm_fertilizer_kind = "compost_green"
+        self.assertEqual(form.farm_n_available_pct, 3.0)
+        form.farm_fertilizer_kind = "liquid_manure"
+        self.assertEqual(form.farm_n_available_pct, 60.0)
+        form.farm_n_available_pct = 55.0
+        form.farm_fertilizer_kind = "compost"
+        self.assertEqual(form.farm_n_available_pct, 55.0, "a value entered by the user is kept")
+
+    def test_28_residue_notice(self):
+        other = self.env["product.product"].create({"name": "Ringelblume", "type": "consu"})
+        self.env["farm.crop.cycle"].create({
+            "bed_id": self.cycle.bed_id.id, "product_id": other.id, "harvest_year": 2027, "area_ha": 0.4,
+            "planned_plant_date": date(2027, 1, 10), "planned_end": date(2027, 3, 1)})
+        plan = self._plan(approve=False)
+        self.assertIn("Ringelblume", plan.residue_notice)
+        plan.write({"nmin_source": "comparable", "nmin_reference": "Nachbarschlag 017"})
+        plan.action_approve()
+        self.assertIn("Ringelblume", plan.message_ids[:1].body)
+
+    def test_29_organic_association(self):
+        """Association (Bioland): positive list blocks; credited N 75 % for slurry,
+        approved compost 2 kg N per t fresh mass; purchased vs. own production."""
+        bioland = self.env.ref("farm_nutrient.association_bioland")
+        self.env.company.write({"farm_organic": True, "farm_association_id": bioland.id})
+        kg = self.env.ref("uom.product_uom_kgm")
+        compost = self.env["product.product"].create({
+            "name": "Grüngutkompost Bioland", "type": "consu", "is_storable": True, "uom_id": kg.id,
+            "farm_fertilizer_kind": "compost_green", "farm_n_per_unit": 0.012, "farm_n_available_pct": 3.0,
+            "farm_organic_permitted": True})
+        self.env["stock.quant"]._update_available_quantity(compost, self.stock, 10 ** 6)
+        m = self._fert_measure(compost, 10000)                          # 4 t FM on 0.4 ha, 48 kg N
+        self.assertEqual(self._levels(m, "association"), ["block"])
+        compost.farm_association_ids = bioland
+        self.assertFalse(self._levels(m, "association"))
+        m.nutrient_override_reason = "test"
+        m.action_confirm()
+        ledger = self.env["farm.nutrient.ledger"]
+        self.assertAlmostEqual(m.nutrient_application_ids.fresh_mass_t, 4.0)
+        total, purchased = ledger.association_n_kg(self.env.company, bioland, 2027)
+        self.assertAlmostEqual((total, purchased), (8.0, 8.0))          # flat 2 kg N/t FM
+        compost.farm_association_ids = False                            # not approved: 50 % of 48 kg
+        self.assertAlmostEqual(ledger.association_n_kg(self.env.company, bioland, 2027)[0], 24.0)
+        compost.farm_association_ids = bioland
+        self.slurry.product_tmpl_id.write({"farm_association_ids": [(4, bioland.id)],
+                                           "farm_own_production": True})
+        area = ledger.association_area(self.env.company, bioland)
+        dose = int((110 * area - 8.0) / (0.4 * 4.0 * 0.75)) + 2         # just above 110 kg/ha
+        over = self._fert_measure(self.slurry, dose)
+        self.assertEqual(self._levels(over, "association"), ["warning"])
+        over.nutrient_override_reason = "test"
+        over.action_confirm()
+        total, purchased = ledger.association_n_kg(self.env.company, bioland, 2027)
+        self.assertAlmostEqual(purchased, 8.0, msg="own slurry is not purchased")
+        annual = self.env["farm.nutrient.annual"].create({"year": 2027})
+        annual.action_compute()
+        self.assertTrue(annual.association_exceeded)
+        self.assertAlmostEqual(annual.association_n_ha, total / area, places=1)

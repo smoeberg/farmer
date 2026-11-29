@@ -10,6 +10,8 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import BinaryBytes
 
+from .rules import COMPOST_KINDS
+
 
 
 class FarmNutrientAnnual(models.Model):
@@ -31,7 +33,10 @@ class FarmNutrientAnnual(models.Model):
     rule_set_id = fields.Many2one("farm.nutrient.rule.set", readonly=True)
     line_ids = fields.One2many("farm.nutrient.annual.line", "annual_id", "Fields", readonly=True)
     area_ha = fields.Float("Farm area (ha)", digits=(16, 4), readonly=True)
-    n_requirement = fields.Float("N requirement (kg N)", readonly=True)
+    n_requirement = fields.Float("N requirement (kg N)", readonly=True,
+                                 help="Line 12 of the fertilizer requirements x area, without later surcharges.")
+    n_limit = fields.Float("N limit incl. later surcharges (kg N)", readonly=True)
+    n_compost = fields.Float("Total N from compost (kg)", readonly=True)
     n_requirement_nitrate = fields.Float("N requirement in nitrate areas, reduced (kg N)", readonly=True,
                                          help="§ 13a (2) no. 1: total requirement of nitrate-area beds minus 20 %.")
     p2o5_requirement = fields.Float("P2O5 requirement (kg)", readonly=True)
@@ -42,10 +47,16 @@ class FarmNutrientAnnual(models.Model):
     n_available_nitrate = fields.Float("Available N applied in nitrate areas (kg)", readonly=True)
     p2o5 = fields.Float("P2O5 applied (kg)", readonly=True)
     k2o = fields.Float("K2O applied (kg)", readonly=True)
-    organic_n_per_ha = fields.Float("Organic N (kg N/ha farm average)", readonly=True, digits=(16, 1))
+    organic_n_per_ha = fields.Float("Organic N (kg N/ha farm average)", readonly=True, digits=(16, 1),
+                                    help="§ 6 (4): compost counted with a third in each of three years.")
     organic_limit_exceeded = fields.Boolean(readonly=True)
     nitrate_exceeded = fields.Boolean("Nitrate area total exceeded", readonly=True)
     late_record_count = fields.Integer("Records entered late", readonly=True)
+    association_id = fields.Many2one("farm.organic.association", "Organic association", readonly=True)
+    association_n_ha = fields.Float("Association: credited N (kg N/ha)", digits=(16, 1), readonly=True)
+    association_purchased_n_ha = fields.Float("Association: credited purchased N (kg N/ha)", digits=(16, 1),
+                                              readonly=True)
+    association_exceeded = fields.Boolean(readonly=True)
     export_file = fields.Binary(readonly=True, attachment=False)
     export_filename = fields.Char(readonly=True)
 
@@ -74,9 +85,10 @@ class FarmNutrientAnnual(models.Model):
         self.ensure_one()
         start, end = self.company_id.farm_fertilizer_year_bounds(self.year)
         rules = self.env["farm.nutrient.rule.set"]._for_date(end)
+        # requirements of the crop cycles of this year (a DBE may be made before the year starts)
         plans = self.env["farm.nutrient.plan"].search([
             ("company_id", "=", self.company_id.id), ("state", "=", "approved"),
-            ("date", ">=", start), ("date", "<=", end)])
+            ("harvest_year", "=", self.year)])
         records = self.env["farm.nutrient.application"].search([
             ("company_id", "=", self.company_id.id), ("state", "=", "done"),
             ("date", ">=", start), ("date", "<=", end)])
@@ -91,7 +103,8 @@ class FarmNutrientAnnual(models.Model):
                 "field_id": fld.id,
                 "area_ha": fld.area_ha,
                 "nitrate_area": fld.farm_nitrate_area,
-                "n_requirement": sum(p.n_limit_total for p in fplans),
+                "n_requirement": sum(p.n_requirement_ha * p.area_ha for p in fplans),
+                "n_limit": sum(fplans.mapped("n_limit_total")),
                 "p2o5_requirement": sum(fplans.mapped("p2o5_requirement_total")),
                 "n_total_mineral": sum(frec.filtered(lambda r: not r.is_organic).mapped("n_total_kg")),
                 "n_total_organic": sum(frec.filtered("is_organic").mapped("n_total_kg")),
@@ -99,18 +112,19 @@ class FarmNutrientAnnual(models.Model):
                 "p2o5": sum(frec.mapped("p2o5_kg")),
                 "k2o": sum(frec.mapped("k2o_kg")),
             })
-        reduction = (rules.red_area_reduction_pct if rules else 20.0) / 100.0
-        nitrate_plans = plans.filtered("nitrate_area")
-        nitrate_records = records.filtered("nitrate_area")
-        area = sum(fields_.mapped("area_ha"))
+        ledger = self.env["farm.nutrient.ledger"]
+        reduction_pct = rules.red_area_reduction_pct if rules else 20.0
+        n_req_nitrate, n_req_nitrate_full, n_av_nitrate = ledger.nitrate_totals(self.company_id, self.year,
+                                                                                reduction_pct)
+        area = ledger.farm_area(self.company_id)
         organic = sum(records.filtered("is_organic").mapped("n_total_kg"))
-        n_req_nitrate = sum(p.n_requirement_ha * p.area_ha for p in nitrate_plans) * (1 - reduction)
-        n_av_nitrate = sum(nitrate_records.mapped("n_available_kg"))
+        organic_counted = ledger.organic_n_kg(self.company_id, self.year, years=rules.compost_years or 3)
         self.write({
             "rule_set_id": rules.id,
             "line_ids": [(0, 0, v) for v in lines],
             "area_ha": area,
-            "n_requirement": sum(plans.mapped("n_limit_total")),
+            "n_requirement": sum(p.n_requirement_ha * p.area_ha for p in plans),
+            "n_limit": sum(plans.mapped("n_limit_total")),
             "n_requirement_nitrate": n_req_nitrate,
             "p2o5_requirement": sum(plans.mapped("p2o5_requirement_total")),
             "n_total_mineral": sum(records.filtered(lambda r: not r.is_organic).mapped("n_total_kg")),
@@ -120,11 +134,28 @@ class FarmNutrientAnnual(models.Model):
             "n_available_nitrate": n_av_nitrate,
             "p2o5": sum(records.mapped("p2o5_kg")),
             "k2o": sum(records.mapped("k2o_kg")),
-            "organic_n_per_ha": organic / area if area else 0.0,
-            "organic_limit_exceeded": bool(area) and organic / area > (rules.organic_n_limit if rules else 170) + 1e-6,
-            "nitrate_exceeded": bool(nitrate_plans) and n_av_nitrate > n_req_nitrate + 1e-6,
+            "n_compost": sum(records.filtered(lambda r: r.fertilizer_kind in COMPOST_KINDS).mapped("n_total_kg")),
+            "organic_n_per_ha": organic_counted / area if area else 0.0,
+            "organic_limit_exceeded": bool(area) and organic_counted / area > (rules.organic_n_limit if rules else 170)
+            + 1e-6,
+            "nitrate_exceeded": bool(n_req_nitrate_full) and n_av_nitrate > n_req_nitrate + 1e-6,
             "late_record_count": len(records.filtered("late")),
         })
+        self._compute_association()
+
+    def _compute_association(self):
+        assoc = self.company_id._farm_association()
+        vals = {"association_id": assoc.id, "association_n_ha": 0.0, "association_purchased_n_ha": 0.0,
+                "association_exceeded": False}
+        ledger = self.env["farm.nutrient.ledger"]
+        area = ledger.association_area(self.company_id, assoc) if assoc else 0.0
+        if area:
+            total, purchased = ledger.association_n_kg(self.company_id, assoc, self.year)
+            vals.update(association_n_ha=total / area, association_purchased_n_ha=purchased / area)
+            vals["association_exceeded"] = bool(
+                (assoc.n_limit_ha and total / area > assoc.n_limit_ha + 1e-6)
+                or (assoc.purchased_n_limit_ha and purchased / area > assoc.purchased_n_limit_ha + 1e-6))
+        self.write(vals)
 
     def action_finalize(self):
         for rec in self:
@@ -207,6 +238,7 @@ class FarmNutrientAnnualLine(models.Model):
     area_ha = fields.Float(digits=(16, 4))
     nitrate_area = fields.Boolean()
     n_requirement = fields.Float("N requirement (kg)")
+    n_limit = fields.Float("N limit incl. surcharges (kg)")
     p2o5_requirement = fields.Float("P2O5 requirement (kg)")
     n_total_mineral = fields.Float("N mineral (kg)")
     n_total_organic = fields.Float("N organic (kg)")

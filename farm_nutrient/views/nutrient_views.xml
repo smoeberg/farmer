@@ -61,6 +61,9 @@
                             <field name="yield_diff_dt"/>
                             <field name="nmin" readonly="state != 'draft'"/>
                             <field name="nmin_sample_id" readonly="state != 'draft'"/>
+                            <field name="nmin_source" readonly="state != 'draft'"/>
+                            <field name="nmin_reference" readonly="state != 'draft'"
+                                   invisible="nmin_source == 'sample'"/>
                             <field name="yield_step_kg" readonly="state != 'draft'"/>
                             <field name="yield_adjust"/>
                         </group>
@@ -68,10 +71,15 @@
                             <field name="humus_pct" readonly="state != 'draft'"/>
                             <field name="humus_deduction"/>
                             <field name="organic_prev_n_ha" readonly="state != 'draft'"/>
+                            <field name="compost_n1_ha" readonly="state != 'draft'"/>
+                            <field name="compost_n2_ha" readonly="state != 'draft'"/>
+                            <field name="compost_n3_ha" readonly="state != 'draft'"/>
                             <field name="organic_deduction"/>
                             <field name="previous_cycle_id" readonly="state != 'draft'"/>
                             <field name="residue_late_nmin" readonly="state != 'draft'"/>
                             <field name="residue_deduction" readonly="state != 'draft'"/>
+                            <field name="residue_notice" nolabel="1" colspan="2" class="text-warning"
+                                   invisible="not residue_notice"/>
                             <field name="cover_surcharge" readonly="state != 'draft'"/>
                         </group>
                     </group>
@@ -139,6 +147,7 @@
                 <field name="n_available_kg" sum="Total"/>
                 <field name="p2o5_kg" sum="Total"/>
                 <field name="k2o_kg" sum="Total" optional="hide"/>
+                <field name="dry_matter_t" sum="Total" optional="hide"/>
                 <field name="n_total_ha" optional="show"/>
                 <field name="late" optional="show"/>
                 <field name="measure_id" optional="hide"/>
@@ -222,6 +231,9 @@
                     <div class="alert alert-danger" role="alert" invisible="not nitrate_exceeded">
                         Nitrate areas: available N applied is above the reduced requirement (§ 13a DüV).
                     </div>
+                    <div class="alert alert-warning" role="alert" invisible="not association_exceeded">
+                        Above the N limits of the organic association (not part of Anlage 5).
+                    </div>
                     <group>
                         <group>
                             <field name="year" readonly="state != 'draft'"/>
@@ -236,10 +248,12 @@
                         </group>
                         <group>
                             <field name="n_requirement"/>
+                            <field name="n_limit"/>
                             <field name="n_requirement_nitrate"/>
                             <field name="p2o5_requirement"/>
                             <field name="n_total_mineral"/>
                             <field name="n_total_organic"/>
+                            <field name="n_compost"/>
                             <field name="n_total"/>
                             <field name="n_available"/>
                             <field name="n_available_nitrate"/>
@@ -248,6 +262,12 @@
                             <field name="organic_n_per_ha"/>
                             <field name="organic_limit_exceeded" invisible="1"/>
                             <field name="nitrate_exceeded" invisible="1"/>
+                            <field name="association_exceeded" invisible="1"/>
+                        </group>
+                        <group string="Organic association" invisible="not association_id">
+                            <field name="association_id"/>
+                            <field name="association_n_ha"/>
+                            <field name="association_purchased_n_ha"/>
                         </group>
                     </group>
                     <field name="line_ids">
@@ -256,6 +276,7 @@
                             <field name="area_ha" sum="Total"/>
                             <field name="nitrate_area"/>
                             <field name="n_requirement" sum="Total"/>
+                            <field name="n_limit" sum="Total" optional="show"/>
                             <field name="n_total_mineral" sum="Total"/>
                             <field name="n_total_organic" sum="Total"/>
                             <field name="n_available" sum="Total"/>
@@ -299,6 +320,11 @@
                             <field name="significant_p"/>
                             <field name="record_deadline_days"/>
                             <field name="organic_n_limit"/>
+                            <field name="compost_years"/>
+                            <field name="compost_followup_first_pct"/>
+                            <field name="compost_followup_next_pct"/>
+                            <field name="bioabfv_limit_t"/>
+                            <field name="bioabfv_limit_low_metal_t"/>
                         </group>
                         <group>
                             <field name="organic_prev_year_pct"/>
@@ -430,6 +456,13 @@
                             <field name="farm_p2o5_per_unit"/>
                             <field name="farm_k2o_per_unit"/>
                             <field name="farm_organic_permitted"/>
+                            <field name="farm_dry_matter_pct"/>
+                            <field name="farm_bioabfv"/>
+                            <field name="farm_bioabfv_low_metal" invisible="not farm_bioabfv"/>
+                            <field name="farm_quality_reference"/>
+                            <field name="farm_quality_assured"/>
+                            <field name="farm_own_production"/>
+                            <field name="farm_association_ids" widget="many2many_tags"/>
                         </group>
                         <group string="As crop">
                             <field name="farm_duev_code"/>
@@ -450,11 +483,67 @@
                 <page string="Farm" name="farm">
                     <group>
                         <field name="farm_organic"/>
+                        <field name="farm_association_id" invisible="not farm_organic"/>
                         <field name="farm_fertilizer_year_start"/>
                     </group>
                 </page>
             </xpath>
         </field>
+    </record>
+
+    <record id="view_farm_organic_association_list" model="ir.ui.view">
+        <field name="name">farm.organic.association.list</field>
+        <field name="model">farm.organic.association</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="rules_version"/>
+                <field name="n_limit_ha"/>
+                <field name="purchased_n_limit_ha"/>
+                <field name="verified"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_organic_association_form" model="ir.ui.view">
+        <field name="name">farm.organic.association.form</field>
+        <field name="model">farm.organic.association</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="verified">
+                        The figures have not been checked against the current guidelines.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="rules_version"/>
+                            <field name="verified"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="N limits">
+                            <field name="n_limit_ha"/>
+                            <field name="purchased_n_limit_ha"/>
+                            <field name="exclude_greenhouse"/>
+                        </group>
+                        <group string="Credited N">
+                            <field name="credit_slow_pct"/>
+                            <field name="credit_fast_pct"/>
+                            <field name="compost_flat_kg_per_t"/>
+                        </group>
+                        <group string="Compost">
+                            <field name="compost_tm_limit_t"/>
+                            <field name="compost_tm_limit_certified_t"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_farm_organic_associations" model="ir.actions.act_window">
+        <field name="name">Organic associations</field>
+        <field name="res_model">farm.organic.association</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <!-- Actions and menus -->
@@ -490,4 +579,6 @@
               action="action_farm_nutrient_annual" sequence="30"/>
     <menuitem id="menu_farm_nutrient_rule_sets" name="DüV rule sets" parent="farm_core.menu_farm_config"
               action="action_farm_nutrient_rule_sets" sequence="40" groups="stock.group_stock_manager"/>
+    <menuitem id="menu_farm_organic_associations" name="Organic associations" parent="farm_core.menu_farm_config"
+              action="action_farm_organic_associations" sequence="41" groups="stock.group_stock_manager"/>
 </odoo>

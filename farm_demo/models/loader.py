@@ -66,7 +66,7 @@ class FarmDemoLoader(models.AbstractModel):
             return prod
         kas = item("KAS 27 % N", kg, 0.42, 20000, farm_fertilizer_kind="mineral", farm_n_per_unit=0.27)
         slurry = item("Rindergülle", m3, 4.0, 400, farm_fertilizer_kind="liquid_manure", farm_n_per_unit=4.0,
-                      farm_n_available_pct=50.0, farm_nh4_per_unit=2.0, farm_p2o5_per_unit=1.5,
+                      farm_n_available_pct=60.0, farm_nh4_per_unit=2.0, farm_p2o5_per_unit=1.5,
                       farm_k2o_per_unit=5.0)
         seed = item("Möhrensaatgut (Einheit 1 Mio. Korn)", units, 180.0, 20)
         plants = item("Jungpflanzen Salat (1000 Stk.)", units, 38.0, 400)

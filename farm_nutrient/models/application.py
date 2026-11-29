@@ -7,7 +7,7 @@ are never deleted; returning the measure marks them 'reversed'."""
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
-from .rules import FERTILIZER_KINDS, ORGANIC_KINDS, SOLID_KINDS
+from .rules import COMPOST_KINDS, FERTILIZER_KINDS, ORGANIC_KINDS, SOLID_KINDS
 
 
 class FarmNutrientApplication(models.Model):
@@ -38,6 +38,11 @@ class FarmNutrientApplication(models.Model):
     nh4_kg = fields.Float("NH4-N (kg)", digits=(16, 3), readonly=True)
     p2o5_kg = fields.Float("P2O5 (kg)", digits=(16, 3), readonly=True)
     k2o_kg = fields.Float("K2O (kg)", digits=(16, 3), readonly=True)
+    bioabfv = fields.Boolean("Bio-waste (BioAbfV)", readonly=True)
+    dry_matter_t = fields.Float("Dry matter (t)", digits=(16, 3), readonly=True)
+    quality_reference = fields.Char("Quality document", readonly=True)
+    fresh_mass_t = fields.Float("Fresh mass (t)", digits=(16, 3), readonly=True)
+    own_production = fields.Boolean("Produced on the farm", readonly=True)
     n_total_ha = fields.Float("Total N (kg/ha)", digits=(16, 2), readonly=True)
     n_available_ha = fields.Float("Available N (kg/ha)", digits=(16, 2), readonly=True)
     p2o5_ha = fields.Float("P2O5 (kg/ha)", digits=(16, 2), readonly=True)
@@ -93,6 +98,11 @@ class FarmNutrientApplication(models.Model):
                     "nh4_kg": nut["nh4"],
                     "p2o5_kg": nut["p2o5"],
                     "k2o_kg": nut["k2o"],
+                    "bioabfv": tmpl.farm_bioabfv,
+                    "dry_matter_t": tmpl._farm_dry_matter_t(qty) or 0.0,
+                    "quality_reference": tmpl.farm_quality_reference,
+                    "fresh_mass_t": tmpl._farm_fresh_mass_t(qty) or 0.0,
+                    "own_production": tmpl.farm_own_production,
                     "n_total_ha": nut["n_total"] / area,
                     "n_available_ha": nut["n_available"] / area,
                     "p2o5_ha": nut["p2o5"] / area,
@@ -200,6 +210,8 @@ class FarmMeasure(models.Model):
                                     "product_id": item.product_id.id, "message": _(
                                         "%(p)s on %(d)s: blackout period - %(b)s",
                                         p=item.product_id.display_name, d=day, b=blackout.name)})
+                if tmpl.farm_bioabfv:
+                    out.extend(self._nutrient_check_bioabfv(rules, day, cycle, item, area))
                 if cycle.state in ("harvested", "done") and has_n and nut["kind"] not in SOLID_KINDS:
                     out.append({"level": "warning", "rule": "after_harvest", "crop_cycle_id": cycle.id,
                                 "product_id": item.product_id.id, "message": _(
@@ -256,26 +268,125 @@ class FarmMeasure(models.Model):
                     "The farm total for nitrate areas must stay %(p)s %% below the requirement.",
                     c=cycle.name, a=n_ha, r=plan.n_reduced_ha, p=rules.red_area_reduction_pct)})
         out.extend(self._nutrient_check_organic_limit(rules, day, fert_items))
+        out.extend(self._nutrient_check_nitrate_farm(rules, day, fert_items))
+        out.extend(self._nutrient_check_association(day, fert_items))
         return out
 
+    def _nutrient_check_association(self, day, fert_items):
+        """Organic association: positive list (blocking) and N limits on the outdoor
+        area average (warning)."""
+        assoc = self.company_id._farm_association()
+        if not assoc:
+            return []
+        out = []
+        for item in fert_items.filtered(lambda i: assoc not in i.product_id.farm_association_ids):
+            out.append({"level": "block", "rule": "association", "product_id": item.product_id.id, "message": _(
+                "%(p)s is not marked as permitted by %(a)s.", p=item.product_id.display_name, a=assoc.name)})
+        if not (assoc.n_limit_ha or assoc.purchased_n_limit_ha):
+            return out
+        total_now = purchased_now = 0.0
+        lines = self.line_ids
+        if assoc.exclude_greenhouse:
+            lines = lines.filtered(lambda l: l.crop_cycle_id.bed_id.production_system != "greenhouse")
+        area_now = sum(lines.mapped("area_ha"))
+        for item in fert_items:
+            tmpl = item.product_id.product_tmpl_id
+            qty = item.dose_per_ha * area_now
+            nut = tmpl._farm_nutrients(qty)
+            n = assoc.credited_n(nut["kind"], nut["n_total"], tmpl._farm_fresh_mass_t(qty) or 0.0,
+                                 assoc in tmpl.farm_association_ids)
+            total_now += n
+            if not tmpl.farm_own_production:
+                purchased_now += n
+        if not total_now:
+            return out
+        ledger = self.env["farm.nutrient.ledger"]
+        area = ledger.association_area(self.company_id, assoc)
+        if not area:
+            return out
+        _s, _e, year = self.company_id.farm_fertilizer_year(day)
+        total, purchased = ledger.association_n_kg(self.company_id, assoc, year, exclude_measure=self)
+        for limit, value, label in (
+                (assoc.n_limit_ha, (total + total_now) / area, _("credited N")),
+                (assoc.purchased_n_limit_ha, (purchased + purchased_now) / area, _("credited purchased N"))):
+            if limit and value > limit + 1e-6:
+                out.append({"level": "warning", "rule": "association", "message": _(
+                    "%(a)s, %(y)s: %(what)s %(v).1f kg N/ha (average of %(ha).2f ha) above %(l)g kg N/ha.",
+                    a=assoc.name, y=year, what=label, v=value, ha=area, l=limit)})
+        return out
+
+    def _nutrient_check_bioabfv(self, rules, day, cycle, item, area):
+        """§ 6 (1) BioAbfV: at most 20 (low heavy metals: 30) t dry matter of bio-waste
+        per ha within three years, on the bed."""
+        tmpl = item.product_id.product_tmpl_id
+        name = item.product_id.display_name
+        this_t = tmpl._farm_dry_matter_t(area * item.dose_per_ha)
+        base = {"crop_cycle_id": cycle.id, "product_id": item.product_id.id, "rule": "bioabfv"}
+        if this_t is None:
+            return [dict(base, level="warning", message=_(
+                "%s: dry matter content or a weight unit is missing; the BioAbfV limit cannot be checked.", name))]
+        bed = cycle.bed_id
+        before = self.env["farm.nutrient.ledger"].dry_matter_t(bed, day, exclude_measure=self)
+        per_ha = (before + this_t) / (bed.area_ha or area or 1.0)
+        limit = rules.bioabfv_limit_low_metal_t if tmpl.farm_bioabfv_low_metal else rules.bioabfv_limit_t
+        assoc = self.company_id._farm_association()
+        assoc_limit = assoc.compost_limit(tmpl.farm_quality_assured) if assoc else 0.0
+        source = _("BioAbfV § 6")
+        if assoc_limit and assoc_limit < limit:
+            limit, source = assoc_limit, assoc.name
+        out = []
+        if not tmpl.farm_quality_reference:
+            out.append(dict(base, level="warning", message=_(
+                "%s: no quality document (Prüfzeugnis / delivery note) recorded on the product.", name)))
+        if per_ha > limit + 1e-6:
+            out.append(dict(base, level="block", message=_(
+                "%(p)s: %(a).1f t dry matter per ha of bio-waste on %(b)s in three years, above %(l)g t (%(s)s).",
+                p=name, a=per_ha, b=bed.name, l=limit, s=source)))
+        else:
+            out.append(dict(base, level="info", message=_(
+                "%(p)s: %(a).1f of %(l)g t dry matter per ha in three years on %(b)s.",
+                p=name, a=per_ha, l=limit, b=bed.name)))
+        return out
+
+    def _nutrient_check_nitrate_farm(self, rules, day, fert_items):
+        """§ 13a: farm total of available N on nitrate-area beds against the requirement
+        reduced by 20 % (same formula as the annual summary)."""
+        this_n = 0.0
+        for line in self.line_ids.filtered(lambda l: l.crop_cycle_id.bed_id.farm_nitrate_area):
+            for item in fert_items:
+                this_n += item.product_id.product_tmpl_id._farm_nutrients(line.area_ha * item.dose_per_ha)["n_available"]
+        if not this_n:
+            return []
+        _start, _end, year = self.company_id.farm_fertilizer_year(fields.Date.to_date(self.date_start))
+        reduced, requirement, applied = self.env["farm.nutrient.ledger"].nitrate_totals(
+            self.company_id, year, rules.red_area_reduction_pct, exclude_measure=self)
+        if requirement and applied + this_n > reduced + 1e-6:
+            return [{"level": "warning", "rule": "nitrate_farm", "message": _(
+                "Nitrate areas (farm, %(y)s): available N %(a).1f kg exceeds the reduced requirement %(r).1f kg "
+                "(%(t).1f kg minus %(p)s %%).", y=year, a=applied + this_n, r=reduced, t=requirement,
+                p=rules.red_area_reduction_pct)}]
+        return []
+
     def _nutrient_check_organic_limit(self, rules, day, fert_items):
-        """§ 6 (4): organic N at most 170 kg N/ha on farm average per year."""
+        """§ 6 (4): organic N at most 170 kg N/ha and year on farm average; compost
+        510 kg/ha in three years (counted with a third per year)."""
+        years = rules.compost_years or 3
         organic_now = 0.0
         for item in fert_items:
             tmpl = item.product_id.product_tmpl_id
-            if (tmpl.farm_fertilizer_kind or "mineral") in ORGANIC_KINDS:
-                organic_now += tmpl._farm_nutrients(item.dose_per_ha * self.total_area_ha)["n_total"]
+            kind = tmpl.farm_fertilizer_kind or "mineral"
+            if kind in ORGANIC_KINDS:
+                n = tmpl._farm_nutrients(item.dose_per_ha * self.total_area_ha)["n_total"]
+                organic_now += n / years if kind in COMPOST_KINDS else n
         if not organic_now:
             return []
-        records = self.env["farm.nutrient.application"].search([
-            ("company_id", "=", self.company_id.id), ("state", "=", "done"), ("is_organic", "=", True),
-            ("measure_id", "!=", self.id),
-            ("date", ">=", self.company_id.farm_fertilizer_year(day)[0]),
-            ("date", "<=", self.company_id.farm_fertilizer_year(day)[1])])
-        farm_area = sum(self.env["farm.field"].search([("company_id", "=", self.company_id.id)]).mapped("area_ha"))
+        ledger = self.env["farm.nutrient.ledger"]
+        farm_area = ledger.farm_area(self.company_id)
         if not farm_area:
             return []
-        per_ha = (sum(records.mapped("n_total_kg")) + organic_now) / farm_area
+        _s, _e, year = self.company_id.farm_fertilizer_year(day)
+        per_ha = (ledger.organic_n_kg(self.company_id, year, exclude_measure=self, years=years)
+                  + organic_now) / farm_area
         if per_ha > rules.organic_n_limit + 1e-6:
             return [{"level": "warning", "rule": "organic_limit", "message": _(
                 "Organic N this year: %(a).1f kg N/ha farm average, above the limit of %(l)s kg N/ha.",

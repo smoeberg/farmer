@@ -6,14 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 22:09+0000\n"
-"PO-Revision-Date: 2026-11-29 22:09+0000\n"
+"POT-Creation-Date: 2026-11-29 23:09+0000\n"
+"PO-Revision-Date: 2026-11-29 23:09+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(a)s, %(y)s: %(what)s %(v).1f kg N/ha (average of %(ha).2f ha) above %(l)g "
+"kg N/ha."
+msgstr ""
 
 #. module: farm_nutrient
 #. odoo-python
@@ -57,13 +65,39 @@ msgstr ""
 #. module: farm_nutrient
 #. odoo-python
 #: code:addons/farm_nutrient/models/application.py:0
+msgid "%(p)s is not marked as permitted by %(a)s."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
 msgid "%(p)s on %(d)s: blackout period - %(b)s"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "%(p)s: %(a).1f of %(l)g t dry matter per ha in three years on %(b)s."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(p)s: %(a).1f t dry matter per ha of bio-waste on %(b)s in three years, "
+"above %(l)g t (%(s)s)."
 msgstr ""
 
 #. module: farm_nutrient
 #. odoo-python
 #: code:addons/farm_nutrient/models/plan.py:0
 msgid "%s already has an approved fertilizer requirement. Cancel it first."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "%s has no DüV crop code: no deduction for crop residues. Check it."
 msgstr ""
 
 #. module: farm_nutrient
@@ -98,8 +132,44 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_nutrient/models/application.py:0
 msgid ""
+"%s: dry matter content or a weight unit is missing; the BioAbfV limit cannot"
+" be checked."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "%s: enter the source of the Nmin value (reference)."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
 "%s: no approved P2O5 soil analysis in the last 6 years (§ 4 (4) DüV, fields "
 "of 1 ha or more)."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%s: no quality document (Prüfzeugnis / delivery note) recorded on the "
+"product."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid ""
+"%s: state how Nmin was determined (own sample, recommendation of the Land "
+"authority or comparable sites) before approving (§ 4 (4) DüV)."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "%s: the Nmin soil sample is missing or not approved."
 msgstr ""
 
 #. module: farm_nutrient
@@ -200,6 +270,11 @@ msgid "A later surcharge needs a reason (§ 3 (3) DüV)."
 msgstr ""
 
 #. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Above the N limits of the organic association (not part of Anlage 5)."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__significant_n
 msgid ""
 "Above this a fertilizer requirement must exist before applying (§ 3 (2), § "
@@ -214,6 +289,7 @@ msgstr ""
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__active
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__active
 msgid "Active"
 msgstr ""
 
@@ -358,6 +434,11 @@ msgid "Approved Date"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__compost_flat_kg_per_t
+msgid "Approved compost: kg N per t fresh mass"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__nutrient_plan_id
 msgid "Approved fertilizer requirement"
 msgstr ""
@@ -380,6 +461,21 @@ msgstr ""
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.product_template_form_view_nutrient
 msgid "As fertilizer (per unit of measure)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__association_exceeded
+msgid "Association Exceeded"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__association_n_ha
+msgid "Association: credited N (kg N/ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__association_purchased_n_ha
+msgid "Association: credited purchased N (kg N/ha)"
 msgstr ""
 
 #. module: farm_nutrient
@@ -435,6 +531,29 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__bed_area_ha
 msgid "Bed size (ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__bioabfv
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_bioabfv
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_bioabfv
+msgid "Bio-waste (BioAbfV)"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "BioAbfV § 6"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__bioabfv_limit_t
+msgid "BioAbfV: dry matter limit (t/ha in 3 years)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__bioabfv_limit_low_metal_t
+msgid "BioAbfV: limit with low heavy metals (t/ha)"
 msgstr ""
 
 #. module: farm_nutrient
@@ -503,9 +622,61 @@ msgid "Company"
 msgstr ""
 
 #. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_organic_association_form
+msgid "Compost"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__compost
 #: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__compost
-msgid "Compost"
+msgid "Compost (other)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__compost_n1_ha
+msgid "Compost N 1 year before (kg N/ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__compost_n2_ha
+msgid "Compost N 2 years before (kg N/ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__compost_n3_ha
+msgid "Compost N 3 years before (kg N/ha)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__compost_tm_limit_t
+msgid "Compost limit (t dry matter/ha in 3 years)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__compost_tm_limit_certified_t
+msgid "Compost limit, quality-assured (t dry matter/ha in 3 years)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_bioabfv
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_bioabfv
+msgid ""
+"Compost or digestate from bio-waste: the BioAbfV dry matter limit applies."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__compost_followup_first_pct
+msgid "Compost: N credited 1st following year (%)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__compost_followup_next_pct
+msgid "Compost: N credited 2nd and 3rd following year (%)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__compost_years
+msgid "Compost: averaging period (years)"
 msgstr ""
 
 #. module: farm_nutrient
@@ -522,6 +693,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__create_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__create_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -534,7 +706,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__create_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__create_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_organic_association_form
+msgid "Credited N"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__n_limit_ha
+msgid ""
+"Credited N from farm manure and organic fertilizers, average of the outdoor "
+"area. 0 = not checked."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__purchased_n_limit_ha
+msgid "Credited N from fertilizers not produced on the farm. 0 = not checked."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__credit_fast_pct
+msgid "Credited share, slurry / commercial organic (%)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__credit_slow_pct
+msgid "Credited share, solid manure / compost (%)"
 msgstr ""
 
 #. module: farm_nutrient
@@ -620,8 +820,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_ledger__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_quick_entry__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_template__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_res_company__display_name
@@ -646,6 +848,23 @@ msgid "Draft"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_dry_matter_pct
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_dry_matter_pct
+msgid "Dry matter (%)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__dry_matter_t
+msgid "Dry matter (t)"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "DüV code %s of the previous crop is not in the rule set."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_duev_code
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_duev_code
 msgid "DüV crop code"
@@ -663,6 +882,16 @@ msgid ""
 "Düngejahr (§ 2 DüV): calendar year by default; a farm may use another "
 "12-month period. Annual summary, significant amounts and the 170 kg limit "
 "follow this period."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__rules_version
+msgid "E.g. 'Bioland-Richtlinien 23./24.03.2026'."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__nmin_reference
+msgid "E.g. 'LWK Nmin-Richtwerte 15.03.2027' or a lab report no."
 msgstr ""
 
 #. module: farm_nutrient
@@ -714,6 +943,11 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model,name:farm_nutrient.model_farm_bed
 msgid "Farm bed"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_ledger
+msgid "Farm fertilizer totals"
 msgstr ""
 
 #. module: farm_nutrient
@@ -895,6 +1129,11 @@ msgid "Fields"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__verified
+msgid "Figures checked against the guidelines"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_annual__state__final
 msgid "Final"
 msgstr ""
@@ -928,8 +1167,39 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__compost_tm_limit_certified_t
+msgid "For compost marked as quality-assured (RAL/BGK); 0 = as above."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__fresh_mass_t
+msgid "Fresh mass (t)"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__soil_p2o5
 msgid "From the latest approved soil sample of the bed/field."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__compost_green
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__compost_green
+msgid "Green waste compost"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__exclude_greenhouse
+msgid "Greenhouse beds and their applications are left out of the average."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__exclude_greenhouse
+msgid "Greenhouses not included"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__rules_version
+msgid "Guidelines version"
 msgstr ""
 
 #. module: farm_nutrient
@@ -946,6 +1216,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__has_message
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__has_message
 msgid "Has Message"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_bioabfv_low_metal
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_bioabfv_low_metal
+msgid "Heavy metals below § 4 (3) Satz 2 BioAbfV"
 msgstr ""
 
 #. module: farm_nutrient
@@ -982,8 +1258,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_ledger__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_quick_entry__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_product_template__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_res_company__id
@@ -1002,6 +1280,13 @@ msgstr ""
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_has_error
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__compost_flat_kg_per_t
+msgid ""
+"If set, compost marked as approved by the association counts with this flat "
+"value instead of the credited share (Bioland Anhang 5.12.2: 2 kg N/t FM)."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1037,6 +1322,13 @@ msgid "Is Organic"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_res_company__farm_association_id
+msgid ""
+"Its fertilizer rules apply in addition to EU organic and DüV (only for "
+"organic farms)."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__k2o
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__k2o_kg
 msgid "K2O (kg)"
@@ -1062,6 +1354,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__write_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__write_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -1074,12 +1367,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__write_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__write_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__write_date
 msgid "Last Updated on"
 msgstr ""
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__surcharge_max_pct
 msgid "Later surcharge max. (%)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__verified
+msgid ""
+"Leave unchecked until the figures have been compared with the current "
+"guidelines."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1111,6 +1412,12 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__n_limit_ha
 msgid "Line 12 + line 13: the available N that may be applied."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__n_requirement
+msgid ""
+"Line 12 of the fertilizer requirements x area, without later surcharges."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1177,13 +1484,38 @@ msgid "N limit (kg N/ha)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_limit
+msgid "N limit incl. later surcharges (kg N)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N limit incl. later surcharges (§ 3 (3))"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__n_limit
+msgid "N limit incl. surcharges (kg)"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
 msgid "N limit kg/ha"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__n_limit_ha
+msgid "N limit outdoor vegetables (kg N/ha and year)"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_limit_total
 msgid "N limit total (kg N)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_organic_association_form
+msgid "N limits"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1263,6 +1595,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__name
 msgid "Name"
 msgstr ""
 
@@ -1300,13 +1633,26 @@ msgid "Nitrate area: reduced requirement (kg N/ha)"
 msgstr ""
 
 #. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"Nitrate areas (farm, %(y)s): available N %(a).1f kg exceeds the reduced "
+"requirement %(r).1f kg (%(t).1f kg minus %(p)s %%)."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__red_area_only
 msgid "Nitrate areas only"
 msgstr ""
 
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
-msgid "Nitrate areas: applied N above the reduced requirement."
+msgid "Nitrate areas: applied N above the reduced requirement (§ 13a)."
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Nitrate areas: applied N within the reduced requirement (§ 13a)."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1324,6 +1670,16 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_sample_id
 msgid "Nmin / humus from sample"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_source
+msgid "Nmin determined by"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_reference
+msgid "Nmin reference"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1360,11 +1716,13 @@ msgstr ""
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__note
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__note
 msgid "Note"
 msgstr ""
 
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_organic_association_form
 msgid "Notes"
 msgstr ""
 
@@ -1460,7 +1818,7 @@ msgstr ""
 
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
-msgid "Organic N limit exceeded."
+msgid "Organic N limit exceeded (§ 6 (4))."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1487,6 +1845,29 @@ msgid ""
 msgstr ""
 
 #. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Organic N within the limit (§ 6 (4); compost averaged over 3 years)."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__association_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_res_company__farm_association_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Organic association"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_organic_association
+msgid "Organic association (fertilizer rules)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_organic_associations
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_organic_associations
+msgid "Organic associations"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_res_company__farm_organic
 msgid "Organic farm (EU 2018/848)"
 msgstr ""
@@ -1506,6 +1887,17 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__override_reason
 msgid "Override Reason"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_own_production
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_own_production
+msgid "Own farm manure or compost; otherwise the product counts as purchased."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__nmin_source__sample
+msgid "Own representative soil sample"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1584,6 +1976,14 @@ msgid "Per field"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_bioabfv_low_metal
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_bioabfv_low_metal
+msgid ""
+"Per the supplier's analysis: allows 30 instead of 20 t dry matter per ha in "
+"three years."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__yield_step_kg
 msgid "Per yield step (kg N/ha)"
 msgstr ""
@@ -1596,6 +1996,12 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__period_start
 msgid "Period Start"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_association_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_association_ids
+msgid "Permitted by associations"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1615,10 +2021,42 @@ msgid "Previous crop on the bed"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__own_production
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_own_production
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_own_production
+msgid "Produced on the farm"
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model,name:farm_nutrient.model_product_template
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__product_id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__product_id
 msgid "Product"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_quality_reference
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_quality_reference
+msgid ""
+"Prüfzeugnis / delivery note with the analysis (BioAbfV, DüMV, RAL/BGK)."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__purchased_n_limit_ha
+msgid "Purchased N limit (kg N/ha and year)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__quality_reference
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_quality_reference
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_quality_reference
+msgid "Quality document"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_quality_assured
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_quality_assured
+msgid "Quality-assured (RAL/BGK)"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1651,6 +2089,11 @@ msgstr ""
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
 msgid "Recalculate defaults"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__nmin_source__authority
+msgid "Recommendation of the Land authority / advisory service"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1721,8 +2164,18 @@ msgid "Reset to draft"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__residue_notice
+msgid "Residue Notice"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
 msgid "Result"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__nmin_source__comparable
+msgid "Results of comparable sites"
 msgstr ""
 
 #. module: farm_nutrient
@@ -1817,13 +2270,43 @@ msgid "State"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__compost_tm_limit_t
+msgid "Stricter limit of the association; 0 = only BioAbfV."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__yield_step_kg
 msgid "Surcharge/deduction per yield step (kg N/ha)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_dry_matter_pct
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_dry_matter_pct
+msgid "TM of the product as delivered (Prüfzeugnis)."
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "The DüV table gives no residue deduction for %s."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_association_ids
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_association_ids
+msgid ""
+"The association's positive list (e.g. Bioland Anhang 5.12.3) or the "
+"supplier's 'geeignet für ...' mark on the Prüfzeugnis."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.constraint,message:farm_nutrient.constraint_farm_nutrient_crop_value_code_uniq
 msgid "The crop code must be unique per rule set."
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_organic_association_form
+msgid "The figures have not been checked against the current guidelines."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1884,6 +2367,11 @@ msgid "Total N applied (kg)"
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_compost
+msgid "Total N from compost (kg)"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
 msgid "Total N kg"
 msgstr ""
@@ -1891,6 +2379,12 @@ msgstr ""
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_total_mineral
 msgid "Total N mineral (kg)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__organic_prev_n_ha
+msgid ""
+"Total N of organic fertilizers except compost, previous fertilizer year."
 msgstr ""
 
 #. module: farm_nutrient
@@ -1962,6 +2456,18 @@ msgid "Yield step (%)"
 msgstr ""
 
 #. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "credited N"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "credited purchased N"
+msgstr ""
+
+#. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
 msgid "fertilizer records were entered after the recording deadline."
 msgstr ""
@@ -2028,6 +2534,11 @@ msgid ""
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__compost_followup_first_pct
+msgid "§ 4 (1) Nr. 5 DüV."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__cover_surcharge
 msgid "§ 4 (1) no. 2 DüV."
 msgstr ""
@@ -2040,8 +2551,34 @@ msgid ""
 msgstr ""
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__nmin_source
+msgid "§ 4 (4) Nr. 1 DüV. Required for approval."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__bioabfv_limit_t
+msgid "§ 6 (1) BioAbfV."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__bioabfv_limit_low_metal_t
+msgid "§ 6 (1) Satz 2 BioAbfV: heavy metals below § 4 (3) Satz 2."
+msgstr ""
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__organic_n_limit
 msgid "§ 6 (4) DüV."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__compost_years
+msgid ""
+"§ 6 (4) Satz 2: compost N may be averaged over three years (510 kg/ha)."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__organic_n_per_ha
+msgid "§ 6 (4): compost counted with a third in each of three years."
 msgstr ""
 
 #. module: farm_nutrient

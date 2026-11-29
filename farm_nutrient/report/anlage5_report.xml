@@ -16,6 +16,8 @@
                                 <tr><td>Fertilizer requirement (total)</td>
                                     <td class="text-end" t-out="'%.1f' % o.n_requirement"/>
                                     <td class="text-end" t-out="'%.1f' % o.p2o5_requirement"/></tr>
+                                <tr t-if="o.n_limit != o.n_requirement"><td>N limit incl. later surcharges (§ 3 (3))</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_limit"/><td/></tr>
                                 <tr t-if="o.n_requirement_nitrate"><td>Requirement in nitrate areas, reduced by 20 %</td>
                                     <td class="text-end" t-out="'%.1f' % o.n_requirement_nitrate"/><td/></tr>
                                 <tr><td>Applied, mineral (total N)</td>
@@ -53,8 +55,12 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <p t-if="o.organic_limit_exceeded" class="text-danger">Organic N limit exceeded.</p>
-                        <p t-if="o.nitrate_exceeded" class="text-danger">Nitrate areas: applied N above the reduced requirement.</p>
+                        <p t-if="o.organic_limit_exceeded" class="text-danger">Organic N limit exceeded (§ 6 (4)).</p>
+                        <p t-else="" class="text-success">Organic N within the limit (§ 6 (4); compost averaged over 3 years).</p>
+                        <t t-if="o.n_requirement_nitrate">
+                            <p t-if="o.nitrate_exceeded" class="text-danger">Nitrate areas: applied N above the reduced requirement (§ 13a).</p>
+                            <p t-else="" class="text-success">Nitrate areas: applied N within the reduced requirement (§ 13a).</p>
+                        </t>
                         <p t-if="o.late_record_count" class="text-warning">
                             <t t-out="o.late_record_count"/> fertilizer records were entered after the recording deadline.
                         </p>

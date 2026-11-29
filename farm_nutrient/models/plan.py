@@ -7,7 +7,7 @@ official worksheet. All per-hectare values are kg/ha."""
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from .rules import ORGANIC_KINDS
+from .rules import COMPOST_KINDS, ORGANIC_KINDS
 
 LOCKED_STATES = ("approved", "cancel")
 
@@ -61,8 +61,19 @@ class FarmNutrientPlan(models.Model):
                                      "cycles of the same crop in the previous 5 years, else the yield level).")
     nmin = fields.Float("6 Nmin in soil (kg N/ha)")
     nmin_sample_id = fields.Many2one("farm.soil.sample", "Nmin / humus from sample")
+    nmin_source = fields.Selection([
+        ("sample", "Own representative soil sample"),
+        ("authority", "Recommendation of the Land authority / advisory service"),
+        ("comparable", "Results of comparable sites"),
+    ], "Nmin determined by", help="§ 4 (4) Nr. 1 DüV. Required for approval.")
+    nmin_reference = fields.Char("Nmin reference", help="E.g. 'LWK Nmin-Richtwerte 15.03.2027' or a lab report no.")
     humus_pct = fields.Float("Humus (%)")
-    organic_prev_n_ha = fields.Float("Organic N previous year (kg N/ha)")
+    organic_prev_n_ha = fields.Float("Organic N previous year (kg N/ha)",
+                                     help="Total N of organic fertilizers except compost, previous fertilizer year.")
+    compost_n1_ha = fields.Float("Compost N 1 year before (kg N/ha)")
+    compost_n2_ha = fields.Float("Compost N 2 years before (kg N/ha)")
+    compost_n3_ha = fields.Float("Compost N 3 years before (kg N/ha)")
+    residue_notice = fields.Char(compute="_compute_residue_notice")
     previous_cycle_id = fields.Many2one("farm.crop.cycle", "Previous crop on the bed")
     residue_late_nmin = fields.Boolean(
         "Nmin ≥ 4 weeks after incorporating residues",
@@ -140,7 +151,8 @@ class FarmNutrientPlan(models.Model):
             "nmin": nmin if nmin is not None and unit == "kg_ha" else 0.0,
             "humus_pct": humus if humus is not None and hunit == "pct" else 0.0,
             "nmin_sample_id": sample.id if (nmin is not None or humus is not None) else False,
-            "organic_prev_n_ha": self._farm_organic_prev(cycle),
+            "nmin_source": "sample" if nmin is not None and unit == "kg_ha" else False,
+            **self._farm_organic_history(cycle),
             "previous_cycle_id": previous.id,
             "residue_deduction": self._farm_residue(rules, previous, given.get("residue_late_nmin")),
             "p2o5_requirement_ha": avg * cycle.product_id.farm_p2o5_removal_per_dt,
@@ -159,14 +171,26 @@ class FarmNutrientPlan(models.Model):
         return _dt_per_ha(cycle.product_id, qty / area) or 0.0
 
     @api.model
-    def _farm_organic_prev(self, cycle):
-        start, end = cycle.company_id.farm_fertilizer_year_bounds(cycle.harvest_year - 1)
-        records = self.env["farm.nutrient.application"].search([
-            ("bed_id", "=", cycle.bed_id.id), ("state", "=", "done"),
-            ("date", ">=", start), ("date", "<=", end),
-            ("fertilizer_kind", "in", list(ORGANIC_KINDS))])
-        area = cycle.bed_id.area_ha
-        return sum(records.mapped("n_total_kg")) / area if area else 0.0
+    def _farm_organic_history(self, cycle):
+        """Organic N on the bed in the previous fertilizer years (§ 4 (1) Nr. 5): other organic
+        fertilizers of the previous year; compost of the three previous years. The fertilizer
+        year is that of the planting date (or 1 January of the harvest year)."""
+        company = cycle.company_id
+        ref = cycle.actual_plant_date or cycle.planned_plant_date or fields.Date.to_date(
+            "%s-01-01" % cycle.harvest_year)
+        _s, _e, year = company.farm_fertilizer_year(ref)
+        area = cycle.bed_id.area_ha or 0.0
+        Record = self.env["farm.nutrient.application"]
+
+        def per_ha(back, compost):
+            start, end = company.farm_fertilizer_year_bounds(year - back)
+            records = Record.search([
+                ("bed_id", "=", cycle.bed_id.id), ("state", "=", "done"),
+                ("date", ">=", start), ("date", "<=", end),
+                ("fertilizer_kind", "in", list(COMPOST_KINDS if compost else ORGANIC_KINDS - COMPOST_KINDS))])
+            return sum(records.mapped("n_total_kg")) / area if area else 0.0
+        return {"organic_prev_n_ha": per_ha(1, False), "compost_n1_ha": per_ha(1, True),
+                "compost_n2_ha": per_ha(2, True), "compost_n3_ha": per_ha(3, True)}
 
     @api.model
     def _farm_previous_cycle(self, cycle):
@@ -218,7 +242,7 @@ class FarmNutrientPlan(models.Model):
             rec.name = _("DBE %(c)s (%(d)s)", c=rec.crop_cycle_id.name or "", d=rec.date or "")
 
     @api.depends("n_demand", "yield_level_dt", "yield_step_kg", "avg_yield_dt", "nmin", "humus_pct",
-                 "organic_prev_n_ha", "residue_deduction", "cover_surcharge", "later_surcharge_ha", "area_ha",
+                 "organic_prev_n_ha", "compost_n1_ha", "compost_n2_ha", "compost_n3_ha", "residue_deduction", "cover_surcharge", "later_surcharge_ha", "area_ha",
                  "nitrate_area", "p2o5_requirement_ha", "rule_set_id")
     def _compute_requirement(self):
         for rec in self:
@@ -231,7 +255,10 @@ class FarmNutrientPlan(models.Model):
                 adjust = steps * rec.yield_step_kg * (1 if pct > 0 else -1)
             rec.yield_adjust = adjust
             rec.humus_deduction = rules.humus_deduction if rec.humus_pct > rules.humus_threshold_pct else 0.0
-            rec.organic_deduction = rec.organic_prev_n_ha * rules.organic_prev_year_pct / 100.0
+            rec.organic_deduction = (rec.organic_prev_n_ha * rules.organic_prev_year_pct
+                                     + rec.compost_n1_ha * rules.compost_followup_first_pct
+                                     + (rec.compost_n2_ha + rec.compost_n3_ha) * rules.compost_followup_next_pct
+                                     ) / 100.0
             requirement = (rec.n_demand - rec.nmin + adjust - rec.humus_deduction - rec.organic_deduction
                            - rec.residue_deduction + rec.cover_surcharge)
             rec.n_requirement_ha = max(0.0, requirement)
@@ -290,12 +317,39 @@ class FarmNutrientPlan(models.Model):
                               "Cancel it and determine a new one."))
         return super().write(vals)
 
+    @api.depends("previous_cycle_id", "rule_set_id", "residue_deduction")
+    def _compute_residue_notice(self):
+        for rec in self:
+            prev = rec.previous_cycle_id
+            code = prev.product_id.farm_duev_code
+            value = code and rec.rule_set_id.crop_value_ids.filtered(lambda v: v.code == code)[:1]
+            if prev and not code:
+                rec.residue_notice = _("%s has no DüV crop code: no deduction for crop residues. Check it.",
+                                       prev.product_id.display_name)
+            elif prev and not value:
+                rec.residue_notice = _("DüV code %s of the previous crop is not in the rule set.", code)
+            elif prev and value and not value.residue_known:
+                rec.residue_notice = _("The DüV table gives no residue deduction for %s.", value.name)
+            else:
+                rec.residue_notice = False
+
     def action_approve(self):
         for rec in self:
             if rec.state != "draft":
                 raise UserError(_("Only draft requirements can be approved."))
             if not rec.crop_value_id:
                 raise ValidationError(_("Choose the crop (DüV) for %s.", rec.crop_cycle_id.name))
+            # § 4 (4) Nr. 1: Nmin from a sample, the Land authority's recommendation or comparable sites
+            if not rec.nmin_source:
+                raise ValidationError(_(
+                    "%s: state how Nmin was determined (own sample, recommendation of the Land authority "
+                    "or comparable sites) before approving (§ 4 (4) DüV).", rec.crop_cycle_id.name))
+            if rec.nmin_source == "sample" and rec.nmin_sample_id.state != "approved":
+                raise ValidationError(_("%s: the Nmin soil sample is missing or not approved.", rec.crop_cycle_id.name))
+            if rec.nmin_source != "sample" and not (rec.nmin_reference or "").strip():
+                raise ValidationError(_("%s: enter the source of the Nmin value (reference).", rec.crop_cycle_id.name))
+            if rec.residue_notice:
+                rec.message_post(body=rec.residue_notice)
             rec.write({"state": "approved", "approved_by_id": self.env.user.id,
                        "approved_date": fields.Datetime.now()})
         return True

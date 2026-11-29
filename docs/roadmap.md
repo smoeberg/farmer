@@ -11,7 +11,9 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | Schlagpass pr. mark og høstår | ✅ | `farm_core` (+ PS/DüV-afsnit) |
 | BVL-kontrol: godkendelse, område, dosis, antal, interval, BBCH, Sachkunde, karenstid | ✅ (live-API afprøvet 29.11.2026) | `farm_crop_protection` |
 | PS-optegnelser og maskinlæsbar eksport (2027) | 🟡 CSV/JSON klar, officielt format afventes | `farm_crop_protection` |
-| DüV: behovsberegning, restmængde, advarsler, Sperrfristen, Nitratgebiete, 170 kg | ✅ (forbundsregler) | `farm_nutrient` |
+| DüV: behovsberegning, Nmin-kilde, restmængde, advarsler, Sperrfristen, Nitratgebiete (også bedriftsniveau), 170/510 kg inkl. kompost | ✅ (forbundsregler) |
+| BioAbfV: tørstofgrænse 20/30 t på 3 år | ✅ | `farm_nutrient` |
+| Anbauverband (Bioland afstemt, Naturland som skabelon): positivliste, N-grænser med anrechnung | ✅ | `farm_nutrient` | `farm_nutrient` |
 | Anlage 5-årssum | ✅ | `farm_nutrient` |
 | Økologisk drift: kun tilladte gødninger | ✅ (flag pr. produkt) | `farm_nutrient` |
 | Dækningsbidrag pr. forløb, afgrøde, mark og år | ✅ | `farm_bi` |

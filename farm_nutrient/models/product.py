@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 
-from .rules import FERTILIZER_KINDS
+from .rules import ANLAGE3_DEFAULT_PCT, FERTILIZER_KINDS
 
 
 class ProductTemplate(models.Model):
@@ -20,6 +20,14 @@ class ProductTemplate(models.Model):
     farm_organic_permitted = fields.Boolean(
         "Permitted in organic production",
         help="Listed in Annex II of Reg. (EU) 2021/1165 (and, if relevant, allowed by the organic association).")
+    farm_dry_matter_pct = fields.Float("Dry matter (%)", help="TM of the product as delivered (Prüfzeugnis).")
+    farm_bioabfv = fields.Boolean("Bio-waste (BioAbfV)",
+                                  help="Compost or digestate from bio-waste: the BioAbfV dry matter limit applies.")
+    farm_bioabfv_low_metal = fields.Boolean(
+        "Heavy metals below § 4 (3) Satz 2 BioAbfV",
+        help="Per the supplier's analysis: allows 30 instead of 20 t dry matter per ha in three years.")
+    farm_quality_reference = fields.Char(
+        "Quality document", help="Prüfzeugnis / delivery note with the analysis (BioAbfV, DüMV, RAL/BGK).")
     farm_is_fertilizer = fields.Boolean("Fertilizer", compute="_compute_farm_is_fertilizer", store=True)
     farm_duev_code = fields.Char("DüV crop code",
                                  help="Code of the crop in the DüV rule set (Anlage 4 Tabelle 4), e.g. moehren_wasch.")
@@ -30,6 +38,29 @@ class ProductTemplate(models.Model):
     def _compute_farm_is_fertilizer(self):
         for rec in self:
             rec.farm_is_fertilizer = rec.farm_n_per_unit > 0 or rec.farm_p2o5_per_unit > 0
+
+    @api.onchange("farm_fertilizer_kind")
+    def _onchange_farm_fertilizer_kind(self):
+        """Anlage 3 minimum efficiency as a starting value (arable land)."""
+        untouched = self.farm_n_available_pct in (0.0, 100.0, *ANLAGE3_DEFAULT_PCT.values())
+        if untouched:
+            self.farm_n_available_pct = ANLAGE3_DEFAULT_PCT.get(self.farm_fertilizer_kind, 100.0)
+
+    def _farm_dry_matter_t(self, qty):
+        """Tonnes of dry matter in ``qty`` units, or None if the product is not sold by weight
+        or has no dry matter content."""
+        self.ensure_one()
+        if not self.farm_dry_matter_pct:
+            return None
+        kg = self.env.ref("uom.product_uom_kgm")
+
+        def root(u):
+            while u.relative_uom_id:
+                u = u.relative_uom_id
+            return u
+        if root(self.uom_id) != root(kg):
+            return None
+        return self.uom_id._compute_quantity(qty, kg, round=False) / 1000.0 * self.farm_dry_matter_pct / 100.0
 
     def _farm_nutrients(self, qty):
         """Nutrients (kg) in ``qty`` units of the product's own UoM."""
