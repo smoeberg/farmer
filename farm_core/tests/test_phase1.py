@@ -196,3 +196,13 @@ class TestPhase1(FarmCase):
             "entry_type": "fertilize", "crop_cycle_id": cycle.id, "product_id": self.ass.id})
         with self.assertRaises(ValidationError):
             half.action_save()
+
+    def test_field_passport(self):
+        measure = self._measure()
+        measure.action_confirm()
+        wiz = self.env["farm.field.passport"].with_context(
+            active_model="farm.field", active_ids=self.field.ids).create({"year": 2027})
+        self.assertEqual(wiz.field_ids, self.field)
+        html = self.env["ir.actions.report"]._render_qweb_html("farm_core.report_field_passport", wiz.ids)[0]
+        self.assertIn(measure.name.encode(), html)
+        self.assertIn(b"016-1", html)

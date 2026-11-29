@@ -116,6 +116,10 @@ class TestCropProtection(FarmCase):
         try:
             self.env["farm.ppp.bvl"].sync_all()
             self.assertEqual(demo.use_ids.mapped("awg_id"), ["000001-00/00-001"])
+            withdrawn = self.env["farm.ppp.use"].with_context(active_test=False).search(
+                [("awg_id", "=", "000001-00/00-002")])
+            self.assertTrue(withdrawn, "withdrawn uses are archived, not deleted")
+            self.assertFalse(withdrawn.active)
         finally:
             self.fixture[key] = saved
 
@@ -278,6 +282,88 @@ class TestCropProtection(FarmCase):
         self.assertEqual(measure.measure_type, "plant_protection")
         rec = measure.ppp_application_ids
         self.assertEqual((rec.target, rec.bbch_stage, rec.waiting_days), ("Möhrenschwärze", "45", 21))
+
+    # ---------------------------------------------------------------- review fixes
+    def _code(self, code, text):
+        self.env["farm.ppp.code"].create({"code": code, "list_no": 5, "lang": "DE", "text": text})
+
+    def test_area_of_use_against_production_system(self):
+        """ANWENDUNGSBEREICH: a greenhouse-only use blocks on open-field beds and vice versa."""
+        self._code("G", "Gewächshaus")
+        self._code("F", "Freiland")
+        uses = self.fungicide.farm_ppp_product_id.use_ids
+        uses.write({"area_code": "G"})
+        self._assert_blocked(self._spray(self.carrot_cycle, self.fungicide, 1.2), "area")
+        self.carrot_cycle.bed_id.production_system = "greenhouse"
+        m = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m.action_ppp_check()
+        self.assertNotIn("area", self._rules(m, "block") | self._rules(m, "warning"))
+        self.carrot_cycle.bed_id.production_system = "tunnel"      # tunnel: label decides, no block
+        m2 = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m2.action_ppp_check()
+        self.assertNotIn("area", self._rules(m2, "block"))
+        uses.write({"area_code": "X9"})                             # unknown code -> warning only
+        self.carrot_cycle.bed_id.production_system = "open_field"
+        m3 = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m3.action_ppp_check()
+        self.assertIn("area", self._rules(m3, "warning"))
+
+    def test_waiting_time_respects_area_of_use(self):
+        self._code("G", "Gewächshaus")
+        self._code("F", "Freiland")
+        use = self.fungicide.farm_ppp_product_id.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-001")
+        wait = use.wait_ids.filtered(lambda w: w.crop_code == "DAUCS")
+        self.assertEqual(use.waiting_days("DAUCS", "open_field")[0], 21)
+        wait.area_code = "G"           # the specific row is for greenhouses only
+        self.assertEqual(use.waiting_days("DAUCS", "open_field")[0], 14)   # falls back to group row
+        self.assertEqual(use.waiting_days("DAUCS", "greenhouse")[0], 21)
+
+    def test_dose_conditions_are_flagged(self):
+        use = self.fungicide.farm_ppp_product_id.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-001")
+        use.dose_ids[:1].condition = "bei 200-400 l Wasser/ha"
+        use.write({"dose_ids": [(0, 0, {"condition": "bei Bandspritzung", "max_amount": 0.8, "unit": "l/ha"})]})
+        m = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m.action_ppp_check()
+        self.assertIn("dose_condition", self._rules(m, "warning"))
+
+    def test_stale_bvl_data_warns(self):
+        params = self.env["ir.config_parameter"].sudo()
+        m = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m.action_ppp_check()
+        self.assertNotIn("bvl_stale", self._rules(m, "warning"))
+        params.set_str("farm_crop_protection.last_sync", "2020-01-01 00:00:00")
+        m.action_ppp_check()
+        self.assertIn("bvl_stale", self._rules(m, "warning"))
+
+    def test_sync_error_isolated_per_product(self):
+        key = ("mittel", (("kennr", "000002-00"),))
+        saved = self.fixture.get(key)
+        self.fixture[key] = "boom"          # make the fake raise for this product only
+        try:
+            errors = self.env["farm.ppp.bvl"].sync_products(["000001-00", "000002-00"])
+        finally:
+            self.fixture[key] = saved
+        self.assertEqual(len(errors), 1)
+        self.assertIn("000002-00", errors[0])
+        self.assertTrue(self.env["farm.ppp.product"].search([("kennr", "=", "000001-00")]))
+
+    def test_check_rows_read_only_for_users(self):
+        from odoo.exceptions import AccessError  # noqa: PLC0415
+        user = self.env["res.users"].create({
+            "name": "Feld PS", "login": "feld_ppp",
+            "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id])]})
+        m = self._spray(self.carrot_cycle, self.fungicide, 1.2).with_user(user)
+        m.action_ppp_check()
+        with self.assertRaises(AccessError):
+            m.ppp_check_ids.unlink()
+
+    def test_field_passport_lists_records(self):
+        m = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        m.action_confirm()
+        wiz = self.env["farm.field.passport"].create({"field_ids": [(6, 0, self.field.ids)], "year": 2027})
+        html = self.env["ir.actions.report"]._render_qweb_html("farm_core.report_field_passport", wiz.ids)[0]
+        self.assertIn(b"Plant protection", html)
+        self.assertIn(b"000001-00", html)
 
 
 @tagged("post_install", "-at_install", "farm")

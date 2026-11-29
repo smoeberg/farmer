@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_anlage5">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h3>Annual farm nutrient summary <t t-out="o.year"/> (Anlage 5 DüV)</h3>
+                        <p>
+                            <span t-field="o.company_id.name"/> · Farm area: <span t-out="'%.2f' % o.area_ha"/> ha ·
+                            Due: <span t-field="o.deadline"/> · Status: <span t-field="o.state"/>
+                        </p>
+                        <table class="table table-sm">
+                            <thead><tr><th/><th class="text-end">N (kg)</th><th class="text-end">P2O5 (kg)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Fertilizer requirement (total)</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_requirement"/>
+                                    <td class="text-end" t-out="'%.1f' % o.p2o5_requirement"/></tr>
+                                <tr t-if="o.n_requirement_nitrate"><td>Requirement in nitrate areas, reduced by 20 %</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_requirement_nitrate"/><td/></tr>
+                                <tr><td>Applied, mineral (total N)</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_total_mineral"/><td/></tr>
+                                <tr><td>Applied, organic and organic-mineral (total N)</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_total_organic"/><td/></tr>
+                                <tr><td>Applied, total</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_total"/>
+                                    <td class="text-end" t-out="'%.1f' % o.p2o5"/></tr>
+                                <tr><td>Applied, available N</td>
+                                    <td class="text-end" t-out="'%.1f' % o.n_available"/><td/></tr>
+                                <tr><td>Organic N per ha (farm average)</td>
+                                    <td class="text-end" t-out="'%.1f' % o.organic_n_per_ha"/><td/></tr>
+                            </tbody>
+                        </table>
+                        <h5>Per field</h5>
+                        <table class="table table-sm">
+                            <thead><tr>
+                                <th>Field</th><th class="text-end">ha</th><th>Nitrate area</th>
+                                <th class="text-end">N requirement</th><th class="text-end">N mineral</th>
+                                <th class="text-end">N organic</th><th class="text-end">N available</th>
+                                <th class="text-end">P2O5 requirement</th><th class="text-end">P2O5</th>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="l">
+                                    <td t-out="l.field_id.display_name"/>
+                                    <td class="text-end" t-out="'%.2f' % l.area_ha"/>
+                                    <td><t t-if="l.nitrate_area">yes</t></td>
+                                    <td class="text-end" t-out="'%.1f' % l.n_requirement"/>
+                                    <td class="text-end" t-out="'%.1f' % l.n_total_mineral"/>
+                                    <td class="text-end" t-out="'%.1f' % l.n_total_organic"/>
+                                    <td class="text-end" t-out="'%.1f' % l.n_available"/>
+                                    <td class="text-end" t-out="'%.1f' % l.p2o5_requirement"/>
+                                    <td class="text-end" t-out="'%.1f' % l.p2o5"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p t-if="o.organic_limit_exceeded" class="text-danger">Organic N limit exceeded.</p>
+                        <p t-if="o.nitrate_exceeded" class="text-danger">Nitrate areas: applied N above the reduced requirement.</p>
+                        <p t-if="o.late_record_count" class="text-warning">
+                            <t t-out="o.late_record_count"/> fertilizer records were entered after the recording deadline.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_anlage5" model="ir.actions.report">
+        <field name="name">Anlage 5 DüV</field>
+        <field name="model">farm.nutrient.annual</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">farm_nutrient.report_anlage5</field>
+        <field name="print_report_name">'Anlage5_DueV_%s' % object.year</field>
+        <field name="binding_model_id" ref="model_farm_nutrient_annual"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

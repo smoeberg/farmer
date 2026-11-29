@@ -343,6 +343,7 @@
                             <field name="quantity" readonly="state != 'draft'"/>
                             <field name="uom_id"/>
                             <field name="quality" readonly="state != 'draft'"/>
+                            <field name="is_final" readonly="state != 'draft'"/>
                             <field name="lot_id"/>
                             <field name="picking_id"/>
                         </group>

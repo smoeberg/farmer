@@ -13,7 +13,7 @@ class FarmMeasure(models.Model):
 
     def action_return(self):
         res = super().action_return()
-        self.ppp_application_ids.write({"state": "reversed"})
+        self.ppp_application_ids.sudo().write({"state": "reversed"})
         return res
 
 
@@ -56,3 +56,11 @@ class FarmQuickEntry(models.TransientModel):
         if self.is_ppp and vals.get("measure_type") not in ("plant_protection",):
             vals["measure_type"] = "plant_protection"
         return vals
+
+
+class FarmFieldPassport(models.TransientModel):
+    _inherit = "farm.field.passport"
+
+    def _ppp_records(self, field):
+        return self.env["farm.ppp.application"].search([
+            ("field_id", "=", field.id), ("crop_cycle_id.harvest_year", "=", self.year)], order="date, id")

@@ -24,6 +24,8 @@ class FarmHarvest(models.Model):
     picking_id = fields.Many2one("stock.picking", readonly=True, copy=False)
     task_id = fields.Many2one("project.task", "Planned task", index="btree_not_null")
     state = fields.Selection([("draft", "Draft"), ("done", "Done")], default="draft", required=True, copy=False)
+    is_final = fields.Boolean("Last pick", help="Harvest of this crop cycle is complete with this pick. "
+                                                "Earlier picks keep the crop cycle active.")
 
     @api.depends("crop_cycle_id", "date")
     def _compute_name(self):
@@ -56,10 +58,14 @@ class FarmHarvest(models.Model):
             product = rec.product_id
             if not product.is_storable:
                 raise ValidationError(_("The crop product must track inventory."))
+            if not product.tracking and rec._farm_require_lot():
+                raise ValidationError(_(
+                    "%s is not tracked by lots. Harvests must be traceable to their crop cycle "
+                    "(EU 178/2002 Art. 18): set 'Track by lots' on the crop product.", product.display_name))
             warehouse = rec.bed_id.field_id.warehouse_id
             picking_type = warehouse._farm_picking_type("harvest")
             lot = False
-            if product.tracking != "none":
+            if product.tracking:
                 lot = self.env["stock.lot"].create({
                     "name": rec._lot_name(),
                     "product_id": product.id,
@@ -95,6 +101,16 @@ class FarmHarvest(models.Model):
                 raise UserError(_("Harvest transfer %s could not be validated.", picking.name))
             rec.write({"lot_id": lot.id if lot else False, "picking_id": picking.id, "state": "done"})
             rec.task_id._farm_mark_done()
-            if rec.crop_cycle_id.state in ("draft", "planned", "active"):
-                rec.crop_cycle_id.state = "harvested"
+            cycle = rec.crop_cycle_id
+            if cycle.state in ("draft", "planned"):
+                cycle.state = "active"
+            if rec.is_final and cycle.state in ("draft", "planned", "active"):
+                cycle.write({"state": "harvested", "actual_harvest_end": rec.date})
         return True
+
+    @api.model
+    def _farm_require_lot(self):
+        """Lot tracking of crops is mandatory unless switched off explicitly
+        (system parameter farm_core.require_harvest_lot = 0)."""
+        value = self.env["ir.config_parameter"].sudo().get_str("farm_core.require_harvest_lot")
+        return (value or "1").strip().lower() not in ("0", "false", "no")

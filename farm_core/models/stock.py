@@ -8,6 +8,12 @@ class StockMove(models.Model):
 
     crop_cycle_id = fields.Many2one("farm.crop.cycle", index="btree_not_null", copy=True)
     farm_measure_id = fields.Many2one("farm.measure", index="btree_not_null", copy=True)
+    farm_measure_input_id = fields.Many2one("farm.measure.input", "Measure input line", index="btree_not_null",
+                                            copy=True, readonly=True)
+
+    def _prepare_merge_moves_distinct_fields(self):
+        # two input lines of the same product (e.g. two lots) stay two moves
+        return super()._prepare_merge_moves_distinct_fields() + ["farm_measure_input_id", "crop_cycle_id"]
     farm_is_harvest = fields.Boolean(copy=True)
 
     def _get_analytic_distribution(self):

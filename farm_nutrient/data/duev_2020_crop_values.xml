@@ -1,0 +1,863 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cv_2020_blumenkohl" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Blumenkohl</field>
+            <field name="code">blumenkohl</field>
+            <field name="yield_level_dt">350</field>
+            <field name="n_demand">300</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">80</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_brokkoli" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Brokkoli</field>
+            <field name="code">brokkoli</field>
+            <field name="yield_level_dt">150</field>
+            <field name="n_demand">310</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">100</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_buschbohnen" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Buschbohnen</field>
+            <field name="code">buschbohnen</field>
+            <field name="yield_level_dt">120</field>
+            <field name="n_demand">110</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_chicoreerueben" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Chicoréerüben</field>
+            <field name="code">chicoreerueben</field>
+            <field name="yield_level_dt">450</field>
+            <field name="n_demand">135</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">40</field>
+            <field name="nmin_week">4</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_chinakohl" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Chinakohl</field>
+            <field name="code">chinakohl</field>
+            <field name="yield_level_dt">700</field>
+            <field name="n_demand">210</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_dill_frischmarkt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Dill, Frischmarkt</field>
+            <field name="code">dill_frischmarkt</field>
+            <field name="yield_level_dt">200</field>
+            <field name="n_demand">85</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">5</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_dill_industrieware" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Dill, Industrieware</field>
+            <field name="code">dill_industrieware</field>
+            <field name="yield_level_dt">250</field>
+            <field name="n_demand">105</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">25</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_erdbeeren_pflanzung" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Erdbeeren, Pflanzung</field>
+            <field name="code">erdbeeren_pflanzung</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">60</field>
+            <field name="sampling_depth">0-30</field>
+            <field name="residue_deduction">0</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_erdbeeren_fruehjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Erdbeeren, Frühjahr</field>
+            <field name="code">erdbeeren_fruehjahr</field>
+            <field name="yield_level_dt">140</field>
+            <field name="n_demand">60</field>
+            <field name="sampling_depth">0-30</field>
+            <field name="residue_deduction">0</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_erdbeeren_nach_ernte" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Erdbeeren, nach Ernte</field>
+            <field name="code">erdbeeren_nach_ernte</field>
+            <field name="yield_level_dt">140</field>
+            <field name="n_demand">60</field>
+            <field name="sampling_depth">0-30</field>
+            <field name="residue_deduction">0</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_feldsalat" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Feldsalat</field>
+            <field name="code">feldsalat</field>
+            <field name="yield_level_dt">80</field>
+            <field name="n_demand">85</field>
+            <field name="sampling_depth">15</field>
+            <field name="residue_deduction">5</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_feldsalat_grossblaettrig" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Feldsalat, großblättrig</field>
+            <field name="code">feldsalat_grossblaettrig</field>
+            <field name="yield_level_dt">130</field>
+            <field name="n_demand">110</field>
+            <field name="sampling_depth">15</field>
+            <field name="residue_deduction">5</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_gemueseerbse" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Gemüseerbse</field>
+            <field name="code">gemueseerbse</field>
+            <field name="yield_level_dt">80</field>
+            <field name="n_demand">85</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">65</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_gruenkohl" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Grünkohl</field>
+            <field name="code">gruenkohl</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">200</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">35</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_gurke_einleger" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Gurke, Einleger</field>
+            <field name="code">gurke_einleger</field>
+            <field name="yield_level_dt">800</field>
+            <field name="n_demand">210</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">50</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_knollenfenchel" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Knollenfenchel</field>
+            <field name="code">knollenfenchel</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">200</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_kohlrabi" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Kohlrabi</field>
+            <field name="code">kohlrabi</field>
+            <field name="yield_level_dt">450</field>
+            <field name="n_demand">230</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_kuerbis" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Kürbis</field>
+            <field name="code">kuerbis</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">50</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_mairueben_mit_laub" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Mairüben (mit Laub)</field>
+            <field name="code">mairueben_mit_laub</field>
+            <field name="yield_level_dt">650</field>
+            <field name="n_demand">170</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">15</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_moehren_bund" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Möhren, Bund-</field>
+            <field name="code">moehren_bund</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">115</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">4</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_moehren_industrie" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Möhren, Industrie</field>
+            <field name="code">moehren_industrie</field>
+            <field name="yield_level_dt">900</field>
+            <field name="n_demand">165</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_moehren_wasch" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Möhren, Wasch-</field>
+            <field name="code">moehren_wasch</field>
+            <field name="yield_level_dt">700</field>
+            <field name="n_demand">125</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_pastinake" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Pastinake</field>
+            <field name="code">pastinake</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">50</field>
+            <field name="nmin_week">4</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_petersilie_blatt_bis_1_schnitt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Petersilie, Blatt-, bis 1. Schnitt</field>
+            <field name="code">petersilie_blatt_bis_1_schnitt</field>
+            <field name="yield_level_dt">240</field>
+            <field name="n_demand">160</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">4</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_petersilie_blatt_nach_einem_schnitt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Petersilie, Blatt-, nach einem Schnitt</field>
+            <field name="code">petersilie_blatt_nach_einem_schnitt</field>
+            <field name="yield_level_dt">160</field>
+            <field name="n_demand">100</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_petersilie_wurzel" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Petersilie, Wurzel-</field>
+            <field name="code">petersilie_wurzel</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">130</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_porree" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Porree</field>
+            <field name="code">porree</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">250</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">55</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_radies" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Radies</field>
+            <field name="code">radies</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">110</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">5</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rettich_bund" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rettich, Bund-</field>
+            <field name="code">rettich_bund</field>
+            <field name="yield_level_dt">500</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_rettich_deutsch" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rettich, deutsch</field>
+            <field name="code">rettich_deutsch</field>
+            <field name="yield_level_dt">550</field>
+            <field name="n_demand">175</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_rettich_japanisch" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rettich, japanisch</field>
+            <field name="code">rettich_japanisch</field>
+            <field name="yield_level_dt">1000</field>
+            <field name="n_demand">230</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">45</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_rhabarber_1_standjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, 1. Standjahr</field>
+            <field name="code">rhabarber_1_standjahr</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">130</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_2_standjahr_austrieb" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, 2. Standjahr, Austrieb</field>
+            <field name="code">rhabarber_2_standjahr_austrieb</field>
+            <field name="yield_level_dt">100</field>
+            <field name="n_demand">100</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_3_standjahr_austrieb" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, 3. Standjahr, Austrieb</field>
+            <field name="code">rhabarber_3_standjahr_austrieb</field>
+            <field name="yield_level_dt">200</field>
+            <field name="n_demand">120</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_ab_4_standjahr_austrieb" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, ab 4. Standjahr, Austrieb</field>
+            <field name="code">rhabarber_ab_4_standjahr_austrieb</field>
+            <field name="yield_level_dt">350</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_2_standjahr_nach_ernte" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, 2. Standjahr, nach Ernte</field>
+            <field name="code">rhabarber_2_standjahr_nach_ernte</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_3_standjahr_nach_ernte" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, 3. Standjahr, nach Ernte</field>
+            <field name="code">rhabarber_3_standjahr_nach_ernte</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">170</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rhabarber_ab_4_standjahr_nach_ernte" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rhabarber, ab 4. Standjahr, nach Ernte</field>
+            <field name="code">rhabarber_ab_4_standjahr_nach_ernte</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rosenkohl" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rosenkohl</field>
+            <field name="code">rosenkohl</field>
+            <field name="yield_level_dt">250</field>
+            <field name="n_demand">310</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">130</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_rote_rueben" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rote Rüben</field>
+            <field name="code">rote_rueben</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">250</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">50</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rotkohl" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rotkohl</field>
+            <field name="code">rotkohl</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">260</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">60</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_rucola_feinware" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rucola, Feinware</field>
+            <field name="code">rucola_feinware</field>
+            <field name="yield_level_dt">175</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">20</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_rucola_grobware" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Rucola, Grobware</field>
+            <field name="code">rucola_grobware</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">210</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">20</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_baby_leaf_lettuce" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Baby Leaf Lettuce</field>
+            <field name="code">salate_baby_leaf_lettuce</field>
+            <field name="yield_level_dt">140</field>
+            <field name="n_demand">90</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">0</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_blatt_gruen" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Blatt-, grün</field>
+            <field name="code">salate_blatt_gruen</field>
+            <field name="yield_level_dt">350</field>
+            <field name="n_demand">130</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_blatt_rot" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Blatt-, rot</field>
+            <field name="code">salate_blatt_rot</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">115</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_eissalat" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Eissalat</field>
+            <field name="code">salate_eissalat</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">175</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">15</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_endivien_frisee" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Endivien, Frisée</field>
+            <field name="code">salate_endivien_frisee</field>
+            <field name="yield_level_dt">350</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">15</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_endivien_glattblaettrig" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Endivien, glattblättrig</field>
+            <field name="code">salate_endivien_glattblaettrig</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">190</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">20</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_kopfsalat" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Kopfsalat</field>
+            <field name="code">salate_kopfsalat</field>
+            <field name="yield_level_dt">500</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_radicchio" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Radicchio</field>
+            <field name="code">salate_radicchio</field>
+            <field name="yield_level_dt">280</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_verschiedene_arten" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, verschiedene Arten</field>
+            <field name="code">salate_verschiedene_arten</field>
+            <field name="yield_level_dt">450</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_romana" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Romana</field>
+            <field name="code">salate_romana</field>
+            <field name="yield_level_dt">450</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_romana_herzen" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Romana Herzen</field>
+            <field name="code">salate_romana_herzen</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">150</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">15</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_salate_zuckerhut" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Salate, Zuckerhut</field>
+            <field name="code">salate_zuckerhut</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">190</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">20</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_schnittlauch_gesaet_bis_1_schnitt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Schnittlauch, gesät, bis 1. Schnitt</field>
+            <field name="code">schnittlauch_gesaet_bis_1_schnitt</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">210</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_schnittlauch_gesaet_nach_einem_schnitt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Schnittlauch, gesät, nach einem Schnitt</field>
+            <field name="code">schnittlauch_gesaet_nach_einem_schnitt</field>
+            <field name="yield_level_dt">200</field>
+            <field name="n_demand">180</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">25</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_schnittlauch_anbau_fuer_treiberei" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Schnittlauch, Anbau für Treiberei</field>
+            <field name="code">schnittlauch_anbau_fuer_treiberei</field>
+            <field name="yield_level_dt">280</field>
+            <field name="n_demand">240</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">55</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_schwarzwurzel" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Schwarzwurzel</field>
+            <field name="code">schwarzwurzel</field>
+            <field name="yield_level_dt">200</field>
+            <field name="n_demand">75</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">25</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_sellerie_bund" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Sellerie, Bund-</field>
+            <field name="code">sellerie_bund</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">205</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_sellerie_knollen" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Sellerie, Knollen-</field>
+            <field name="code">sellerie_knollen</field>
+            <field name="yield_level_dt">650</field>
+            <field name="n_demand">220</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">40</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_sellerie_stangen" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Sellerie, Stangen-</field>
+            <field name="code">sellerie_stangen</field>
+            <field name="yield_level_dt">500</field>
+            <field name="n_demand">230</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">40</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spargel_1_standjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spargel, 1. Standjahr</field>
+            <field name="code">spargel_1_standjahr</field>
+            <field name="yield_level_dt">0</field>
+            <field name="n_demand">140</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spargel_2_standjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spargel, 2. Standjahr</field>
+            <field name="code">spargel_2_standjahr</field>
+            <field name="yield_level_dt">20</field>
+            <field name="n_demand">160</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spargel_3_standjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spargel, 3. Standjahr</field>
+            <field name="code">spargel_3_standjahr</field>
+            <field name="yield_level_dt">80</field>
+            <field name="n_demand">160</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spargel_ab_4_standjahr" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spargel, ab 4. Standjahr</field>
+            <field name="code">spargel_ab_4_standjahr</field>
+            <field name="yield_level_dt">100</field>
+            <field name="n_demand">80</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_known" eval="False"/>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spinat_blatt_fm_baby" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spinat, Blatt-, FM, Baby</field>
+            <field name="code">spinat_blatt_fm_baby</field>
+            <field name="yield_level_dt">100</field>
+            <field name="n_demand">100</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">10</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spinat_blatt_standard" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spinat, Blatt-, Standard</field>
+            <field name="code">spinat_blatt_standard</field>
+            <field name="yield_level_dt">250</field>
+            <field name="n_demand">190</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_spinat_hack_standard" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Spinat, Hack, Standard</field>
+            <field name="code">spinat_hack_standard</field>
+            <field name="yield_level_dt">300</field>
+            <field name="n_demand">205</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_stangenbohne_standard" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Stangenbohne, Standard</field>
+            <field name="code">stangenbohne_standard</field>
+            <field name="yield_level_dt">250</field>
+            <field name="n_demand">100</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">70</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_teltower_ruebchen_herbstanbau" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Teltower Rübchen (Herbstanbau)</field>
+            <field name="code">teltower_ruebchen_herbstanbau</field>
+            <field name="yield_level_dt">150</field>
+            <field name="n_demand">110</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_weisskohl_frischmarkt" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Weißkohl, Frischmarkt</field>
+            <field name="code">weisskohl_frischmarkt</field>
+            <field name="yield_level_dt">700</field>
+            <field name="n_demand">260</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">75</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_weisskohl_industrie" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Weißkohl, Industrie</field>
+            <field name="code">weisskohl_industrie</field>
+            <field name="yield_level_dt">1000</field>
+            <field name="n_demand">320</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">75</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_wirsing" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Wirsing</field>
+            <field name="code">wirsing</field>
+            <field name="yield_level_dt">400</field>
+            <field name="n_demand">285</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">80</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">40</field>
+        </record>
+        <record id="cv_2020_zucchini" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Zucchini</field>
+            <field name="code">zucchini</field>
+            <field name="yield_level_dt">650</field>
+            <field name="n_demand">250</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">85</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_zuckermais" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Zuckermais</field>
+            <field name="code">zuckermais</field>
+            <field name="yield_level_dt">200</field>
+            <field name="n_demand">160</field>
+            <field name="sampling_depth">90</field>
+            <field name="residue_deduction">60</field>
+            <field name="nmin_week">none</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_zwiebel_bund" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Zwiebel, Bund-</field>
+            <field name="code">zwiebel_bund</field>
+            <field name="yield_level_dt">680</field>
+            <field name="n_demand">210</field>
+            <field name="sampling_depth">30</field>
+            <field name="residue_deduction">15</field>
+            <field name="nmin_week">4</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+        <record id="cv_2020_zwiebel_trocken" model="farm.nutrient.crop.value">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">Zwiebel, Trocken-</field>
+            <field name="code">zwiebel_trocken</field>
+            <field name="yield_level_dt">600</field>
+            <field name="n_demand">155</field>
+            <field name="sampling_depth">60</field>
+            <field name="residue_deduction">30</field>
+            <field name="nmin_week">6</field>
+            <field name="yield_step_kg">20</field>
+        </record>
+    </data>
+</odoo>

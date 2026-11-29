@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_farm_field_passport_form" model="ir.ui.view">
+        <field name="name">farm.field.passport.form</field>
+        <field name="model">farm.field.passport</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="year"/>
+                    <field name="field_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="Print" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_farm_field_passport" model="ir.actions.act_window">
+        <field name="name">Field passport (Schlagpass)</field>
+        <field name="res_model">farm.field.passport</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_farm_field"/>
+    </record>
+
+    <menuitem id="menu_farm_field_passport" name="Field passport" parent="menu_farm_master"
+              action="action_farm_field_passport" sequence="40"/>
+</odoo>

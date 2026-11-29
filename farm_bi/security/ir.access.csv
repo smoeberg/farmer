@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_farm_report_cost_user,farm.report.cost.user,farm.report.cost,stock.group_stock_user,r,
+access_farm_report_sale_user,farm.report.sale.user,farm.report.sale,stock.group_stock_user,r,
+access_farm_report_cycle_user,farm.report.cycle.user,farm.report.cycle,stock.group_stock_user,r,
+access_farm_report_crop_year_user,farm.report.crop.year.user,farm.report.crop.year,stock.group_stock_user,r,
+access_farm_report_field_year_user,farm.report.field.year.user,farm.report.field.year,stock.group_stock_user,r,

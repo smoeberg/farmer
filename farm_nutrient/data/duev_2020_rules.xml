@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- DüV 2017 as amended 2020 (current text on gesetze-im-internet.de, checked 2026-11).
+             Values are legal defaults; Länder rules (Landesdüngeverordnung, Nitratgebiete)
+             can be stricter. Verify before production use. -->
+        <record id="rule_set_duev_2020" model="farm.nutrient.rule.set">
+            <field name="name">DüV 2020 (Bund)</field>
+            <field name="valid_from">2020-05-01</field>
+            <field name="source">Düngeverordnung vom 26.05.2017, geändert 28.04.2020; § 3, § 4, § 6, § 10, § 13a, Anlage 4 Tabellen 1, 4, 5, 6; Anlage 5</field>
+            <field name="significant_n">50</field>
+            <field name="significant_p">30</field>
+            <field name="record_deadline_days">14</field>
+            <field name="organic_prev_year_pct">10</field>
+            <field name="humus_threshold_pct">4.0</field>
+            <field name="humus_deduction">20</field>
+            <field name="surcharge_max_pct">10</field>
+            <field name="red_area_reduction_pct">20</field>
+            <field name="organic_n_limit">170</field>
+            <field name="yield_step_pct">20</field>
+        </record>
+
+        <record id="blackout_2020_vegetables_n" model="farm.nutrient.blackout">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">§ 6 (8)/(9) DüV: N fertilizers on arable land with vegetables, 1 Dec - 31 Jan</field>
+            <field name="applies_to">n</field>
+            <field name="start_month">12</field><field name="start_day">1</field>
+            <field name="end_month">1</field><field name="end_day">31</field>
+            <field name="level">block</field>
+        </record>
+        <record id="blackout_2020_solid" model="farm.nutrient.blackout">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">§ 6 (8) DüV: solid manure of hoofed/cloven-hoofed animals and compost, 1 Dec - 15 Jan</field>
+            <field name="applies_to">solid</field>
+            <field name="start_month">12</field><field name="start_day">1</field>
+            <field name="end_month">1</field><field name="end_day">15</field>
+            <field name="level">block</field>
+        </record>
+        <record id="blackout_2020_p" model="farm.nutrient.blackout">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">§ 6 (8) DüV: fertilizers with significant phosphate, 1 Dec - 15 Jan</field>
+            <field name="applies_to">p</field>
+            <field name="start_month">12</field><field name="start_day">1</field>
+            <field name="end_month">1</field><field name="end_day">15</field>
+            <field name="level">block</field>
+        </record>
+        <record id="blackout_2020_solid_red" model="farm.nutrient.blackout">
+            <field name="rule_set_id" ref="rule_set_duev_2020"/>
+            <field name="name">§ 13a DüV: solid manure and compost in nitrate areas, 1 Nov - 31 Jan</field>
+            <field name="applies_to">solid</field>
+            <field name="red_area_only" eval="True"/>
+            <field name="start_month">11</field><field name="start_day">1</field>
+            <field name="end_month">1</field><field name="end_day">31</field>
+            <field name="level">block</field>
+        </record>
+    </data>
+</odoo>

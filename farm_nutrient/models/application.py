@@ -1,0 +1,297 @@
+"""Fertilizer records (§ 10 (2) DüV) and the checks run before a measure with
+fertilizers is booked.
+
+One record per fertilizer x crop cycle of a confirmed measure: bed/field and its
+size, type and amount of the fertilizer, total N, available N and P2O5. Records
+are never deleted; returning the measure marks them 'reversed'."""
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+from .rules import FERTILIZER_KINDS, ORGANIC_KINDS, SOLID_KINDS
+
+
+class FarmNutrientApplication(models.Model):
+    _name = "farm.nutrient.application"
+    _description = "Fertilizer record (§ 10 DüV)"
+    _order = "date desc, id desc"
+
+    measure_id = fields.Many2one("farm.measure", required=True, ondelete="restrict", index=True, readonly=True)
+    company_id = fields.Many2one(related="measure_id.company_id", store=True)
+    crop_cycle_id = fields.Many2one("farm.crop.cycle", required=True, ondelete="restrict", index=True, readonly=True)
+    field_id = fields.Many2one(related="crop_cycle_id.field_id", store=True, string="Field")
+    bed_id = fields.Many2one(related="crop_cycle_id.bed_id", store=True)
+    bed_area_ha = fields.Float("Bed size (ha)", digits=(16, 4), readonly=True)
+    nitrate_area = fields.Boolean(readonly=True)
+    date = fields.Date(required=True, index=True, readonly=True)
+    record_date = fields.Date("Recorded on", readonly=True)
+    late = fields.Boolean("Recorded late", readonly=True)
+    product_id = fields.Many2one("product.product", required=True, readonly=True)
+    product_name = fields.Char("Fertilizer", readonly=True)
+    fertilizer_kind = fields.Selection(FERTILIZER_KINDS, readonly=True, index=True)
+    is_organic = fields.Boolean(readonly=True)
+    dose_per_ha = fields.Float(digits=(16, 4), readonly=True)
+    quantity = fields.Float(digits=(16, 4), readonly=True)
+    uom_id = fields.Many2one("uom.uom", "Unit", readonly=True)
+    area_ha = fields.Float("Treated area (ha)", digits=(16, 4), readonly=True)
+    n_total_kg = fields.Float("Total N (kg)", digits=(16, 3), readonly=True)
+    n_available_kg = fields.Float("Available N (kg)", digits=(16, 3), readonly=True)
+    nh4_kg = fields.Float("NH4-N (kg)", digits=(16, 3), readonly=True)
+    p2o5_kg = fields.Float("P2O5 (kg)", digits=(16, 3), readonly=True)
+    k2o_kg = fields.Float("K2O (kg)", digits=(16, 3), readonly=True)
+    n_total_ha = fields.Float("Total N (kg/ha)", digits=(16, 2), readonly=True)
+    n_available_ha = fields.Float("Available N (kg/ha)", digits=(16, 2), readonly=True)
+    p2o5_ha = fields.Float("P2O5 (kg/ha)", digits=(16, 2), readonly=True)
+    plan_id = fields.Many2one("farm.nutrient.plan", "Fertilizer requirement", readonly=True)
+    override_reason = fields.Text(readonly=True)
+    state = fields.Selection([("done", "Done"), ("reversed", "Reversed")], default="done", required=True,
+                             readonly=True, index=True)
+
+    @api.model
+    def _create_for_measure(self, measure):
+        day = fields.Date.to_date(measure.date_start)
+        today = fields.Date.context_today(self)
+        rules = self.env["farm.nutrient.rule.set"]._for_date(day)
+        vals_list = []
+        for item in measure.input_ids.filtered(lambda i: i.product_id.farm_is_fertilizer):
+            tmpl = item.product_id.product_tmpl_id
+            for line in measure.line_ids:
+                cycle = line.crop_cycle_id
+                qty = line.area_ha * item.dose_per_ha
+                nut = tmpl._farm_nutrients(qty)
+                area = line.area_ha or 1.0
+                vals_list.append({
+                    "measure_id": measure.id,
+                    "crop_cycle_id": cycle.id,
+                    "bed_area_ha": cycle.bed_id.area_ha,
+                    "nitrate_area": cycle.bed_id.farm_nitrate_area,
+                    "date": day,
+                    "record_date": today,
+                    "late": bool(rules) and (today - day).days > rules.record_deadline_days,
+                    "product_id": item.product_id.id,
+                    "product_name": item.product_id.display_name,
+                    "fertilizer_kind": nut["kind"],
+                    "is_organic": nut["kind"] in ORGANIC_KINDS,
+                    "dose_per_ha": item.dose_per_ha,
+                    "quantity": qty,
+                    "uom_id": item.product_id.uom_id.id,
+                    "area_ha": line.area_ha,
+                    "n_total_kg": nut["n_total"],
+                    "n_available_kg": nut["n_available"],
+                    "nh4_kg": nut["nh4"],
+                    "p2o5_kg": nut["p2o5"],
+                    "k2o_kg": nut["k2o"],
+                    "n_total_ha": nut["n_total"] / area,
+                    "n_available_ha": nut["n_available"] / area,
+                    "p2o5_ha": nut["p2o5"] / area,
+                    "plan_id": cycle.nutrient_plan_id.id,
+                    "override_reason": measure.nutrient_override_reason,
+                })
+        return self.create(vals_list)
+
+
+class FarmNutrientCheck(models.Model):
+    _name = "farm.nutrient.check"
+    _description = "Fertilizer check result"
+    _order = "measure_id, level_order, id"
+
+    measure_id = fields.Many2one("farm.measure", required=True, ondelete="cascade", index=True)
+    crop_cycle_id = fields.Many2one("farm.crop.cycle")
+    product_id = fields.Many2one("product.product")
+    level = fields.Selection([("info", "Info"), ("warning", "Warning"), ("block", "Blocking")], required=True)
+    level_order = fields.Integer(compute="_compute_level_order", store=True)
+    rule = fields.Char(required=True)
+    message = fields.Char(required=True)
+
+    @api.depends("level")
+    def _compute_level_order(self):
+        order = {"block": 0, "warning": 1, "info": 2}
+        for rec in self:
+            rec.level_order = order.get(rec.level, 3)
+
+
+class FarmMeasure(models.Model):
+    _inherit = "farm.measure"
+
+    is_fertilization = fields.Boolean(compute="_compute_is_fertilization")
+    nutrient_check_ids = fields.One2many("farm.nutrient.check", "measure_id", "Fertilizer checks")
+    nutrient_blocking = fields.Boolean(compute="_compute_nutrient_blocking")
+    nutrient_override_reason = fields.Text("Fertilizer override reason", tracking=True,
+                                           help="Only stock managers; required to book despite blocking checks.")
+    nutrient_override_by_id = fields.Many2one("res.users", "Fertilizer checks overridden by", readonly=True,
+                                              copy=False)
+    nutrient_application_ids = fields.One2many("farm.nutrient.application", "measure_id", "Fertilizer records")
+
+    @api.depends("input_ids.product_id")
+    def _compute_is_fertilization(self):
+        for rec in self:
+            rec.is_fertilization = any(rec.input_ids.product_id.mapped("farm_is_fertilizer"))
+
+    @api.depends("nutrient_check_ids.level")
+    def _compute_nutrient_blocking(self):
+        for rec in self:
+            rec.nutrient_blocking = any(c.level == "block" for c in rec.nutrient_check_ids)
+
+    def action_nutrient_check(self):
+        for rec in self:
+            rec.nutrient_check_ids.sudo().unlink()
+            self.env["farm.nutrient.check"].sudo().create(
+                [dict(vals, measure_id=rec.id) for vals in rec._nutrient_evaluate()])
+        return True
+
+    def _nutrient_evaluate(self):
+        self.ensure_one()
+        day = fields.Date.to_date(self.date_start)
+        today = fields.Date.context_today(self)
+        rules = self.env["farm.nutrient.rule.set"]._for_date(day)
+        out = []
+        if not rules:
+            return [{"level": "block", "rule": "rule_set", "message": _(
+                "No fertilizer rule set (DüV) is valid on %s.", day)}]
+        fert_items = self.input_ids.filtered(lambda i: i.product_id.farm_is_fertilizer)
+        if self.measure_type == "fertilize":
+            for item in self.input_ids - fert_items:
+                out.append({"level": "warning", "rule": "contents", "product_id": item.product_id.id,
+                            "message": _("%s has no nutrient contents; it is not recorded under the DüV.",
+                                         item.product_id.display_name)})
+        if not fert_items:
+            return out
+        if self.company_id.farm_organic:
+            for item in fert_items.filtered(lambda i: not i.product_id.farm_organic_permitted):
+                out.append({"level": "block", "rule": "organic", "product_id": item.product_id.id, "message": _(
+                    "%s is not marked as permitted in organic production (Reg. (EU) 2021/1165 Annex II).",
+                    item.product_id.display_name)})
+        late_days = (today - day).days
+        if late_days > rules.record_deadline_days:
+            out.append({"level": "warning", "rule": "record_deadline", "message": _(
+                "Recorded %(n)s days after the application; § 10 (2) DüV requires recording within %(m)s days.",
+                n=late_days, m=rules.record_deadline_days)})
+        Record = self.env["farm.nutrient.application"]
+        for line in self.line_ids:
+            cycle = line.crop_cycle_id
+            bed = cycle.bed_id
+            area = line.area_ha
+            this = {"n_total": 0.0, "n_available": 0.0, "p2o5": 0.0}
+            for item in fert_items:
+                tmpl = item.product_id.product_tmpl_id
+                nut = tmpl._farm_nutrients(area * item.dose_per_ha)
+                for key in this:
+                    this[key] += nut[key]
+                has_n, has_p = nut["n_total"] > 0, nut["p2o5"] > 0
+                for blackout in rules.blackout_ids:
+                    if blackout.red_area_only and not bed.farm_nitrate_area:
+                        continue
+                    if blackout.exempt_greenhouse and bed.production_system == "greenhouse":
+                        continue
+                    if blackout.covers(day) and blackout.applies(nut["kind"], has_n, has_p):
+                        out.append({"level": blackout.level, "rule": "blackout", "crop_cycle_id": cycle.id,
+                                    "product_id": item.product_id.id, "message": _(
+                                        "%(p)s on %(d)s: blackout period - %(b)s",
+                                        p=item.product_id.display_name, d=day, b=blackout.name)})
+                if cycle.state in ("harvested", "done") and has_n and nut["kind"] not in SOLID_KINDS:
+                    out.append({"level": "warning", "rule": "after_harvest", "crop_cycle_id": cycle.id,
+                                "product_id": item.product_id.id, "message": _(
+                                    "%s is already harvested. On arable land the N blackout starts after the "
+                                    "harvest of the last main crop (vegetables: N allowed until 1 Dec).",
+                                    cycle.name)})
+            # cumulative values on the bed in the calendar year (significant amounts)
+            year_records = Record.search([
+                ("bed_id", "=", bed.id), ("state", "=", "done"), ("measure_id", "!=", self.id),
+                ("date", ">=", "%s-01-01" % day.year), ("date", "<=", "%s-12-31" % day.year)])
+            bed_area = bed.area_ha or area or 1.0
+            year_n_ha = (sum(year_records.mapped("n_total_kg")) + this["n_total"]) / bed_area
+            year_p_ha = (sum(year_records.mapped("p2o5_kg")) + this["p2o5"]) / bed_area
+            plan = cycle.nutrient_plan_id
+            if not plan:
+                if year_n_ha > rules.significant_n + 1e-6 or year_p_ha > rules.significant_p + 1e-6:
+                    out.append({"level": "block", "rule": "no_plan", "crop_cycle_id": cycle.id, "message": _(
+                        "%(c)s: no approved fertilizer requirement. Required before applying more than "
+                        "%(n)s kg N or %(p)s kg P2O5 per ha and year (now %(yn).1f kg N, %(yp).1f kg P2O5).",
+                        c=cycle.name, n=rules.significant_n, p=rules.significant_p, yn=year_n_ha, yp=year_p_ha)})
+                else:
+                    out.append({"level": "info", "rule": "no_plan", "crop_cycle_id": cycle.id, "message": _(
+                        "%s: below significant amounts; no fertilizer requirement needed yet.", cycle.name)})
+                continue
+            prev = Record.search([("crop_cycle_id", "=", cycle.id), ("state", "=", "done"),
+                                  ("measure_id", "!=", self.id)])
+            cycle_area = cycle.area_ha or area or 1.0
+            n_ha = (sum(prev.mapped("n_available_kg")) + this["n_available"]) / cycle_area
+            p_ha = (sum(prev.mapped("p2o5_kg")) + this["p2o5"]) / cycle_area
+            if n_ha > plan.n_limit_ha + 1e-6:
+                out.append({"level": "block", "rule": "n_requirement", "crop_cycle_id": cycle.id, "message": _(
+                    "%(c)s: available N %(a).1f kg/ha exceeds the fertilizer requirement %(r).1f kg/ha.",
+                    c=cycle.name, a=n_ha, r=plan.n_limit_ha)})
+            else:
+                out.append({"level": "info", "rule": "n_requirement", "crop_cycle_id": cycle.id, "message": _(
+                    "%(c)s: available N %(a).1f of %(r).1f kg/ha.", c=cycle.name, a=n_ha, r=plan.n_limit_ha)})
+            if plan.p2o5_requirement_ha and p_ha > plan.p2o5_requirement_ha + 1e-6:
+                out.append({"level": "warning", "rule": "p_requirement", "crop_cycle_id": cycle.id, "message": _(
+                    "%(c)s: P2O5 %(a).1f kg/ha exceeds the phosphate requirement %(r).1f kg/ha.",
+                    c=cycle.name, a=p_ha, r=plan.p2o5_requirement_ha)})
+            if bed.farm_nitrate_area and n_ha > plan.n_reduced_ha + 1e-6:
+                out.append({"level": "warning", "rule": "nitrate_area", "crop_cycle_id": cycle.id, "message": _(
+                    "%(c)s lies in a nitrate area: %(a).1f kg N/ha is above the reduced requirement %(r).1f. "
+                    "The farm total for nitrate areas must stay %(p)s %% below the requirement.",
+                    c=cycle.name, a=n_ha, r=plan.n_reduced_ha, p=rules.red_area_reduction_pct)})
+        out.extend(self._nutrient_check_organic_limit(rules, day, fert_items))
+        return out
+
+    def _nutrient_check_organic_limit(self, rules, day, fert_items):
+        """§ 6 (4): organic N at most 170 kg N/ha on farm average per year."""
+        organic_now = 0.0
+        for item in fert_items:
+            tmpl = item.product_id.product_tmpl_id
+            if (tmpl.farm_fertilizer_kind or "mineral") in ORGANIC_KINDS:
+                organic_now += tmpl._farm_nutrients(item.dose_per_ha * self.total_area_ha)["n_total"]
+        if not organic_now:
+            return []
+        records = self.env["farm.nutrient.application"].search([
+            ("company_id", "=", self.company_id.id), ("state", "=", "done"), ("is_organic", "=", True),
+            ("measure_id", "!=", self.id),
+            ("date", ">=", "%s-01-01" % day.year), ("date", "<=", "%s-12-31" % day.year)])
+        farm_area = sum(self.env["farm.field"].search([("company_id", "=", self.company_id.id)]).mapped("area_ha"))
+        if not farm_area:
+            return []
+        per_ha = (sum(records.mapped("n_total_kg")) + organic_now) / farm_area
+        if per_ha > rules.organic_n_limit + 1e-6:
+            return [{"level": "warning", "rule": "organic_limit", "message": _(
+                "Organic N this year: %(a).1f kg N/ha farm average, above the limit of %(l)s kg N/ha.",
+                a=per_ha, l=rules.organic_n_limit)}]
+        return []
+
+    # ------------------------------------------------------------------ confirm
+    def _check_before_confirm(self):
+        super()._check_before_confirm()
+        if not self.is_fertilization and self.measure_type != "fertilize":
+            return
+        self.action_nutrient_check()
+        if not self.nutrient_blocking:
+            return
+        lines = "\n".join("• " + c.message for c in self.nutrient_check_ids.filtered(lambda c: c.level == "block"))
+        if not (self.nutrient_override_reason or "").strip():
+            raise ValidationError(_("Fertilizer checks failed for %(m)s:\n%(l)s", m=self.name, l=lines))
+        if not self.env.user.has_group("stock.group_stock_manager"):
+            raise ValidationError(_("Only a stock manager can override blocking fertilizer checks."))
+        self.nutrient_override_by_id = self.env.user
+        self.message_post(body=_("Fertilizer checks overridden by %(u)s: %(r)s\n%(l)s",
+                                 u=self.env.user.name, r=self.nutrient_override_reason, l=lines))
+
+    def action_confirm(self):
+        res = super().action_confirm()
+        for measure in self.filtered("is_fertilization"):
+            self.env["farm.nutrient.application"]._create_for_measure(measure)
+        return res
+
+    def action_return(self):
+        res = super().action_return()
+        self.nutrient_application_ids.sudo().write({"state": "reversed"})
+        return res
+
+
+class FarmQuickEntry(models.TransientModel):
+    _inherit = "farm.quick.entry"
+
+    def _prepare_measure_vals(self, area):
+        vals = super()._prepare_measure_vals(area)
+        if self.product_id.farm_is_fertilizer and vals.get("measure_type") not in ("fertilize", "sowing"):
+            vals["measure_type"] = "fertilize"
+        return vals

@@ -1,7 +1,7 @@
 {
     "name": "Farm Crop Protection",
     "author": "WM-group / Digi-consult",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "category": "Inventory/Agriculture",
     "summary": "Plant protection on farm_core: BVL approval data, checks on every "
                "application, pre-harvest intervals, records and export (EU 2023/564)",
@@ -14,6 +14,7 @@
         "data/ppp_data.xml",
         "wizard/ppp_export_views.xml",
         "views/ppp_views.xml",
+        "views/ppp_passport.xml",
     ],
     "installable": True,
     "application": False,

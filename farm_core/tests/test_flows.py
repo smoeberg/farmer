@@ -180,12 +180,14 @@ class TestFlows(FarmCase):
         # no double counting: harvest adds no value and no analytic line to the cycle
         self.assertAlmostEqual(move.value, 0.0)
         self.assertAlmostEqual(sum(self._cycle_lines(cycle).mapped("amount")), cost_before)
-        self.assertEqual(cycle.state, "harvested")
-        # second pick, same day -> unique lot name
-        h2 = self.env["farm.harvest"].create({"crop_cycle_id": cycle.id, "quantity": 30.0})
+        self.assertEqual(cycle.state, "active", "A first pick keeps the cycle active")
+        # second pick, same day -> unique lot name; marked as last pick -> harvested
+        h2 = self.env["farm.harvest"].create({"crop_cycle_id": cycle.id, "quantity": 30.0, "is_final": True})
         h2.action_confirm()
         self.assertNotEqual(h2.lot_id, lot)
         self.assertTrue(h2.lot_id.name.endswith("-2"))
+        self.assertEqual(cycle.state, "harvested")
+        self.assertEqual(cycle.actual_harvest_end, h2.date)
 
     # ---------------------------------------------------------------- test 7
     def test_7_hierarchy_consistency(self):
@@ -239,3 +241,78 @@ class TestFlows(FarmCase):
         self.assertAlmostEqual(sum(amls.filtered(lambda l: l.account_id == stock_val).mapped("balance")), -96.0)
         self.assertAlmostEqual(sum(self._cycle_lines(cycle).mapped("amount")), -96.0,
                                msg="Cost reaches the crop cycle exactly once")
+
+
+@tagged("post_install", "-at_install", "farm")
+class TestReviewFixes(FarmCase):
+    """Findings of the external code reviews (Nov 2026)."""
+
+    def test_multi_warehouse_measure_refused(self):
+        wh2 = self.env["stock.warehouse"].create({"name": "Außenbetrieb", "code": "AB"})
+        field = self.env["farm.field"].create({"name": "Fern", "field_number": "090",
+                                               "warehouse_id": wh2.id, "area_ha": 1.0})
+        bed = self.env["farm.bed"].create({"field_id": field.id, "name": "090-1", "area_ha": 0.5})
+        cycle = self.env["farm.crop.cycle"].create({"bed_id": bed.id, "product_id": self.carrot.id,
+                                                    "harvest_year": 2027, "area_ha": 0.5})
+        measure = self.env["farm.measure"].create({
+            "measure_type": "fertilize",
+            "line_ids": [(0, 0, {"crop_cycle_id": c.id, "area_ha": 0.2}) for c in (self.cycles[0], cycle)],
+            "input_ids": [(0, 0, {"product_id": self.ass.id, "dose_per_ha": 100})],
+        })
+        with self.assertRaises(ValidationError):    # message is translated with de_DE
+            measure.action_confirm()
+        self.assertFalse(measure.picking_ids)
+
+    def test_same_product_two_lots(self):
+        """Each move takes the lot of its own input line."""
+        self.ass.tracking = "lot"
+        lots = self.env["stock.lot"].create([{"name": n, "product_id": self.ass.id} for n in ("ASS-A", "ASS-B")])
+        for lot in lots:
+            self.env["stock.quant"]._update_available_quantity(self.ass, self.stock, 1000, lot_id=lot)
+        measure = self.env["farm.measure"].create({
+            "measure_type": "fertilize",
+            "line_ids": [(0, 0, {"crop_cycle_id": self.cycles[0].id, "area_ha": 0.4})],
+            "input_ids": [(0, 0, {"product_id": self.ass.id, "dose_per_ha": d, "lot_id": lot.id})
+                          for d, lot in ((100, lots[0]), (50, lots[1]))],
+        })
+        measure.action_confirm()
+        by_lot = {ml.lot_id.name: ml.quantity for ml in measure.move_ids.move_line_ids}
+        self.assertEqual(by_lot, {"ASS-A": 40.0, "ASS-B": 20.0})
+
+    def test_harvest_requires_lot_tracking(self):
+        untracked = self.env["product.product"].create({"name": "Kürbis", "type": "consu", "is_storable": True})
+        cycle = self.env["farm.crop.cycle"].create({"bed_id": self.beds[2].id, "product_id": untracked.id,
+                                                    "harvest_year": 2027, "area_ha": 0.3})
+        harvest = self.env["farm.harvest"].create({"crop_cycle_id": cycle.id, "quantity": 10})
+        with self.assertRaises(ValidationError):
+            harvest.action_confirm()
+        self.env["ir.config_parameter"].sudo().set_str("farm_core.require_harvest_lot", "0")
+        harvest.action_confirm()
+        self.assertEqual(harvest.state, "done")
+
+    def test_confirmed_measure_is_locked(self):
+        measure = self._measure()
+        measure.action_confirm()
+        with self.assertRaises(UserError):
+            measure.state = "draft"
+        with self.assertRaises(UserError):
+            measure.line_ids[0].area_ha = 0.1
+        with self.assertRaises(UserError):
+            measure.input_ids.unlink()
+        measure.note = "Notiz nach Buchung"          # still allowed
+        measure.return_reason = "Test"
+        measure.action_return()
+        self.assertEqual(measure.state, "returned")
+
+    def test_cost_total_follows_new_lines(self):
+        cycle = self.cycles[0]
+        self.assertEqual(cycle.cost_total, 0.0)
+        self.env["account.analytic.line"].create({
+            "name": "Pacht", "amount": -25.0, self.plan_fname: cycle.analytic_account_id.id})
+        self.assertAlmostEqual(cycle.cost_total, 25.0)
+
+    def test_cycle_name_generated_without_translation(self):
+        cycle = self.env["farm.crop.cycle"].create({
+            "name": "New", "bed_id": self.beds[1].id, "product_id": self.carrot.id,
+            "harvest_year": 2028, "area_ha": 0.3})
+        self.assertTrue(cycle.name.startswith("016-2-2028"))

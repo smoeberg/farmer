@@ -51,6 +51,7 @@
                         <group>
                             <field name="laboratory_id"/>
                             <field name="depth_cm" readonly="state != 'draft'"/>
+                            <field name="report_attachment_ids" widget="many2many_binary"/>
                             <field name="supersedes_id" readonly="state != 'draft'"/>
                             <field name="superseded_by_id" invisible="state != 'superseded'"/>
                         </group>
@@ -191,6 +192,7 @@
                     <field name="harvest_qty"/>
                     <field name="harvest_uom_id"/>
                     <field name="quality"/>
+                    <field name="harvest_final" invisible="entry_type != 'harvest'"/>
                 </group>
                 <group string="Input" invisible="entry_type == 'harvest'">
                     <field name="product_id" options="{'no_create': True}"/>

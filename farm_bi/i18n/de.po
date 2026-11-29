@@ -1,0 +1,567 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 18:47+0000\n"
+"PO-Revision-Date: 2026-11-29 18:47+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__state__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__amount
+msgid "Amount"
+msgstr "Betrag"
+
+#. module: farm_bi
+#: model:ir.ui.menu,name:farm_bi.menu_farm_analysis
+msgid "Analysis"
+msgstr "Auswertung"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__area_ha
+msgid "Area (ha)"
+msgstr "Fläche (ha)"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__avg_price
+msgid "Average price"
+msgstr "Durchschnittspreis"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__bed_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__bed_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__bed_id
+msgid "Bed"
+msgstr "Beet"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__company_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__company_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__company_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__company_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__company_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__margin
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__margin
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__margin
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__margin
+msgid "Contribution margin"
+msgstr "Deckungsbeitrag"
+
+#. module: farm_bi
+#: model:ir.actions.act_window,name:farm_bi.action_farm_report_cycle
+#: model:ir.ui.menu,name:farm_bi.menu_farm_report_cycle
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_graph
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_pivot
+msgid "Contribution margin per crop cycle"
+msgstr "Deckungsbeitrag je Anbau"
+
+#. module: farm_bi
+#: model:ir.module.module,summary:base.module_farm_bi
+msgid ""
+"Contribution margin per crop cycle, crop, field and season: costs, labour, "
+"harvest and sales traced through harvest lots. Pivot/graph in Odoo and plain"
+" PostgreSQL views for external BI tools."
+msgstr ""
+"Deckungsbeitrag je Anbau, Kultur, Schlag und Saison: Kosten, Arbeit, Ernte "
+"und über Erntechargen rückverfolgte Verkäufe. Pivot/Grafik in Odoo und "
+"PostgreSQL-Views für externe BI-Werkzeuge."
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__cost
+msgid "Cost"
+msgstr "Kosten"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+msgid "Cost type"
+msgstr "Kostenart"
+
+#. module: farm_bi
+#: model:ir.actions.act_window,name:farm_bi.action_farm_report_cost
+#: model:ir.ui.menu,name:farm_bi.menu_farm_report_cost
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_graph
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_pivot
+msgid "Costs"
+msgstr "Kosten"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_per_ha
+msgid "Costs per ha"
+msgstr "Kosten je ha"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__crop_product_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__crop_product_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__crop_product_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Crop"
+msgstr "Kultur"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__crop_cycle_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__crop_cycle_id
+msgid "Crop Cycle"
+msgstr "Anbau"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__crop_cycle_id
+msgid "Crop cycle"
+msgstr "Anbau"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cycle_count
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cycle_count
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cycle_count
+msgid "Crop cycles"
+msgstr "Anbauten"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__area_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__area_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__area_ha
+msgid "Cultivated area (ha)"
+msgstr "Anbaufläche (ha)"
+
+#. module: farm_bi
+#: model:ir.model.fields,help:farm_bi.field_farm_report_field_year__utilisation_pct
+msgid ""
+"Cultivated area of all crop cycles in the year / field area. Above 100 % "
+"with several Sätze per bed."
+msgstr ""
+"Anbaufläche aller Anbauten im Jahr / Schlagfläche. Über 100 % bei mehreren "
+"Sätzen je Beet."
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__partner_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Customer"
+msgstr "Kunde"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__date
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__date
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__display_name
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__display_name
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__display_name
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__display_name
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__display_name
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__state__done
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__state__draft
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__employee_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+msgid "Employee"
+msgstr "Mitarbeiter"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__expected_qty
+msgid "Expected yield"
+msgstr "Erwarteter Ertrag"
+
+#. module: farm_bi
+#: model:ir.module.module,shortdesc:base.module_farm_bi
+msgid "Farm BI"
+msgstr "Farm BI"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_cycle
+msgid "Farm BI: contribution margin per crop cycle"
+msgstr "Farm BI: Deckungsbeitrag je Anbau"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_cost
+msgid "Farm BI: costs per crop cycle"
+msgstr "Farm BI: Kosten je Anbau"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_crop_year
+msgid "Farm BI: crop x harvest year"
+msgstr "Farm BI: Kultur × Erntejahr"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_field_year
+msgid "Farm BI: field x harvest year"
+msgstr "Farm BI: Schlag × Erntejahr"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_sale
+msgid "Farm BI: sales (customer deliveries)"
+msgstr "Farm BI: Verkäufe (Kundenlieferungen)"
+
+#. module: farm_bi
+#: model:ir.model,name:farm_bi.model_farm_report_per_ha_mixin
+msgid "Farm BI: shared measures of grouped reports"
+msgstr "Farm BI: gemeinsame Kennzahlen"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__field_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__field_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__field_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__field_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_field_year_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Field"
+msgstr "Schlag"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__field_area_ha
+msgid "Field area (ha)"
+msgstr "Schlagfläche (ha)"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__production_system__greenhouse
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_crop_year__production_system__greenhouse
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__production_system__greenhouse
+msgid "Greenhouse"
+msgstr "Gewächshaus"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__harvest_year
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__harvest_year
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__harvest_year
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__harvest_year
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__harvest_year
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__harvest_year
+msgid "Harvest Year"
+msgstr "Erntejahr"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_field_year_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Harvest year"
+msgstr "Erntejahr"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__harvested_qty
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__harvested_qty
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__harvested_qty
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__harvested_qty
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__state__harvested
+msgid "Harvested"
+msgstr "Geerntet"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__hours
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__hours
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__hours
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__hours
+msgid "Hours"
+msgstr "Stunden"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__hours_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__hours_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__hours_per_ha
+msgid "Hours per ha"
+msgstr "Stunden je ha"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__id
+msgid "ID"
+msgstr ""
+
+#. module: farm_bi
+#: model:ir.model.fields,help:farm_bi.field_farm_report_sale__quantity
+msgid "In the product's unit; returns are negative."
+msgstr "In der Einheit des Produkts; Retouren negativ."
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__input_product_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+msgid "Input"
+msgstr "Betriebsmittel"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_input
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__cost_input
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_input
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_input
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__kind__input
+msgid "Inputs"
+msgstr "Betriebsmittel"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__is_reversal
+msgid "Is Reversal"
+msgstr "Storno"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__kind
+msgid "Kind"
+msgstr "Art"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_labour
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__cost_labour
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_labour
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_labour
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__kind__labour
+msgid "Labour"
+msgstr "Arbeit"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__lot_id
+msgid "Lot"
+msgstr "Charge"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_machine
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__cost_machine
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_machine
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_machine
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__kind__machine
+msgid "Machines"
+msgstr "Maschinen"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__margin_per_field_ha
+msgid "Margin per field ha"
+msgstr "DB je ha Schlagfläche"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__margin_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__margin_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__margin_per_ha
+msgid "Margin per ha"
+msgstr "DB je ha"
+
+#. module: farm_bi
+#: model:ir.actions.act_window,name:farm_bi.action_farm_report_crop_year
+#: model:ir.ui.menu,name:farm_bi.menu_farm_report_crop_year
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_graph
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_pivot
+msgid "Margins per crop and year"
+msgstr "DB je Kultur und Jahr"
+
+#. module: farm_bi
+#: model:ir.actions.act_window,name:farm_bi.action_farm_report_field_year
+#: model:ir.ui.menu,name:farm_bi.menu_farm_report_field_year
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_field_year_graph
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_field_year_pivot
+msgid "Margins per field and year"
+msgstr "DB je Schlag und Jahr"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__production_system__open_field
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_crop_year__production_system__open_field
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__production_system__open_field
+msgid "Open field"
+msgstr "Freiland"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_other
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__cost_other
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_other
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_other
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__kind__other
+msgid "Other costs"
+msgstr "Sonstige Kosten"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__state__planned
+msgid "Planned"
+msgstr "Geplant"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__crop_product_id
+msgid "Product"
+msgstr "Produkt"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__production_system
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__production_system
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__production_system
+msgid "Production System"
+msgstr "Anbauform"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_search
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+msgid "Production system"
+msgstr "Anbauform"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__quantity
+msgid "Quantity"
+msgstr "Menge"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__unit_amount
+msgid "Quantity / hours"
+msgstr "Menge / Stunden"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__revenue
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__revenue
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__revenue
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__revenue
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__revenue
+msgid "Revenue"
+msgstr "Erlös"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__kind__revenue
+msgid "Revenue (invoices)"
+msgstr "Erlös (Rechnungen)"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__revenue_estimated
+msgid "Revenue estimated (untraced harvest)"
+msgstr "Erlös geschätzt (nicht rückverfolgte Ernte)"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__revenue_invoiced
+msgid "Revenue invoiced on the cycle"
+msgstr "Auf den Anbau fakturierter Erlös"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__revenue_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__revenue_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__revenue_per_ha
+msgid "Revenue per ha"
+msgstr "Erlös je ha"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__revenue_traced
+msgid "Revenue traced via lots"
+msgstr "Über Chargen rückverfolgter Erlös"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_sale__sale_order_id
+msgid "Sale Order"
+msgstr "Verkaufsauftrag"
+
+#. module: farm_bi
+#: model:ir.actions.act_window,name:farm_bi.action_farm_report_sale
+#: model:ir.ui.menu,name:farm_bi.menu_farm_report_sale
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_graph
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_pivot
+msgid "Sales"
+msgstr "Verkäufe"
+
+#. module: farm_bi
+#: model:ir.model.fields,help:farm_bi.field_farm_report_sale__revenue
+msgid "Sales order line subtotal (untaxed) for the delivered quantity."
+msgstr "Zwischensumme der Auftragszeile (netto) für die gelieferte Menge."
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cost__crop_batch_id
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__crop_batch_id
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+msgid "Satz"
+msgstr "Satz"
+
+#. module: farm_bi
+#: model:ir.module.module,description:base.module_farm_bi
+msgid "See README.md."
+msgstr "Siehe README.md."
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__sold_qty
+msgid "Sold (traced)"
+msgstr "Verkauft (rückverfolgt)"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__state
+msgid "State"
+msgstr "Status"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_search
+msgid "Status"
+msgstr "Status"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_list
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_crop_year_list
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cycle_list
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_field_year_list
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_list
+msgid "Total"
+msgstr "Summe"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_sale_search
+msgid "Traced to a crop cycle"
+msgstr "Einem Anbau zugeordnet"
+
+#. module: farm_bi
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cost__production_system__tunnel
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_crop_year__production_system__tunnel
+#: model:ir.model.fields.selection,name:farm_bi.selection__farm_report_cycle__production_system__tunnel
+msgid "Tunnel"
+msgstr "Folientunnel"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__utilisation_pct
+msgid "Utilisation (%)"
+msgstr "Auslastung (%)"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__cost_total
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_cycle__cost_total
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__cost_total
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__cost_total
+msgid "Variable costs"
+msgstr "Variable Kosten"
+
+#. module: farm_bi
+#: model_terms:ir.ui.view,arch_db:farm_bi.view_farm_report_cost_search
+msgid "Without reversals"
+msgstr "Ohne Stornos"
+
+#. module: farm_bi
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_crop_year__yield_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_field_year__yield_per_ha
+#: model:ir.model.fields,field_description:farm_bi.field_farm_report_per_ha_mixin__yield_per_ha
+msgid "Yield per ha"
+msgstr "Ertrag je ha"

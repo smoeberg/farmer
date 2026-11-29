@@ -1,0 +1,2046 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 19:03+0000\n"
+"PO-Revision-Date: 2026-11-29 19:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(c)s lies in a nitrate area: %(a).1f kg N/ha is above the reduced "
+"requirement %(r).1f. The farm total for nitrate areas must stay %(p)s %% "
+"below the requirement."
+msgstr ""
+"%(c)s liegt im Nitratgebiet: %(a).1f kg N/ha liegt über dem verringerten "
+"Bedarf von %(r).1f. Die betriebliche Gesamtsumme in Nitratgebieten muss "
+"%(p)s %% unter dem Düngebedarf bleiben."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(c)s: P2O5 %(a).1f kg/ha exceeds the phosphate requirement %(r).1f kg/ha."
+msgstr ""
+"%(c)s: P2O5 %(a).1f kg/ha überschreitet den Phosphatbedarf von %(r).1f "
+"kg/ha."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(c)s: available N %(a).1f kg/ha exceeds the fertilizer requirement %(r).1f "
+"kg/ha."
+msgstr ""
+"%(c)s: verfügbarer N %(a).1f kg/ha überschreitet den Düngebedarf von %(r).1f"
+" kg/ha."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "%(c)s: available N %(a).1f of %(r).1f kg/ha."
+msgstr "%(c)s: verfügbarer N %(a).1f von %(r).1f kg/ha."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%(c)s: no approved fertilizer requirement. Required before applying more "
+"than %(n)s kg N or %(p)s kg P2O5 per ha and year (now %(yn).1f kg N, "
+"%(yp).1f kg P2O5)."
+msgstr ""
+"%(c)s: keine freigegebene Düngebedarfsermittlung. Erforderlich, bevor mehr "
+"als %(n)s kg N oder %(p)s kg P2O5 je ha und Jahr aufgebracht werden (jetzt "
+"%(yn).1f kg N, %(yp).1f kg P2O5)."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "%(p)s on %(d)s: blackout period - %(b)s"
+msgstr "%(p)s am %(d)s: Sperrfrist – %(b)s"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "%s already has an approved fertilizer requirement. Cancel it first."
+msgstr ""
+"Für %s gibt es bereits eine freigegebene Düngebedarfsermittlung. Stornieren "
+"Sie diese zuerst."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "%s has no nutrient contents; it is not recorded under the DüV."
+msgstr "%s hat keine Nährstoffgehalte; es wird nicht nach DüV aufgezeichnet."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%s is already harvested. On arable land the N blackout starts after the "
+"harvest of the last main crop (vegetables: N allowed until 1 Dec)."
+msgstr ""
+"%s ist bereits geerntet. Auf Ackerland beginnt die N-Sperrfrist nach der "
+"Ernte der letzten Hauptfrucht (Gemüse: N bis 1. Dezember zulässig)."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"%s is not marked as permitted in organic production (Reg. (EU) 2021/1165 "
+"Annex II)."
+msgstr ""
+"%s ist nicht als im Ökolandbau zulässig gekennzeichnet (VO (EU) 2021/1165 "
+"Anhang II)."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "%s: below significant amounts; no fertilizer requirement needed yet."
+msgstr ""
+"%s: unter den wesentlichen Nährstoffmengen; noch keine "
+"Düngebedarfsermittlung nötig."
+
+#. module: farm_nutrient
+#: model:ir.actions.report,print_report_name:farm_nutrient.action_report_anlage5
+msgid "'Anlage5_DueV_%s' % object.year"
+msgstr ""
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "(Anlage 5 DüV)"
+msgstr "(Anlage 5 DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__residue_deduction
+msgid "10 Deduction previous crop"
+msgstr "10 Abschlag Vorfrucht/Vorkultur"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__cover_surcharge
+msgid "11 Surcharge foil / fleece"
+msgstr "11 Zuschlag Folie/Vlies"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_requirement_ha
+msgid "12 N requirement during vegetation"
+msgstr "12 N-Düngebedarf während der Vegetation"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__later_surcharge_ha
+msgid "13 Later surcharge"
+msgstr "13 Nachträglicher Zuschlag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_demand
+msgid "2 N requirement value"
+msgstr "2 Stickstoffbedarfswert"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__yield_level_dt
+msgid "3 Yield level (dt/ha)"
+msgstr "3 Ertragsniveau (dt/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__deadline
+msgid "31 March of the following year."
+msgstr "31. März des Folgejahres."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__avg_yield_dt
+msgid "4 Average yield (dt/ha)"
+msgstr "4 Durchschnittsertrag (dt/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_crop_value__nmin_week__4
+msgid "4th week of cultivation"
+msgstr "4. Kulturwoche"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__yield_diff_dt
+msgid "5 Yield difference (dt/ha)"
+msgstr "5 Ertragsdifferenz (dt/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin
+msgid "6 Nmin in soil (kg N/ha)"
+msgstr "6 Nmin im Boden (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_crop_value__nmin_week__6
+msgid "6th week of cultivation"
+msgstr "6. Kulturwoche"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__yield_adjust
+msgid "7 Surcharge/deduction for yield difference"
+msgstr "7 Zu-/Abschlag für Ertragsdifferenz"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__humus_deduction
+msgid "8 Deduction soil supply (humus)"
+msgstr "8 Abschlag N-Nachlieferung Bodenvorrat (Humus)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__organic_deduction
+msgid "9 Deduction organic fertilizing previous year"
+msgstr "9 Abschlag organische Düngung des Vorjahres"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "A final summary cannot be recomputed."
+msgstr "Eine abgeschlossene Zusammenfassung kann nicht neu berechnet werden."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "A later surcharge needs a reason (§ 3 (3) DüV)."
+msgstr "Ein nachträglicher Zuschlag braucht eine Begründung (§ 3 Abs. 3 DüV)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__significant_n
+msgid ""
+"Above this a fertilizer requirement must exist before applying (§ 3 (2), § "
+"10 (3))."
+msgstr ""
+"Darüber muss vor dem Aufbringen eine Düngebedarfsermittlung vorliegen (§ 3 "
+"Abs. 2, § 10 Abs. 3)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_needaction
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_needaction
+msgid "Action Needed"
+msgstr "Aktion erforderlich"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__avg_yield_dt
+msgid ""
+"Actual farm average of the last years for this crop (default: harvested "
+"cycles of the same crop in the previous 5 years, else the yield level)."
+msgstr ""
+"Tatsächlicher Betriebsdurchschnitt der letzten Jahre für diese Kultur "
+"(Vorgabe: geerntete Anbauten derselben Kultur der letzten 5 Jahre, sonst das"
+" Ertragsniveau)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__applies_to__all
+msgid "All fertilizers"
+msgstr "Alle Düngemittel"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid ""
+"An approved fertilizer requirement cannot be changed. Cancel it and "
+"determine a new one."
+msgstr ""
+"Eine freigegebene Düngebedarfsermittlung kann nicht geändert werden. "
+"Stornieren Sie sie und erstellen Sie eine neue."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__yield_step_pct
+msgid "Anlage 4 Tabelle 5."
+msgstr "Anlage 4 Tabelle 5."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_crop_value__yield_step_kg
+msgid "Anlage 4 Tabelle 5: per 20 % yield difference."
+msgstr "Anlage 4 Tabelle 5: je 20 % Ertragsdifferenz."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__humus_deduction
+msgid "Anlage 4 Tabelle 6."
+msgstr "Anlage 4 Tabelle 6."
+
+#. module: farm_nutrient
+#: model:ir.actions.report,name:farm_nutrient.action_report_anlage5
+msgid "Anlage 5 DüV"
+msgstr "Anlage 5 DüV"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "Anlage 5 DüV %s"
+msgstr "Anlage 5 DüV %s"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__annual_id
+msgid "Annual"
+msgstr "Jahr"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Annual farm nutrient summary"
+msgstr "Jährlicher betrieblicher Nährstoffeinsatz"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_annual
+msgid "Annual fertilizer summary (Anlage 5 DüV)"
+msgstr "Jährliche Gesamtsumme (Anlage 5 DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_annual_line
+msgid "Annual fertilizer summary per field"
+msgstr "Jährliche Gesamtsumme je Schlag"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nutrient_annual
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nutrient_annual
+msgid "Annual summary (Anlage 5)"
+msgstr "Jahressumme (Anlage 5)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__applied_p2o5_ha
+msgid "Applied P2O5 (kg/ha)"
+msgstr "Aufgebrachtes P2O5 (kg/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__applied_n_available_ha
+msgid "Applied available N (kg/ha)"
+msgstr "Aufgebrachter verfügbarer N (kg/ha)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Applied available N kg/ha"
+msgstr "Aufgebrachter verfügbarer N kg/ha"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_crop_value__residue_deduction
+msgid ""
+"Applied to the following crop for the residues of this crop (Tabelle 4, "
+"column 5)."
+msgstr ""
+"Wird bei der Folgekultur für die Ernterückstände dieser Kultur abgezogen "
+"(Tabelle 4, Spalte 5)."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Applied, available N"
+msgstr "Aufgebracht, verfügbarer N"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Applied, mineral (total N)"
+msgstr "Aufgebracht, mineralisch (Gesamt-N)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Applied, organic and organic-mineral (total N)"
+msgstr "Aufgebracht, organisch und organisch-mineralisch (Gesamt-N)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Applied, total"
+msgstr "Aufgebracht, gesamt"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__applies_to
+msgid "Applies To"
+msgstr "Gilt für"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Approve"
+msgstr "Freigeben"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__state__approved
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_search
+msgid "Approved"
+msgstr "Freigegeben"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__approved_by_id
+msgid "Approved By"
+msgstr "Freigegeben von"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__approved_date
+msgid "Approved Date"
+msgstr "Freigegeben am"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__nutrient_plan_id
+msgid "Approved fertilizer requirement"
+msgstr "Freigegebene Düngebedarfsermittlung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__area_ha
+msgid "Area (ha)"
+msgstr "Fläche (ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__area_ha
+msgid "Area Ha"
+msgstr "Fläche ha"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.product_template_form_view_nutrient
+msgid "As crop"
+msgstr "Als Kultur"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.product_template_form_view_nutrient
+msgid "As fertilizer (per unit of measure)"
+msgstr "Als Düngemittel (je Mengeneinheit)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_crop_value__nmin_week__none
+msgid "At planting"
+msgstr "Zur Pflanzung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_attachment_count
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_n_available_pct
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_n_available_pct
+msgid "Available N (%)"
+msgstr "Verfügbarer N (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__n_available
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__n_available_kg
+msgid "Available N (kg)"
+msgstr "Verfügbarer N (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__n_available_ha
+msgid "Available N (kg/ha)"
+msgstr "Verfügbarer N (kg/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_available
+msgid "Available N applied (kg)"
+msgstr "Aufgebrachter verfügbarer N (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_available_nitrate
+msgid "Available N applied in nitrate areas (kg)"
+msgstr "Aufgebrachter verfügbarer N in Nitratgebieten (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Available N kg"
+msgstr "Verfügbarer N kg"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__bed_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__bed_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Bed"
+msgstr "Beet"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__bed_area_ha
+msgid "Bed size (ha)"
+msgstr "Größe Beet (ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__blackout_ids
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_rule_set_form
+msgid "Blackout periods"
+msgstr "Sperrfristen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_blackout__exempt_greenhouse
+msgid ""
+"Blackouts apply to arable land, not to protected cultivation in greenhouses."
+msgstr ""
+"Sperrfristen gelten für Ackerland, nicht für geschützten Anbau im "
+"Gewächshaus."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__level__block
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_check__level__block
+msgid "Blocking"
+msgstr "Blockierend"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Cancel"
+msgstr "Stornieren"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Cancel this fertilizer requirement?"
+msgstr "Diese Düngebedarfsermittlung stornieren?"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__state__cancel
+msgid "Cancelled"
+msgstr "Storniert"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_measure_form_nutrient
+msgid "Check fertilizing"
+msgstr "Düngung prüfen"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "Choose the crop (DüV) for %s."
+msgstr "Wählen Sie die Kultur (DüV) für %s."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__code
+msgid "Code"
+msgstr "Code"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_duev_code
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_duev_code
+msgid ""
+"Code of the crop in the DüV rule set (Anlage 4 Tabelle 4), e.g. "
+"moehren_wasch."
+msgstr ""
+"Code der Kultur im DüV-Regelwerk (Anlage 4 Tabelle 4), z. B. moehren_wasch."
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_res_company
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__company_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__company_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__compost
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__compost
+msgid "Compost"
+msgstr "Kompost"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Compute"
+msgstr "Berechnen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__product_id
+msgid "Crop"
+msgstr "Kultur"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__crop_value_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Crop (DüV)"
+msgstr "Kultur (DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__crop_cycle_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__crop_cycle_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__crop_cycle_id
+msgid "Crop Cycle"
+msgstr "Anbau"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Crop cycle"
+msgstr "Anbau"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_crop_cycle
+msgid "Crop cycle (bed x crop/variety x harvest year)"
+msgstr "Anbau (Beet x Kultur/Sorte x Erntejahr)"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "DBE %(c)s (%(d)s)"
+msgstr "DBE %(c)s (%(d)s)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__date
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__deadline
+msgid "Deadline"
+msgstr "Frist"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__residue_deduction
+msgid "Deduction as previous crop (kg N/ha)"
+msgstr "Abschlag als Vorkultur (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__residue_known
+msgid "Deduction given"
+msgstr "Abschlag angegeben"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__date
+msgid "Determined on"
+msgstr "Ermittelt am"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_bed__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field_passport__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_quick_entry__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_res_company__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__state__done
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__dose_per_ha
+msgid "Dose Per Ha"
+msgstr "Menge je ha"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_annual__state__draft
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_plan__state__draft
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_search
+msgid "Draft"
+msgstr "Entwurf"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_duev_code
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_duev_code
+msgid "DüV crop code"
+msgstr "DüV-Kulturcode"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nutrient_rule_sets
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nutrient_rule_sets
+msgid "DüV rule sets"
+msgstr "DüV-Regelwerke"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__end_day
+msgid "End Day"
+msgstr "Endtag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__end_month
+msgid "End Month"
+msgstr "Endmonat"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__export_file
+msgid "Export File"
+msgstr "Exportdatei"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__export_filename
+msgid "Export Filename"
+msgstr "Dateiname"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Export records (CSV)"
+msgstr "Aufzeichnungen exportieren (CSV)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_company_form_nutrient
+msgid "Farm"
+msgstr "Betrieb"
+
+#. module: farm_nutrient
+#: model:ir.module.module,shortdesc:base.module_farm_nutrient
+msgid "Farm Nutrient (DüV)"
+msgstr "Farm Düngung (DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__area_ha
+msgid "Farm area (ha)"
+msgstr "Betriebsfläche (ha)"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_bed
+msgid "Farm bed"
+msgstr "Beet"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_field
+msgid "Farm field (Schlag)"
+msgstr "Schlag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__product_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_is_fertilizer
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_is_fertilizer
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Fertilizer"
+msgstr "Düngemittel"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.product_template_form_view_nutrient
+msgid "Fertilizer / DüV"
+msgstr "Düngemittel / DüV"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__fertilizer_kind
+msgid "Fertilizer Kind"
+msgstr "Düngemittelart"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_blackout
+msgid "Fertilizer blackout period (Sperrfrist)"
+msgstr "Sperrfrist für Düngemittel"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_check
+msgid "Fertilizer check result"
+msgstr "Ergebnis der Düngeprüfung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__nutrient_check_ids
+msgid "Fertilizer checks"
+msgstr "Düngeprüfungen"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"Fertilizer checks failed for %(m)s:\n"
+"%(l)s"
+msgstr ""
+"Düngeprüfungen für %(m)s nicht bestanden:\n"
+"%(l)s"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__nutrient_override_by_id
+msgid "Fertilizer checks overridden by"
+msgstr "Düngeprüfung übersteuert von"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"Fertilizer checks overridden by %(u)s: %(r)s\n"
+"%(l)s"
+msgstr ""
+"Düngeprüfung übersteuert von %(u)s: %(r)s\n"
+"%(l)s"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__nutrient_override_reason
+msgid "Fertilizer override reason"
+msgstr "Begründung Übersteuerung Düngung"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_application
+msgid "Fertilizer record (§ 10 DüV)"
+msgstr "Düngeaufzeichnung (§ 10 DüV)"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nutrient_applications
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__nutrient_application_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__nutrient_application_ids
+msgid "Fertilizer records"
+msgstr "Düngeaufzeichnungen"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_rule_set
+msgid "Fertilizer regulation rule set (DüV version)"
+msgstr "Regelwerk Düngeverordnung (DüV-Fassung)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__plan_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_crop_cycle_form_nutrient
+msgid "Fertilizer requirement"
+msgstr "Düngebedarfsermittlung"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_plan
+msgid "Fertilizer requirement (Düngebedarfsermittlung)"
+msgstr "Düngebedarfsermittlung"
+
+#. module: farm_nutrient
+#: model:ir.module.module,summary:base.module_farm_nutrient
+msgid ""
+"Fertilizer requirement (Düngebedarfsermittlung), checks on every fertilizer "
+"application, § 10 records and the Anlage 5 annual summary (German DüV)"
+msgstr ""
+"Düngebedarfsermittlung, Prüfung jeder Düngung, Aufzeichnungen nach § 10 und "
+"Jahressumme nach Anlage 5 (DüV)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Fertilizer requirement (total)"
+msgstr "Düngebedarf (gesamt)"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nutrient_plans
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__nutrient_plan_ids
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nutrient_plans
+msgid "Fertilizer requirements"
+msgstr "Düngebedarfsermittlungen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_fertilizer_kind
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_fertilizer_kind
+msgid "Fertilizer type"
+msgstr "Düngemittelart"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_res_company__farm_organic
+msgid ""
+"Fertilizers must be marked as permitted in organic production; others are "
+"blocked."
+msgstr ""
+"Düngemittel müssen als im Ökolandbau zulässig gekennzeichnet sein; andere "
+"werden blockiert."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__applies_to__p
+msgid "Fertilizers with significant phosphate"
+msgstr "Düngemittel mit wesentlichem Phosphatgehalt"
+
+#. module: farm_nutrient
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_crop_cycle_form_nutrient
+msgid "Fertilizing"
+msgstr "Düngung"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_measure_form_nutrient
+msgid "Fertilizing (DüV)"
+msgstr "Düngung (DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__field_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__field_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__field_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_search
+msgid "Field"
+msgstr "Schlag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_bed__farm_nitrate_area
+#: model:ir.model.fields,help:farm_nutrient.field_farm_field__farm_nitrate_area
+msgid ""
+"Field lies in a nitrate-polluted area under § 13a DüV / Land ordinance."
+msgstr ""
+"Der Schlag liegt in einem mit Nitrat belasteten Gebiet nach § 13a DüV / "
+"Landesverordnung."
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_measure
+msgid "Field measure (one work pass, possibly over several crop cycles)"
+msgstr "Maßnahme (ein Arbeitsgang, ggf. über mehrere Anbauten)"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_field_passport
+msgid "Field passport (Schlagpass)"
+msgstr "Schlagpass"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__line_ids
+msgid "Fields"
+msgstr "Schläge"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_annual__state__final
+msgid "Final"
+msgstr "Abgeschlossen"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Finalise"
+msgstr "Abschließen"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Finalise and lock the annual summary?"
+msgstr "Jahressumme abschließen und sperren?"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/annual.py:0
+msgid "Finalised by %s."
+msgstr "Abgeschlossen von %s."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_follower_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_follower_ids
+msgid "Followers"
+msgstr "Follower"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_partner_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__harvest_year
+msgid "Harvest Year"
+msgstr "Erntejahr"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_search
+msgid "Harvest year"
+msgstr "Erntejahr"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__has_message
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__humus_pct
+msgid "Humus (%)"
+msgstr "Humus (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__humus_threshold_pct
+msgid "Humus above (%)"
+msgstr "Humus über (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__humus_deduction
+msgid "Humus deduction (kg N/ha)"
+msgstr "Humusabschlag (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_bed__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_crop_cycle__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field_passport__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_quick_entry__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__message_needaction
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__message_has_error
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__message_has_sms_error
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_has_error
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__n_reduced_ha
+msgid "Indicative per bed; the 20 % applies to the farm total (§ 13a)."
+msgstr ""
+"Orientierungswert je Beet; die 20 % gelten für die betriebliche Gesamtsumme "
+"(§ 13a)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_check__level__info
+msgid "Info"
+msgstr "Info"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/rules.py:0
+msgid "Invalid day or month in blackout period %s."
+msgstr "Ungültiger Tag oder Monat in Sperrfrist %s."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__is_fertilization
+msgid "Is Fertilization"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_is_follower
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__is_organic
+msgid "Is Organic"
+msgstr "Organisch"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__k2o
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__k2o_kg
+msgid "K2O (kg)"
+msgstr "K2O (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__k2o
+msgid "K2O applied (kg)"
+msgstr "Aufgebrachtes K2O (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_k2o_per_unit
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_k2o_per_unit
+msgid "K2O per unit (kg)"
+msgstr "K2O je Einheit (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__surcharge_max_pct
+msgid "Later surcharge max. (%)"
+msgstr "Nachträglicher Zuschlag max. (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__source
+msgid "Legal basis and version the values were taken from."
+msgstr "Rechtsgrundlage und Fassung, aus der die Werte stammen."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_rule_set_form
+msgid "Legal source and version"
+msgstr "Rechtsquelle und Fassung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__company_id
+msgid "Let this field empty if this location is shared between companies"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__level
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__level
+msgid "Level"
+msgstr "Stufe"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__level_order
+msgid "Level Order"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__n_limit_ha
+msgid "Line 12 + line 13: the available N that may be applied."
+msgstr "Zeile 12 + Zeile 13: verfügbarer N, der aufgebracht werden darf."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__liquid_manure
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__liquid_manure
+msgid "Liquid manure / digestate"
+msgstr "Gülle / Gärrest"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_organic_permitted
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_organic_permitted
+msgid ""
+"Listed in Annex II of Reg. (EU) 2021/1165 (and, if relevant, allowed by the "
+"organic association)."
+msgstr ""
+"In Anhang II der VO (EU) 2021/1165 gelistet (und ggf. vom Anbauverband "
+"zugelassen)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__measure_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__measure_id
+msgid "Measure"
+msgstr "Maßnahme"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__message
+msgid "Message"
+msgstr "Meldung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_has_error
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_ids
+msgid "Messages"
+msgstr "Nachrichten"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__mineral
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__mineral
+msgid "Mineral"
+msgstr "Mineralisch"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N (kg)"
+msgstr "N (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N available"
+msgstr "N verfügbar"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__applies_to__n
+msgid "N fertilizers except solid manure and compost"
+msgstr "N-Düngemittel außer Festmist und Kompost"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_limit_ha
+msgid "N limit (kg N/ha)"
+msgstr "N-Obergrenze (kg N/ha)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "N limit kg/ha"
+msgstr "N-Obergrenze kg/ha"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_limit_total
+msgid "N limit total (kg N)"
+msgstr "N-Obergrenze gesamt (kg N)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N mineral"
+msgstr "N mineralisch"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__n_total_mineral
+msgid "N mineral (kg)"
+msgstr "N mineralisch (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N organic"
+msgstr "N organisch"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__n_total_organic
+msgid "N organic (kg)"
+msgstr "N organisch (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "N requirement"
+msgstr "N-Bedarf"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_requirement
+msgid "N requirement (kg N)"
+msgstr "N-Düngebedarf (kg N)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__n_demand
+msgid "N requirement (kg N/ha)"
+msgstr "N-Bedarfswert (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__n_requirement
+msgid "N requirement (kg)"
+msgstr "N-Bedarf (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_requirement_nitrate
+msgid "N requirement in nitrate areas, reduced (kg N)"
+msgstr "N-Bedarf in Nitratgebieten, verringert (kg N)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "N requirement kg/ha"
+msgstr "N-Düngebedarf kg/ha"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nutrient_crop_value
+msgid "N requirement value of a crop (Anlage 4 DüV)"
+msgstr "Stickstoffbedarfswert einer Kultur (Anlage 4 DüV)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__crop_value_ids
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_rule_set_form
+msgid "N requirement values"
+msgstr "Stickstoffbedarfswerte"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__nh4_kg
+msgid "NH4-N (kg)"
+msgstr "NH4-N (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_nh4_per_unit
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_nh4_per_unit
+msgid "NH4-N per unit (kg)"
+msgstr "NH4-N je Einheit (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__name
+msgid "Name"
+msgstr "Name"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__nitrate_area
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__nitrate_area
+msgid "Nitrate Area"
+msgstr "Nitratgebiet"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_bed__farm_nitrate_area
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nitrate_area
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Nitrate area"
+msgstr "Nitratgebiet"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__farm_nitrate_area
+msgid "Nitrate area (rotes Gebiet)"
+msgstr "Nitratgebiet (rotes Gebiet)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__red_area_reduction_pct
+msgid "Nitrate area reduction (%)"
+msgstr "Verringerung Nitratgebiet (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__nitrate_exceeded
+msgid "Nitrate area total exceeded"
+msgstr "Summe Nitratgebiet überschritten"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__n_reduced_ha
+msgid "Nitrate area: reduced requirement (kg N/ha)"
+msgstr "Nitratgebiet: verringerter Bedarf (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__red_area_only
+msgid "Nitrate areas only"
+msgstr "Nur Nitratgebiete"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Nitrate areas: applied N above the reduced requirement."
+msgstr "Nitratgebiete: aufgebrachter N über dem verringerten Bedarf."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid ""
+"Nitrate areas: available N applied is above the reduced requirement (§ 13a "
+"DüV)."
+msgstr ""
+"Nitratgebiete: aufgebrachter verfügbarer N über dem verringerten Bedarf (§ "
+"13a DüV)."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Nitrogen (Anlage 4 Tabelle 1 DüV), kg N/ha"
+msgstr "Stickstoff (Anlage 4 Tabelle 1 DüV), kg N/ha"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_sample_id
+msgid "Nmin / humus from sample"
+msgstr "Nmin / Humus aus Probe"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__nmin_week
+msgid "Nmin sampling"
+msgstr "Nmin-Probenahme"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__sampling_depth
+msgid "Nmin sampling depth (cm)"
+msgstr "Nmin-Probenahmetiefe (cm)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__residue_late_nmin
+msgid "Nmin ≥ 4 weeks after incorporating residues"
+msgstr "Nmin ≥ 4 Wochen nach Einarbeitung der Ernterückstände"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "No fertilizer rule set (DüV) is valid on %s."
+msgstr "Am %s ist kein DüV-Regelwerk gültig."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__exempt_greenhouse
+msgid "Not for greenhouses"
+msgstr "Nicht für Gewächshäuser"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__note
+msgid "Note"
+msgstr "Notiz"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Notes"
+msgstr "Notizen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__residue_late_nmin
+msgid ""
+"Notes to Tabelle 4: the deduction for crop residues may then be reduced by "
+"up to two thirds."
+msgstr ""
+"Hinweis zu Tabelle 4: der Abschlag für Ernterückstände darf dann um bis zu "
+"zwei Drittel verringert werden."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_needaction_counter
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_has_error_counter
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__message_needaction_counter
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__message_has_error_counter
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__nutrient_blocking
+msgid "Nutrient Blocking"
+msgstr ""
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid "Only a stock manager can override blocking fertilizer checks."
+msgstr "Nur ein Lagerverwalter kann blockierende Düngeprüfungen übersteuern."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "Only draft requirements can be approved."
+msgstr "Nur Entwürfe können freigegeben werden."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "Only draft requirements can be recalculated."
+msgstr "Nur Entwürfe können neu berechnet werden."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_measure__nutrient_override_reason
+msgid "Only stock managers; required to book despite blocking checks."
+msgstr ""
+"Nur Lagerverwalter; erforderlich, um trotz blockierender Prüfungen zu "
+"buchen."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+msgid "Organic"
+msgstr "Organisch"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__organic_limit_exceeded
+msgid "Organic Limit Exceeded"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__organic_n_per_ha
+msgid "Organic N (kg N/ha farm average)"
+msgstr "Organischer N (kg N/ha Betriebsdurchschnitt)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Organic N above the farm limit (§ 6 (4) DüV)."
+msgstr "Organischer N über der betrieblichen Obergrenze (§ 6 Abs. 4 DüV)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__organic_n_limit
+msgid "Organic N limit (kg N/ha farm average)"
+msgstr "Obergrenze organischer N (kg N/ha Betriebsdurchschnitt)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Organic N limit exceeded."
+msgstr "Obergrenze organischer N überschritten."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__organic_prev_year_pct
+msgid "Organic N of previous year credited (%)"
+msgstr "Anrechnung organischer N des Vorjahres (%)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Organic N per ha (farm average)"
+msgstr "Organischer N je ha (Betriebsdurchschnitt)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__organic_prev_n_ha
+msgid "Organic N previous year (kg N/ha)"
+msgstr "Organischer N Vorjahr (kg N/ha)"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"Organic N this year: %(a).1f kg N/ha farm average, above the limit of %(l)s "
+"kg N/ha."
+msgstr ""
+"Organischer N in diesem Jahr: %(a).1f kg N/ha im Betriebsdurchschnitt, über "
+"der Obergrenze von %(l)s kg N/ha."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_res_company__farm_organic
+msgid "Organic farm (EU 2018/848)"
+msgstr "Ökobetrieb (VO (EU) 2018/848)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__organo_mineral
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__organo_mineral
+msgid "Organic-mineral"
+msgstr "Organisch-mineralisch"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__organic_other
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__organic_other
+msgid "Other organic"
+msgstr "Sonstige organische"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__override_reason
+msgid "Override Reason"
+msgstr "Begründung Übersteuerung"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "P2O5"
+msgstr "P2O5"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__p2o5
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__p2o5_kg
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "P2O5 (kg)"
+msgstr "P2O5 (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__p2o5_ha
+msgid "P2O5 (kg/ha)"
+msgstr "P2O5 (kg/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__p2o5
+msgid "P2O5 applied (kg)"
+msgstr "Aufgebrachtes P2O5 (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "P2O5 kg"
+msgstr "P2O5 kg"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_p2o5_per_unit
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_p2o5_per_unit
+msgid "P2O5 per unit (kg)"
+msgstr "P2O5 je Einheit (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_p2o5_removal_per_dt
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_p2o5_removal_per_dt
+msgid "P2O5 removal (kg per dt yield)"
+msgstr "P2O5-Abfuhr (kg je dt Ertrag)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "P2O5 requirement"
+msgstr "P2O5-Bedarf"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__p2o5_requirement
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__p2o5_requirement
+msgid "P2O5 requirement (kg)"
+msgstr "P2O5-Bedarf (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__p2o5_requirement_ha
+msgid "P2O5 requirement (kg/ha)"
+msgstr "P2O5-Bedarf (kg/ha)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "P2O5 requirement kg/ha"
+msgstr "P2O5-Bedarf kg/ha"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__p2o5_requirement_total
+msgid "P2O5 requirement total (kg)"
+msgstr "P2O5-Bedarf gesamt (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Per field"
+msgstr "Je Schlag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__yield_step_kg
+msgid "Per yield step (kg N/ha)"
+msgstr "Je Ertragsstufe (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_organic_permitted
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_organic_permitted
+msgid "Permitted in organic production"
+msgstr "Im Ökolandbau zulässig"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Phosphate and status"
+msgstr "Phosphat und Stand"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__previous_cycle_id
+msgid "Previous crop on the bed"
+msgstr "Vorkultur auf dem Beet"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_product_template
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__product_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__product_id
+msgid "Product"
+msgstr "Produkt"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__quantity
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Quantity"
+msgstr "Menge"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_quick_entry
+msgid "Quick field registration"
+msgstr "Schnellerfassung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__rating_ids
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__later_surcharge_reason
+msgid "Reason for later surcharge"
+msgstr "Begründung nachträglicher Zuschlag"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Recalculate defaults"
+msgstr "Vorgaben neu berechnen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__record_deadline_days
+msgid "Record within (days)"
+msgstr "Aufzeichnung innerhalb (Tage)"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/application.py:0
+msgid ""
+"Recorded %(n)s days after the application; § 10 (2) DüV requires recording "
+"within %(m)s days."
+msgstr ""
+"%(n)s Tage nach der Aufbringung erfasst; § 10 Abs. 2 DüV verlangt die "
+"Aufzeichnung innerhalb von %(m)s Tagen."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__late
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+msgid "Recorded late"
+msgstr "Verspätet aufgezeichnet"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__record_date
+msgid "Recorded on"
+msgstr "Aufgezeichnet am"
+
+#. module: farm_nutrient
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nutrient_applications
+msgid "Records"
+msgstr "Aufzeichnungen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__late_record_count
+msgid "Records entered late"
+msgstr "Verspätete Aufzeichnungen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__remaining_n_ha
+msgid "Remaining N (kg/ha)"
+msgstr "Verbleibender N (kg/ha)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "Requirement in nitrate areas, reduced by 20 %"
+msgstr "Bedarf in Nitratgebieten, um 20 % verringert"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+msgid "Reset to draft"
+msgstr "Auf Entwurf zurücksetzen"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_form
+msgid "Result"
+msgstr "Ergebnis"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__state__reversed
+msgid "Reversed"
+msgstr "Storniert"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__rule
+msgid "Rule"
+msgstr "Regel"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__rule_set_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__rule_set_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__rule_set_id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__rule_set_id
+msgid "Rule Set"
+msgstr "Regelwerk"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__message_has_sms_error
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: farm_nutrient
+#: model:ir.module.module,description:base.module_farm_nutrient
+msgid "See README.md."
+msgstr "Siehe README.md."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_n_available_pct
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_n_available_pct
+msgid ""
+"Share of total N counted against the requirement. 100 % for mineral "
+"fertilizers; for organic fertilizers the NH4-N share or the minimum "
+"efficiency of Anlage 3 DüV."
+msgstr ""
+"Anteil des Gesamt-N, der auf den Bedarf angerechnet wird. 100 % bei "
+"Mineraldüngern; bei organischen Düngern der NH4-N-Anteil bzw. die "
+"Mindestwirksamkeit nach Anlage 3 DüV."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__significant_n
+msgid "Significant N (kg N/ha/year)"
+msgstr "Wesentliche N-Menge (kg N/ha/Jahr)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__significant_p
+msgid "Significant P (kg P2O5/ha/year)"
+msgstr "Wesentliche P-Menge (kg P2O5/ha/Jahr)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__solid_manure
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__solid_manure
+msgid "Solid manure (hoofed / cloven-hoofed animals)"
+msgstr "Festmist (Huf-/Klauentiere)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__applies_to__solid
+msgid "Solid manure and compost"
+msgstr "Festmist und Kompost"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__source
+msgid "Source"
+msgstr "Quelle"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_crop_value__code
+msgid "Stable key; set the same code on the crop product."
+msgstr "Fester Schlüssel; denselben Code am Kulturprodukt hinterlegen."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__start_day
+msgid "Start Day"
+msgstr "Starttag"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__start_month
+msgid "Start Month"
+msgstr "Startmonat"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__state
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__state
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__state
+msgid "State"
+msgstr "Status"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__yield_step_kg
+msgid "Surcharge/deduction per yield step (kg N/ha)"
+msgstr "Zu-/Abschlag je Ertragsstufe (kg N/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.constraint,message:farm_nutrient.constraint_farm_nutrient_crop_value_code_uniq
+msgid "The crop code must be unique per rule set."
+msgstr "Der Kulturcode muss je Regelwerk eindeutig sein."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid ""
+"The later surcharge (%(s).1f kg N/ha) exceeds %(p)s %% of the requirement "
+"(%(l).1f kg N/ha)."
+msgstr ""
+"Der nachträgliche Zuschlag (%(s).1f kg N/ha) übersteigt %(p)s %% des Bedarfs"
+" (%(l).1f kg N/ha)."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/plan.py:0
+msgid "The later surcharge cannot be negative."
+msgstr "Der nachträgliche Zuschlag darf nicht negativ sein."
+
+#. module: farm_nutrient
+#: model:ir.model.constraint,message:farm_nutrient.constraint_farm_nutrient_annual_year_uniq
+msgid "There is already a summary for this year."
+msgstr "Für dieses Jahr gibt es bereits eine Zusammenfassung."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/rules.py:0
+msgid ""
+"This rule set is used by approved fertilizer requirements. Create a new rule"
+" set (new version) instead of changing it."
+msgstr ""
+"Dieses Regelwerk wird von freigegebenen Düngebedarfsermittlungen verwendet. "
+"Legen Sie ein neues Regelwerk (neue Fassung) an, statt es zu ändern."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/rules.py:0
+msgid ""
+"This value is used by approved fertilizer requirements. Create a new rule "
+"set version."
+msgstr ""
+"Dieser Wert wird von freigegebenen Düngebedarfsermittlungen verwendet. Legen"
+" Sie eine neue Fassung des Regelwerks an."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_annual_form
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_list
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_plan_list
+msgid "Total"
+msgstr "Summe"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__n_total_kg
+msgid "Total N (kg)"
+msgstr "Gesamt-N (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__n_total_ha
+msgid "Total N (kg/ha)"
+msgstr "Gesamt-N (kg/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_total
+msgid "Total N applied (kg)"
+msgstr "Aufgebrachter Gesamt-N (kg)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "Total N kg"
+msgstr "Gesamt-N kg"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_total_mineral
+msgid "Total N mineral (kg)"
+msgstr "Gesamt-N mineralisch (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__n_total_organic
+msgid "Total N organic (kg)"
+msgstr "Gesamt-N organisch (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_product__farm_n_per_unit
+#: model:ir.model.fields,field_description:farm_nutrient.field_product_template__farm_n_per_unit
+msgid "Total N per unit (kg)"
+msgstr "Gesamt-N je Einheit (kg)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__area_ha
+msgid "Treated area (ha)"
+msgstr "Behandelte Fläche (ha)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+msgid "Type"
+msgstr "Art"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__uom_id
+msgid "Unit"
+msgstr "Einheit"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_p2o5_removal_per_dt
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_p2o5_removal_per_dt
+msgid "Used for the phosphate requirement (removal with the harvest)."
+msgstr "Für den Phosphatbedarf (Abfuhr mit der Ernte)."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
+msgid "Valid"
+msgstr "Gültig"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__valid_from
+msgid "Valid From"
+msgstr "Gültig ab"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__valid_to
+msgid "Valid To"
+msgstr "Gültig bis"
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_blackout__level__warning
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_check__level__warning
+msgid "Warning"
+msgstr "Warnung"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__year
+msgid "Year"
+msgstr "Jahr"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__yield_level_dt
+msgid "Yield level (dt/ha)"
+msgstr "Ertragsniveau (dt/ha)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__yield_step_pct
+msgid "Yield step (%)"
+msgstr "Ertragsstufe (%)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "fertilizer records were entered after the recording deadline."
+msgstr ""
+"Düngeaufzeichnungen wurden nach Ablauf der Aufzeichnungsfrist erfasst."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "ha"
+msgstr "ha"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid ""
+"ha ·\n"
+"                            Due:"
+msgstr ""
+"ha ·\n"
+"                            Frist:"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_product_product__farm_n_per_unit
+#: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_n_per_unit
+msgid ""
+"kg total nitrogen per 1 unit of the product's unit of measure, e.g. 0.27 for"
+" KAS 27 % sold in kg, 4.2 for slurry in m³."
+msgstr ""
+"kg Gesamtstickstoff je 1 Einheit der Mengeneinheit des Produkts, z. B. 0,27 "
+"für KAS 27 % in kg, 4,2 für Gülle in m³."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_field_passport_nutrient
+msgid "reversed"
+msgstr "storniert"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "yes"
+msgstr "ja"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__record_deadline_days
+msgid "§ 10 (2) DüV."
+msgstr "§ 10 Abs. 2 DüV."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__red_area_reduction_pct
+msgid "§ 13a (2) no. 1 DüV."
+msgstr "§ 13a Abs. 2 Nr. 1 DüV."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_annual__n_requirement_nitrate
+msgid "§ 13a (2) no. 1: total requirement of nitrate-area beds minus 20 %."
+msgstr ""
+"§ 13a Abs. 2 Nr. 1: Gesamtbedarf der Beete in Nitratgebieten abzüglich 20 %."
+
+#. module: farm_nutrient
+#: model:farm.nutrient.blackout,name:farm_nutrient.blackout_2020_solid_red
+msgid "§ 13a DüV: solid manure and compost in nitrate areas, 1 Nov - 31 Jan"
+msgstr "§ 13a DüV: Festmist und Kompost in Nitratgebieten, 1.11.–31.1."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__surcharge_max_pct
+msgid "§ 3 (3): later surcharges for crop development or weather."
+msgstr ""
+"§ 3 Abs. 3: nachträgliche Zuschläge wegen Bestandsentwicklung oder "
+"Witterung."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__later_surcharge_ha
+msgid ""
+"§ 3 (3): only for later events (crop development, weather), with reason."
+msgstr ""
+"§ 3 Abs. 3: nur bei nachträglich eintretenden Umständen "
+"(Bestandsentwicklung, Witterung), mit Begründung."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__cover_surcharge
+msgid "§ 4 (1) no. 2 DüV."
+msgstr "§ 4 Abs. 1 Nr. 2 DüV."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__organic_prev_year_pct
+msgid ""
+"§ 4 (1) no. 5 DüV: share of total N from organic fertilizers of the previous"
+" year."
+msgstr ""
+"§ 4 Abs. 1 Nr. 5 DüV: Anteil des Gesamt-N aus organischen Düngemitteln des "
+"Vorjahres."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_rule_set__organic_n_limit
+msgid "§ 6 (4) DüV."
+msgstr "§ 6 Abs. 4 DüV."
+
+#. module: farm_nutrient
+#: model:farm.nutrient.blackout,name:farm_nutrient.blackout_2020_p
+msgid "§ 6 (8) DüV: fertilizers with significant phosphate, 1 Dec - 15 Jan"
+msgstr ""
+"§ 6 Abs. 8 DüV: Düngemittel mit wesentlichem Phosphatgehalt, 1.12.–15.1."
+
+#. module: farm_nutrient
+#: model:farm.nutrient.blackout,name:farm_nutrient.blackout_2020_solid
+msgid ""
+"§ 6 (8) DüV: solid manure of hoofed/cloven-hoofed animals and compost, 1 Dec"
+" - 15 Jan"
+msgstr ""
+"§ 6 Abs. 8 DüV: Festmist von Huf-/Klauentieren und Kompost, 1.12.–15.1."
+
+#. module: farm_nutrient
+#: model:farm.nutrient.blackout,name:farm_nutrient.blackout_2020_vegetables_n
+msgid ""
+"§ 6 (8)/(9) DüV: N fertilizers on arable land with vegetables, 1 Dec - 31 "
+"Jan"
+msgstr "§ 6 Abs. 8/9 DüV: N-Düngemittel auf Ackerland mit Gemüse, 1.12.–31.1."
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "· Farm area:"
+msgstr "· Betriebsfläche:"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.report_anlage5
+msgid "· Status:"
+msgstr "· Status:"

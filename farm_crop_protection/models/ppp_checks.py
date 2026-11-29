@@ -93,9 +93,10 @@ class FarmMeasure(models.Model):
     # ------------------------------------------------------------------ engine
     def action_ppp_check(self):
         for rec in self:
-            rec.ppp_check_ids.unlink()
+            # check rows document the evaluation: users read them, only this code writes them
+            rec.ppp_check_ids.sudo().unlink()
             results = rec._ppp_evaluate()
-            self.env["farm.ppp.check"].create([dict(r, measure_id=rec.id) for r in results])
+            self.env["farm.ppp.check"].sudo().create([dict(r, measure_id=rec.id) for r in results])
         return True
 
     def _ppp_evaluate(self):
@@ -108,6 +109,16 @@ class FarmMeasure(models.Model):
         ppp_inputs = self.input_ids.filtered("is_ppp")
         if not ppp_inputs:
             return results
+
+        # BVL data age: checks are only as good as the last successful sync
+        params = self.env["ir.config_parameter"].sudo()
+        last = params.get_str("farm_crop_protection.last_sync")
+        max_age = int(params.get_str("farm_crop_protection.max_data_age_days") or 40)
+        last_dt = fields.Datetime.to_datetime(last) if last else None
+        if not last_dt or (fields.Datetime.now() - last_dt).days > max_age:
+            results.append({"level": "warning", "rule": "bvl_stale", "message": _(
+                "BVL data last synchronised %(d)s (older than %(n)s days or never). Run the BVL sync.",
+                d=last or "-", n=max_age)})
 
         # applicator: certificate of competence (Sachkunde)
         if not self.employee_line_ids:
@@ -159,6 +170,18 @@ class FarmMeasure(models.Model):
                         "%(p)s is not approved in %(c)s (%(e)s).",
                         p=ppp.name, c=cycle.product_id.display_name, e=eppo)))
                     continue
+                # area of use (ANWENDUNGSBEREICH) against the bed's production system
+                system = cycle.bed_id.production_system
+                allowed = ppp.use_ids.system_classes(system)
+                fitting = uses.filtered(lambda u: u.area_class() in allowed)
+                unknown = uses.filtered(lambda u: u.area_class() is None)
+                if not fitting and not unknown:
+                    results.append(dict(cbase, level="block", rule="area", message=_(
+                        "%(p)s is approved in %(c)s only for %(a)s, not for this bed (%(s)s).",
+                        p=ppp.name, c=eppo, s=dict(cycle.bed_id._fields["production_system"].selection).get(system),
+                        a=", ".join(sorted({self.env["farm.ppp.code"].text_for(u.area_code) for u in uses})))))
+                    continue
+                uses = fitting or unknown
                 use, dose_msg = self._ppp_pick_use(uses, item)
                 if dose_msg:
                     results.append(dict(cbase, use_id=use.id if use else False, **dose_msg))
@@ -166,9 +189,19 @@ class FarmMeasure(models.Model):
                     continue
                 results.append(dict(cbase, use_id=use.id, level="info", rule="use", message=_(
                     "Approved use %(u)s: %(t)s", u=use.awg_id, t=use.target_text or use.purpose or "")))
+                if use.area_class() is None:
+                    results.append(dict(cbase, use_id=use.id, level="warning", rule="area", message=_(
+                        "Area of use of %(u)s (%(a)s) could not be compared with the bed's production system. "
+                        "Check the label.", u=use.awg_id, a=use.area_code or "-")))
+                conditions = use.dose_conditions()
+                if conditions:
+                    results.append(dict(cbase, use_id=use.id, level="warning", rule="dose_condition", message=_(
+                        "The maximum dose of %(u)s depends on conditions: %(c)s. Checked against the highest "
+                        "value; make sure its condition applies.", u=use.awg_id, c="; ".join(
+                            "%s: %s %s" % (c or "-", a, unit) for c, a, unit in conditions))))
                 results.extend(dict(cbase, use_id=use.id, **r)
                                for r in self._ppp_count_and_interval(use, cycle, ppp, day))
-                wait_days, remark, _wait = use.waiting_days(eppo)
+                wait_days, remark, _wait = use.waiting_days(eppo, cycle.bed_id.production_system)
                 if wait_days is None:
                     results.append(dict(cbase, use_id=use.id, level="warning", rule="waiting_time", message=_(
                         "No pre-harvest interval in days for %(c)s (remark: %(r)s). Check the label.",

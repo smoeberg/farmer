@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fertilizer requirement (DBE) -->
+    <record id="view_farm_nutrient_plan_list" model="ir.ui.view">
+        <field name="name">farm.nutrient.plan.list</field>
+        <field name="model">farm.nutrient.plan</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'draft'">
+                <field name="date"/>
+                <field name="crop_cycle_id"/>
+                <field name="field_id" optional="show"/>
+                <field name="crop_value_id"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="n_requirement_ha"/>
+                <field name="n_limit_ha"/>
+                <field name="n_limit_total" sum="Total"/>
+                <field name="p2o5_requirement_ha" optional="show"/>
+                <field name="nitrate_area" optional="hide"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_plan_form" model="ir.ui.view">
+        <field name="name">farm.nutrient.plan.form</field>
+        <field name="model">farm.nutrient.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_recalculate" type="object" string="Recalculate defaults"
+                            invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"
+                            confirm="Cancel this fertilizer requirement?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="crop_cycle_id" readonly="state != 'draft'"/>
+                            <field name="field_id"/>
+                            <field name="bed_id"/>
+                            <field name="area_ha" readonly="state != 'draft'"/>
+                            <field name="nitrate_area" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="rule_set_id" readonly="state != 'draft'"/>
+                            <field name="crop_value_id" readonly="state != 'draft'"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="approved_date" invisible="not approved_date"/>
+                        </group>
+                    </group>
+                    <group string="Nitrogen (Anlage 4 Tabelle 1 DüV), kg N/ha">
+                        <group>
+                            <field name="n_demand" readonly="state != 'draft'"/>
+                            <field name="yield_level_dt" readonly="state != 'draft'"/>
+                            <field name="avg_yield_dt" readonly="state != 'draft'"/>
+                            <field name="yield_diff_dt"/>
+                            <field name="nmin" readonly="state != 'draft'"/>
+                            <field name="nmin_sample_id" readonly="state != 'draft'"/>
+                            <field name="yield_step_kg" readonly="state != 'draft'"/>
+                            <field name="yield_adjust"/>
+                        </group>
+                        <group>
+                            <field name="humus_pct" readonly="state != 'draft'"/>
+                            <field name="humus_deduction"/>
+                            <field name="organic_prev_n_ha" readonly="state != 'draft'"/>
+                            <field name="organic_deduction"/>
+                            <field name="previous_cycle_id" readonly="state != 'draft'"/>
+                            <field name="residue_late_nmin" readonly="state != 'draft'"/>
+                            <field name="residue_deduction" readonly="state != 'draft'"/>
+                            <field name="cover_surcharge" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Result">
+                            <field name="n_requirement_ha"/>
+                            <field name="later_surcharge_ha" readonly="state == 'cancel'"/>
+                            <field name="later_surcharge_reason" readonly="state == 'cancel'"
+                                   required="later_surcharge_ha"/>
+                            <field name="n_limit_ha"/>
+                            <field name="n_limit_total"/>
+                            <field name="n_reduced_ha" invisible="not nitrate_area"/>
+                        </group>
+                        <group string="Phosphate and status">
+                            <field name="p2o5_requirement_ha" readonly="state != 'draft'"/>
+                            <field name="p2o5_requirement_total"/>
+                            <field name="applied_n_available_ha"/>
+                            <field name="remaining_n_ha"/>
+                            <field name="applied_p2o5_ha"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_plan_search" model="ir.ui.view">
+        <field name="name">farm.nutrient.plan.search</field>
+        <field name="model">farm.nutrient.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="crop_cycle_id"/>
+                <field name="field_id"/>
+                <field name="harvest_year"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="group_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                    <filter name="group_field" string="Field" context="{'group_by': 'field_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Records -->
+    <record id="view_farm_nutrient_application_list" model="ir.ui.view">
+        <field name="name">farm.nutrient.application.list</field>
+        <field name="model">farm.nutrient.application</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state == 'reversed'" decoration-warning="late">
+                <field name="date"/>
+                <field name="field_id"/>
+                <field name="bed_id"/>
+                <field name="crop_cycle_id" optional="show"/>
+                <field name="product_name"/>
+                <field name="fertilizer_kind" optional="show"/>
+                <field name="quantity"/>
+                <field name="uom_id"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="n_total_kg" sum="Total"/>
+                <field name="n_available_kg" sum="Total"/>
+                <field name="p2o5_kg" sum="Total"/>
+                <field name="k2o_kg" sum="Total" optional="hide"/>
+                <field name="n_total_ha" optional="show"/>
+                <field name="late" optional="show"/>
+                <field name="measure_id" optional="hide"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_application_search" model="ir.ui.view">
+        <field name="name">farm.nutrient.application.search</field>
+        <field name="model">farm.nutrient.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="field_id"/>
+                <field name="bed_id"/>
+                <field name="product_id"/>
+                <filter name="done" string="Valid" domain="[('state', '=', 'done')]"/>
+                <filter name="organic" string="Organic" domain="[('is_organic', '=', True)]"/>
+                <filter name="late" string="Recorded late" domain="[('late', '=', True)]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_field" string="Field" context="{'group_by': 'field_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'fertilizer_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_application_pivot" model="ir.ui.view">
+        <field name="name">farm.nutrient.application.pivot</field>
+        <field name="model">farm.nutrient.application</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="field_id" type="row"/>
+                <field name="date" interval="year" type="col"/>
+                <field name="n_total_kg" type="measure"/>
+                <field name="n_available_kg" type="measure"/>
+                <field name="p2o5_kg" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Annual summary -->
+    <record id="view_farm_nutrient_annual_list" model="ir.ui.view">
+        <field name="name">farm.nutrient.annual.list</field>
+        <field name="model">farm.nutrient.annual</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="year"/>
+                <field name="deadline"/>
+                <field name="n_requirement"/>
+                <field name="n_total"/>
+                <field name="n_available"/>
+                <field name="p2o5"/>
+                <field name="organic_n_per_ha"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_annual_form" model="ir.ui.view">
+        <field name="name">farm.nutrient.annual.form</field>
+        <field name="model">farm.nutrient.annual</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_compute" type="object" string="Compute" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_finalize" type="object" string="Finalise" invisible="state != 'draft'"
+                            confirm="Finalise and lock the annual summary?"/>
+                    <button name="action_reset_draft" type="object" string="Reset to draft"
+                            invisible="state != 'final'" groups="stock.group_stock_manager"/>
+                    <button name="action_export_records" type="object" string="Export records (CSV)"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-danger" role="alert" invisible="not organic_limit_exceeded">
+                        Organic N above the farm limit (§ 6 (4) DüV).
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not nitrate_exceeded">
+                        Nitrate areas: available N applied is above the reduced requirement (§ 13a DüV).
+                    </div>
+                    <group>
+                        <group>
+                            <field name="year" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="deadline"/>
+                            <field name="rule_set_id"/>
+                            <field name="area_ha"/>
+                            <field name="late_record_count"/>
+                        </group>
+                        <group>
+                            <field name="n_requirement"/>
+                            <field name="n_requirement_nitrate"/>
+                            <field name="p2o5_requirement"/>
+                            <field name="n_total_mineral"/>
+                            <field name="n_total_organic"/>
+                            <field name="n_total"/>
+                            <field name="n_available"/>
+                            <field name="n_available_nitrate"/>
+                            <field name="p2o5"/>
+                            <field name="k2o"/>
+                            <field name="organic_n_per_ha"/>
+                            <field name="organic_limit_exceeded" invisible="1"/>
+                            <field name="nitrate_exceeded" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list>
+                            <field name="field_id"/>
+                            <field name="area_ha" sum="Total"/>
+                            <field name="nitrate_area"/>
+                            <field name="n_requirement" sum="Total"/>
+                            <field name="n_total_mineral" sum="Total"/>
+                            <field name="n_total_organic" sum="Total"/>
+                            <field name="n_available" sum="Total"/>
+                            <field name="p2o5_requirement" sum="Total"/>
+                            <field name="p2o5" sum="Total"/>
+                            <field name="k2o" sum="Total" optional="hide"/>
+                        </list>
+                    </field>
+                    <field name="export_filename" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Rule sets -->
+    <record id="view_farm_nutrient_rule_set_list" model="ir.ui.view">
+        <field name="name">farm.nutrient.rule.set.list</field>
+        <field name="model">farm.nutrient.rule.set</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_nutrient_rule_set_form" model="ir.ui.view">
+        <field name="name">farm.nutrient.rule.set.form</field>
+        <field name="model">farm.nutrient.rule.set</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="significant_n"/>
+                            <field name="significant_p"/>
+                            <field name="record_deadline_days"/>
+                            <field name="organic_n_limit"/>
+                        </group>
+                        <group>
+                            <field name="organic_prev_year_pct"/>
+                            <field name="humus_threshold_pct"/>
+                            <field name="humus_deduction"/>
+                            <field name="yield_step_pct"/>
+                            <field name="surcharge_max_pct"/>
+                            <field name="red_area_reduction_pct"/>
+                        </group>
+                    </group>
+                    <field name="source" placeholder="Legal source and version"/>
+                    <notebook>
+                        <page string="N requirement values">
+                            <field name="crop_value_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="yield_level_dt"/>
+                                    <field name="n_demand"/>
+                                    <field name="sampling_depth"/>
+                                    <field name="residue_deduction"/>
+                                    <field name="residue_known" optional="hide"/>
+                                    <field name="nmin_week" optional="show"/>
+                                    <field name="yield_step_kg" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Blackout periods">
+                            <field name="blackout_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="applies_to"/>
+                                    <field name="start_day"/>
+                                    <field name="start_month"/>
+                                    <field name="end_day"/>
+                                    <field name="end_month"/>
+                                    <field name="red_area_only"/>
+                                    <field name="exempt_greenhouse"/>
+                                    <field name="level"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Inherited views -->
+    <record id="view_farm_measure_form_nutrient" model="ir.ui.view">
+        <field name="name">farm.measure.form.nutrient</field>
+        <field name="model">farm.measure</field>
+        <field name="inherit_id" ref="farm_core.view_farm_measure_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <button name="action_nutrient_check" type="object" string="Check fertilizing"
+                        invisible="state != 'draft' or (not is_fertilization and measure_type != 'fertilize')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Fertilizing (DüV)" name="nutrient"
+                      invisible="not is_fertilization and measure_type != 'fertilize'">
+                    <field name="is_fertilization" invisible="1"/>
+                    <field name="nutrient_blocking" invisible="1"/>
+                    <field name="nutrient_check_ids" readonly="1">
+                        <list decoration-danger="level == 'block'" decoration-warning="level == 'warning'"
+                              decoration-muted="level == 'info'">
+                            <field name="level" widget="badge"/>
+                            <field name="crop_cycle_id"/>
+                            <field name="product_id"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                    <group invisible="not nutrient_blocking and not nutrient_override_reason">
+                        <field name="nutrient_override_reason" readonly="state != 'draft'"
+                               groups="stock.group_stock_manager"/>
+                        <field name="nutrient_override_by_id"/>
+                    </group>
+                    <field name="nutrient_application_ids" invisible="state == 'draft'"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_farm_crop_cycle_form_nutrient" model="ir.ui.view">
+        <field name="name">farm.crop.cycle.form.nutrient</field>
+        <field name="model">farm.crop.cycle</field>
+        <field name="inherit_id" ref="farm_core.view_farm_crop_cycle_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="action_new_nutrient_plan" type="object" string="Fertilizer requirement"
+                        invisible="nutrient_plan_id or state in ('done', 'cancel')"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Fertilizing">
+                    <group>
+                        <field name="nutrient_plan_id"/>
+                    </group>
+                    <field name="nutrient_plan_ids" readonly="1"/>
+                    <field name="nutrient_application_ids" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_farm_field_form_nutrient" model="ir.ui.view">
+        <field name="name">farm.field.form.nutrient</field>
+        <field name="model">farm.field</field>
+        <field name="inherit_id" ref="farm_core.view_farm_field_form"/>
+        <field name="arch" type="xml">
+            <field name="production_system" position="after">
+                <field name="farm_nitrate_area"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_nutrient" model="ir.ui.view">
+        <field name="name">product.template.form.nutrient</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Fertilizer / DüV" name="farm_nutrient">
+                    <group>
+                        <group string="As fertilizer (per unit of measure)">
+                            <field name="farm_fertilizer_kind"/>
+                            <field name="farm_n_per_unit"/>
+                            <field name="farm_n_available_pct"/>
+                            <field name="farm_nh4_per_unit"/>
+                            <field name="farm_p2o5_per_unit"/>
+                            <field name="farm_k2o_per_unit"/>
+                            <field name="farm_organic_permitted"/>
+                        </group>
+                        <group string="As crop">
+                            <field name="farm_duev_code"/>
+                            <field name="farm_p2o5_removal_per_dt"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_company_form_nutrient" model="ir.ui.view">
+        <field name="name">res.company.form.farm.nutrient</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Farm" name="farm">
+                    <group>
+                        <field name="farm_organic"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Actions and menus -->
+    <record id="action_farm_nutrient_plans" model="ir.actions.act_window">
+        <field name="name">Fertilizer requirements</field>
+        <field name="res_model">farm.nutrient.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_approved': 1}</field>
+    </record>
+    <record id="action_farm_nutrient_applications" model="ir.actions.act_window">
+        <field name="name">Fertilizer records</field>
+        <field name="res_model">farm.nutrient.application</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_done': 1}</field>
+    </record>
+    <record id="action_farm_nutrient_annual" model="ir.actions.act_window">
+        <field name="name">Annual summary (Anlage 5)</field>
+        <field name="res_model">farm.nutrient.annual</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_nutrient_rule_sets" model="ir.actions.act_window">
+        <field name="name">DüV rule sets</field>
+        <field name="res_model">farm.nutrient.rule.set</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_farm_nutrient" name="Fertilizing" parent="farm_core.menu_farm_root" sequence="14"/>
+    <menuitem id="menu_farm_nutrient_plans" name="Fertilizer requirements" parent="menu_farm_nutrient"
+              action="action_farm_nutrient_plans" sequence="10"/>
+    <menuitem id="menu_farm_nutrient_applications" name="Records" parent="menu_farm_nutrient"
+              action="action_farm_nutrient_applications" sequence="20"/>
+    <menuitem id="menu_farm_nutrient_annual" name="Annual summary (Anlage 5)" parent="menu_farm_nutrient"
+              action="action_farm_nutrient_annual" sequence="30"/>
+    <menuitem id="menu_farm_nutrient_rule_sets" name="DüV rule sets" parent="farm_core.menu_farm_config"
+              action="action_farm_nutrient_rule_sets" sequence="40" groups="stock.group_stock_manager"/>
+</odoo>

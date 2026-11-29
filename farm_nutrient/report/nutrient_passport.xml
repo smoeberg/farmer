@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_field_passport_nutrient" inherit_id="farm_core.report_field_passport">
+        <xpath expr="//div[@name='farm_passport_extra']" position="inside">
+            <t t-set="plans" t-value="wiz._nutrient_plans(fld)"/>
+            <t t-set="nrec" t-value="wiz._nutrient_records(fld)"/>
+            <t t-if="plans or nrec">
+                <h5>Fertilizing (DüV)</h5>
+                <table t-if="plans" class="table table-sm">
+                    <thead><tr><th>Crop cycle</th><th>Crop (DüV)</th><th class="text-end">N requirement kg/ha</th>
+                        <th class="text-end">N limit kg/ha</th><th class="text-end">Applied available N kg/ha</th>
+                        <th class="text-end">P2O5 requirement kg/ha</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="plans" t-as="p">
+                            <td t-out="p.crop_cycle_id.name"/>
+                            <td t-out="p.crop_value_id.name"/>
+                            <td class="text-end" t-out="'%.1f' % p.n_requirement_ha"/>
+                            <td class="text-end" t-out="'%.1f' % p.n_limit_ha"/>
+                            <td class="text-end" t-out="'%.1f' % p.applied_n_available_ha"/>
+                            <td class="text-end" t-out="'%.1f' % p.p2o5_requirement_ha"/>
+                        </tr>
+                    </tbody>
+                </table>
+                <table t-if="nrec" class="table table-sm">
+                    <thead><tr><th>Date</th><th>Bed</th><th>Fertilizer</th><th class="text-end">Quantity</th>
+                        <th class="text-end">Total N kg</th><th class="text-end">Available N kg</th>
+                        <th class="text-end">P2O5 kg</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="nrec" t-as="r">
+                            <td><span t-field="r.date"/></td>
+                            <td t-out="r.bed_id.name"/>
+                            <td t-out="r.product_name"/>
+                            <td class="text-end"><t t-out="'%.2f' % r.quantity"/> <t t-out="r.uom_id.name"/></td>
+                            <td class="text-end" t-out="'%.2f' % r.n_total_kg"/>
+                            <td class="text-end" t-out="'%.2f' % r.n_available_kg"/>
+                            <td class="text-end" t-out="'%.2f' % r.p2o5_kg"/>
+                            <td><t t-if="r.state == 'reversed'">reversed</t></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </xpath>
+    </template>
+</odoo>

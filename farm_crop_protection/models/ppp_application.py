@@ -58,7 +58,7 @@ class FarmPppApplication(models.Model):
                 use = chosen.use_id
                 days, known = 0, False
                 if use and cycle.eppo_code:
-                    wait, _remark, _rec = use.waiting_days(cycle.eppo_code)
+                    wait, _remark, _rec = use.waiting_days(cycle.eppo_code, cycle.bed_id.production_system)
                     if wait is not None:
                         days, known = wait, True
                 vals_list.append({

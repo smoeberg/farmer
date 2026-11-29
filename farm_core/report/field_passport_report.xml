@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_field_passport">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="wiz">
+                <t t-foreach="wiz.field_ids" t-as="fld">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h3>Field passport <t t-out="wiz.year"/>: <t t-out="fld.field_number"/> <t t-out="fld.name"/></h3>
+                            <p>
+                                Area: <t t-out="'%.4f' % fld.area_ha"/> ha ·
+                                Soil type: <t t-out="fld.soil_type_id.name or '-'"/> ·
+                                Production system: <span t-field="fld.production_system"/>
+                            </p>
+                            <t t-set="cycles" t-value="wiz._cycles(fld)"/>
+                            <h5>Crop cycles</h5>
+                            <table class="table table-sm">
+                                <thead><tr><th>Bed</th><th>Crop</th><th>Satz</th><th class="text-end">ha</th>
+                                    <th>Planted</th><th>Harvest end</th><th class="text-end">Harvested</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="cycles" t-as="c">
+                                        <td t-out="c.bed_id.name"/>
+                                        <td t-out="c.product_id.display_name"/>
+                                        <td t-out="c.crop_batch_id.name or ''"/>
+                                        <td class="text-end" t-out="'%.4f' % c.area_ha"/>
+                                        <td><span t-field="c.actual_plant_date"/></td>
+                                        <td><span t-field="c.actual_harvest_end"/></td>
+                                        <td class="text-end"><t t-out="'%.2f' % c.harvested_qty"/> <t t-out="c.yield_uom_id.name"/></td>
+                                        <td><span t-field="c.state"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <t t-set="soil" t-value="fld.soil_sample_ids.filtered(lambda s: s.state == 'approved')"/>
+                            <t t-if="soil">
+                                <h5>Soil samples</h5>
+                                <table class="table table-sm">
+                                    <thead><tr><th>Date</th><th>Sample</th><th>Bed</th><th>Results</th></tr></thead>
+                                    <tbody>
+                                        <tr t-foreach="soil" t-as="s">
+                                            <td><span t-field="s.sample_date"/></td>
+                                            <td t-out="s.name"/>
+                                            <td t-out="s.bed_id.name or ''"/>
+                                            <td><t t-foreach="s.result_ids" t-as="r"><t t-out="r.lab_label or r.analyte"/>: <t t-out="r.value"/>; </t></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <h5>Work</h5>
+                            <table class="table table-sm">
+                                <thead><tr><th>Date</th><th>Measure</th><th>Type</th><th>Crop cycles</th>
+                                    <th>Inputs (per ha)</th><th>People / machines</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="wiz._measures(fld)" t-as="m">
+                                        <td><span t-field="m.date_start" t-options="{'widget': 'date'}"/></td>
+                                        <td t-out="m.name"/>
+                                        <td><span t-field="m.measure_type"/></td>
+                                        <td><t t-foreach="m.line_ids.filtered(lambda l: l.crop_cycle_id in cycles)" t-as="l"><t t-out="l.crop_cycle_id.bed_id.name"/> (<t t-out="'%.4f' % l.area_ha"/> ha) </t></td>
+                                        <td><t t-foreach="m.input_ids" t-as="i"><t t-out="i.product_id.display_name"/> <t t-out="i.dose_per_ha"/> <t t-out="i.uom_id.name"/>; </t></td>
+                                        <td><t t-out="', '.join(m.employee_line_ids.employee_id.mapped('name') + m.equipment_line_ids.equipment_id.mapped('name'))"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <h5>Harvests</h5>
+                            <table class="table table-sm">
+                                <thead><tr><th>Date</th><th>Crop cycle</th><th>Lot</th><th class="text-end">Quantity</th><th>Quality</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="wiz._harvests(fld)" t-as="h">
+                                        <td><span t-field="h.date"/></td>
+                                        <td t-out="h.crop_cycle_id.name"/>
+                                        <td t-out="h.lot_id.name or ''"/>
+                                        <td class="text-end"><t t-out="h.quantity"/> <t t-out="h.uom_id.name"/></td>
+                                        <td t-out="h.quality or ''"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div name="farm_passport_extra"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_field_passport" model="ir.actions.report">
+        <field name="name">Field passport (Schlagpass)</field>
+        <field name="model">farm.field.passport</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">farm_core.report_field_passport</field>
+        <field name="print_report_name">'Schlagpass_%s' % object.year</field>
+    </record>
+</odoo>

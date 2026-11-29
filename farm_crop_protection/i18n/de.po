@@ -1,13 +1,10 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# 	* farm_crop_protection
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:32+0000\n"
-"PO-Revision-Date: 2026-11-29 16:32+0000\n"
+"POT-Creation-Date: 2026-11-29 19:03+0000\n"
+"PO-Revision-Date: 2026-11-29 19:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -25,6 +22,13 @@ msgid ""
 msgstr ""
 "%(p)s (Zulassungsnr. %(n)s) ist nicht in den BVL-Daten. BVL-Abgleich "
 "ausführen oder Nummer prüfen."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "%(p)s is approved in %(c)s only for %(a)s, not for this bed (%(s)s)."
+msgstr ""
+"%(p)s ist in %(c)s nur für %(a)s zugelassen, nicht für dieses Beet (%(s)s)."
 
 #. module: farm_crop_protection
 #. odoo-python
@@ -57,12 +61,18 @@ msgid "%s has no plant protection certificate (Sachkundenachweis)."
 msgstr "%s hat keinen Sachkundenachweis Pflanzenschutz."
 
 #. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__active
+msgid "Active"
+msgstr "Aktiv"
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__applicator_names
 msgid "Applicator Names"
 msgstr "Anwender"
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__applicator_ids
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "Applicators"
 msgstr "Anwender"
 
@@ -74,6 +84,7 @@ msgstr "Zulassungsende"
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__kennr
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__kennr
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "Approval no."
 msgstr "Zulassungsnummer"
 
@@ -127,6 +138,16 @@ msgid "Area of use"
 msgstr "Anwendungsbereich"
 
 #. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Area of use of %(u)s (%(a)s) could not be compared with the bed's production"
+" system. Check the label."
+msgstr ""
+"Der Anwendungsbereich von %(u)s (%(a)s) konnte nicht mit der Anbauform des "
+"Beetes verglichen werden. Prüfen Sie die Gebrauchsanleitung."
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_product__use_up_until
 msgid "Aufbrauchfrist of an expired product."
 msgstr "Aufbrauchfrist eines nicht mehr zugelassenen Mittels."
@@ -135,6 +156,7 @@ msgstr "Aufbrauchfrist eines nicht mehr zugelassenen Mittels."
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_line__bbch_stage
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__bbch_stage
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__bbch_stage
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "BBCH"
 msgstr "BBCH"
 
@@ -152,6 +174,16 @@ msgstr "BVL-Kodetext"
 #: model:ir.model,name:farm_crop_protection.model_farm_ppp_crop_group
 msgid "BVL crop group link"
 msgstr "BVL-Kulturgruppe"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"BVL data last synchronised %(d)s (older than %(n)s days or never). Run the "
+"BVL sync."
+msgstr ""
+"BVL-Daten zuletzt synchronisiert am %(d)s (älter als %(n)s Tage oder nie). "
+"Führen Sie die BVL-Synchronisation aus."
 
 #. module: farm_crop_protection
 #. odoo-python
@@ -173,6 +205,7 @@ msgstr "BVL-Mittel"
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__bed_id
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "Bed"
 msgstr "Beet"
 
@@ -272,6 +305,7 @@ msgstr "Erstellt am"
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__crop_eppo
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 msgid "Crop (EPPO)"
 msgstr "Kultur (EPPO)"
 
@@ -349,6 +383,7 @@ msgstr ""
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__date
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
 msgid "Date"
 msgstr "Datum"
@@ -375,6 +410,7 @@ msgstr ""
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_field_passport__display_name
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__display_name
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__display_name
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__display_name
@@ -424,6 +460,11 @@ msgid ""
 msgstr ""
 "Aufwandmenge für %s nicht automatisch geprüft (Einheit nicht vergleichbar). "
 "Gebrauchsanleitung prüfen."
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
+msgid "Dose/ha"
+msgstr "Aufwand/ha"
 
 #. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__dose_ids
@@ -511,6 +552,11 @@ msgid "Field measure (one work pass, possibly over several crop cycles)"
 msgstr "Maßnahme (ein Arbeitsgang, ggf. über mehrere Anbauten)"
 
 #. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_field_passport
+msgid "Field passport (Schlagpass)"
+msgstr "Schlagpass"
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__field_ids
 msgid "Fields"
 msgstr "Schläge"
@@ -555,7 +601,13 @@ msgid ""
 msgstr "Ernte vor Ablauf der Wartezeit (%(d)s) genehmigt von %(u)s: %(r)s"
 
 #. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
+msgid "Harvest from"
+msgstr "Ernte ab"
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_field_passport__id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__id
@@ -789,6 +841,7 @@ msgstr "Zulässige Aufwandmenge eines Anwendungsgebiets (BVL awg_aufwand)"
 
 #. module: farm_crop_protection
 #: model:ir.ui.menu,name:farm_crop_protection.menu_farm_ppp
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_employee_form_ppp
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_crop_cycle_form_ppp
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_measure_form_ppp
@@ -914,6 +967,7 @@ msgstr "Wartezeiten"
 #: model:ir.model,name:farm_crop_protection.model_product_template
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__product_id
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__product_id
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
 msgid "Product"
 msgstr "Produkt"
@@ -998,6 +1052,11 @@ msgid "Sync BVL data now"
 msgstr "BVL-Daten jetzt abgleichen"
 
 #. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
+msgid "Target"
+msgstr "Schadorganismus"
+
+#. module: farm_crop_protection
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__ppp_target
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__target
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__ppp_target
@@ -1018,6 +1077,17 @@ msgstr "Anwendungstechnik"
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__text
 msgid "Text"
 msgstr "Text"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"The maximum dose of %(u)s depends on conditions: %(c)s. Checked against the "
+"highest value; make sure its condition applies."
+msgstr ""
+"Die Höchstaufwandmenge von %(u)s hängt von Bedingungen ab: %(c)s. Geprüft "
+"wurde gegen den höchsten Wert; stellen Sie sicher, dass dessen Bedingung "
+"zutrifft."
 
 #. module: farm_crop_protection
 #. odoo-python
@@ -1074,6 +1144,15 @@ msgid "Use-up period ends"
 msgstr "Aufbrauchfrist endet"
 
 #. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_use__active
+msgid ""
+"Uses withdrawn by BVL are archived, not deleted, so plant protection records"
+" keep their reference."
+msgstr ""
+"Von BVL zurückgezogene Anwendungen werden archiviert, nicht gelöscht, damit "
+"Aufzeichnungen ihren Bezug behalten."
+
+#. module: farm_crop_protection
 #: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
 msgid "Valid"
 msgstr "Gültig"
@@ -1107,3 +1186,13 @@ msgstr "Wasser bis"
 #: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__water_unit
 msgid "Water Unit"
 msgstr "Einheit Wasser"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
+msgid "ha"
+msgstr "ha"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.report_field_passport_ppp
+msgid "reversed"
+msgstr "storniert"

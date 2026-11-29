@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_field_passport_ppp" inherit_id="farm_core.report_field_passport">
+        <xpath expr="//div[@name='farm_passport_extra']" position="inside">
+            <t t-set="ppp" t-value="wiz._ppp_records(fld)"/>
+            <t t-if="ppp">
+                <h5>Plant protection</h5>
+                <table class="table table-sm">
+                    <thead><tr><th>Date</th><th>Bed</th><th>Product</th><th>Approval no.</th><th>Crop (EPPO)</th>
+                        <th>BBCH</th><th>Target</th><th class="text-end">Dose/ha</th><th class="text-end">ha</th>
+                        <th>Applicators</th><th>Harvest from</th><th/></tr></thead>
+                    <tbody>
+                        <tr t-foreach="ppp" t-as="r">
+                            <td><span t-field="r.date"/></td>
+                            <td t-out="r.bed_id.name"/>
+                            <td t-out="r.product_name"/>
+                            <td t-out="r.kennr"/>
+                            <td t-out="r.crop_eppo"/>
+                            <td t-out="r.bbch_stage or ''"/>
+                            <td t-out="r.target or ''"/>
+                            <td class="text-end"><t t-out="r.dose_per_ha"/> <t t-out="r.uom_id.name"/></td>
+                            <td class="text-end" t-out="'%.4f' % r.area_ha"/>
+                            <td t-out="r.applicator_names"/>
+                            <td><span t-field="r.harvest_allowed_from"/></td>
+                            <td><t t-if="r.state == 'reversed'">reversed</t></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </xpath>
+    </template>
+</odoo>

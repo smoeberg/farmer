@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:33+0000\n"
-"PO-Revision-Date: 2026-11-29 16:33+0000\n"
+"POT-Creation-Date: 2026-11-29 19:03+0000\n"
+"PO-Revision-Date: 2026-11-29 19:03+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,8 +25,21 @@ msgstr ""
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/models/farm_harvest.py:0
+msgid ""
+"%s is not tracked by lots. Harvests must be traceable to their crop cycle "
+"(EU 178/2002 Art. 18): set 'Track by lots' on the crop product."
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
 #: code:addons/farm_core/models/farm_soil.py:0
 msgid "%s needs a unit."
+msgstr ""
+
+#. module: farm_core
+#: model:ir.actions.report,print_report_name:farm_core.action_report_field_passport
+msgid "'Schlagpass_%s' % object.year"
 msgstr ""
 
 #. module: farm_core
@@ -75,6 +88,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__active
+#: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__active
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__active
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__active
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_type__active
@@ -206,6 +220,11 @@ msgid "Area of beds (ha)"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Area:"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__message_attachment_count
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__message_attachment_count
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__message_attachment_count
@@ -232,6 +251,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample__bed_id
 #: model:ir.model.fields,field_description:farm_core.field_project_task__farm_bed_id
 #: model:ir.model.fields,field_description:farm_core.field_stock_lot__farm_bed_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Bed"
 msgstr ""
 
@@ -274,6 +294,7 @@ msgid "Calculated quantity must be positive."
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_passport_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_quick_entry_form
 msgid "Cancel"
 msgstr ""
@@ -333,6 +354,14 @@ msgid "Confirmed"
 msgstr ""
 
 #. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/models/farm_measure.py:0
+msgid ""
+"Confirmed or returned measures cannot be changed (%s). Return the measure "
+"and register a new one."
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__child_ids
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__child_ids
 msgid "Contains"
@@ -386,6 +415,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__create_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__create_uid
@@ -406,6 +436,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__create_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__create_date
@@ -421,6 +452,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Crop"
 msgstr ""
 
@@ -446,6 +478,11 @@ msgid "Crop Cycle"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Crop cycle"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model,name:farm_core.model_farm_crop_cycle
 msgid "Crop cycle (bed x crop/variety x harvest year)"
 msgstr ""
@@ -460,8 +497,15 @@ msgstr ""
 #: model:ir.actions.act_window,name:farm_core.action_farm_cycles
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__line_ids
 #: model:ir.ui.menu,name:farm_core.menu_farm_cycles
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_measure_form
 msgid "Crop cycles"
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/models/farm_measure.py:0
+msgid "Crop cycles %(c)s belong to another company than measure %(m)s."
 msgstr ""
 
 #. module: farm_core
@@ -519,6 +563,7 @@ msgstr ""
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__date
 #: model:ir.model.fields,field_description:farm_core.field_farm_quick_entry__date
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Date"
 msgstr ""
 
@@ -610,8 +655,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__display_name
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__display_name
+#: model:ir.model.fields,field_description:farm_core.field_farm_measure_child_lock__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_equipment_line__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_input__display_name
@@ -831,6 +878,19 @@ msgid "Field no."
 msgstr ""
 
 #. module: farm_core
+#: model:ir.ui.menu,name:farm_core.menu_farm_field_passport
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Field passport"
+msgstr ""
+
+#. module: farm_core
+#: model:ir.actions.act_window,name:farm_core.action_farm_field_passport
+#: model:ir.actions.report,name:farm_core.action_report_field_passport
+#: model:ir.model,name:farm_core.model_farm_field_passport
+msgid "Field passport (Schlagpass)"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.actions.act_window,name:farm_core.action_farm_tasks
 #: model:ir.ui.menu,name:farm_core.menu_farm_tasks
 msgid "Field tasks"
@@ -843,6 +903,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.actions.act_window,name:farm_core.action_farm_fields
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__field_ids
 #: model:ir.ui.menu,name:farm_core.menu_farm_fields
 msgid "Fields"
 msgstr ""
@@ -926,9 +987,21 @@ msgid "Harvest Year"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Harvest end"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__lot_ids
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_form
 msgid "Harvest lots"
+msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_harvest__is_final
+msgid ""
+"Harvest of this crop cycle is complete with this pick. Earlier picks keep "
+"the crop cycle active."
 msgstr ""
 
 #. module: farm_core
@@ -953,8 +1026,14 @@ msgid "Harvest unit"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__year
+msgid "Harvest year"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__harvested_qty
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_crop_cycle__state__harvested
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Harvested"
 msgstr ""
 
@@ -978,6 +1057,7 @@ msgstr ""
 #: model:ir.actions.act_window,name:farm_core.action_farm_harvests
 #: model:ir.model.fields,field_description:farm_core.field_project_task__farm_harvest_ids
 #: model:ir.ui.menu,name:farm_core.menu_farm_harvests
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Harvests"
 msgstr ""
 
@@ -1021,8 +1101,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__id
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__id
+#: model:ir.model.fields,field_description:farm_core.field_farm_measure_child_lock__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_equipment_line__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_input__id
@@ -1122,6 +1204,11 @@ msgid "Inputs"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Inputs (per ha)"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__child_internal_location_ids
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__child_internal_location_ids
 msgid "Internal locations among descendants"
@@ -1182,6 +1269,11 @@ msgid "Laboratory"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample__report_attachment_ids
+msgid "Laboratory report"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__account_analytic_line__farm_cost_kind__labour
 msgid "Labour"
 msgstr ""
@@ -1199,6 +1291,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__write_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__write_uid
@@ -1219,6 +1312,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__write_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_employee_line__write_date
@@ -1230,6 +1324,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample_result__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_type__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_harvest__is_final
+#: model:ir.model.fields,field_description:farm_core.field_farm_quick_entry__harvest_final
+msgid "Last pick"
 msgstr ""
 
 #. module: farm_core
@@ -1273,6 +1373,12 @@ msgstr ""
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/models/farm_measure.py:0
+msgid "Lines of a confirmed or returned measure cannot be changed."
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
 #: code:addons/farm_core/models/project.py:0
 msgid "Link the task to a crop cycle first."
 msgstr ""
@@ -1290,7 +1396,13 @@ msgid "Location Type"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model,name:farm_core.model_farm_measure_child_lock
+msgid "Lock measure lines after confirmation"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__lot_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Lot"
 msgstr ""
 
@@ -1341,6 +1453,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_equipment_line__measure_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_input__measure_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_line__measure_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Measure"
 msgstr ""
 
@@ -1358,6 +1471,11 @@ msgstr ""
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__measure_type
 msgid "Measure Type"
+msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_stock_move__farm_measure_input_id
+msgid "Measure input line"
 msgstr ""
 
 #. module: farm_core
@@ -1535,7 +1653,9 @@ msgstr ""
 #. module: farm_core
 #. odoo-python
 #: code:addons/farm_core/models/farm_measure.py:0
-msgid "One measure cannot span several warehouses."
+msgid ""
+"One measure cannot span several warehouses (%s). Register one measure per "
+"warehouse."
 msgstr ""
 
 #. module: farm_core
@@ -1560,6 +1680,11 @@ msgstr ""
 #. module: farm_core
 #: model:ir.ui.menu,name:farm_core.menu_farm_ops
 msgid "Operations"
+msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_soil_sample__report_attachment_ids
+msgid "Original report of the laboratory (PDF); kept with the sample."
 msgstr ""
 
 #. module: farm_core
@@ -1616,6 +1741,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__employee_line_ids
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_measure_form
 msgid "People"
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "People / machines"
 msgstr ""
 
 #. module: farm_core
@@ -1694,6 +1824,11 @@ msgid "Plant protection"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Planted"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,help:farm_core.field_farm_crop_profile__cycle_days
 msgid "Planting to end of harvest."
 msgstr ""
@@ -1701,6 +1836,11 @@ msgstr ""
 #. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_measure_form
 msgid "Postings"
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_passport_form
+msgid "Print"
 msgstr ""
 
 #. module: farm_core
@@ -1741,6 +1881,7 @@ msgstr ""
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__quality
 #: model:ir.model.fields,field_description:farm_core.field_farm_quick_entry__quality
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Quality"
 msgstr ""
 
@@ -1752,6 +1893,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__quantity
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Quantity"
 msgstr ""
 
@@ -1799,6 +1941,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample__result_ids
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Results"
 msgstr ""
 
@@ -1854,6 +1997,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample_result__sample_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Sample"
 msgstr ""
 
@@ -1880,6 +2024,7 @@ msgstr ""
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_batch__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__crop_batch_id
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Satz"
 msgstr ""
 
@@ -1958,6 +2103,7 @@ msgstr ""
 #. module: farm_core
 #: model:ir.actions.act_window,name:farm_core.action_farm_soil_samples
 #: model:ir.ui.menu,name:farm_core.menu_farm_soil_samples
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 msgid "Soil samples"
 msgstr ""
 
@@ -2012,6 +2158,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__state
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample__state
 msgid "State"
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Status"
 msgstr ""
 
 #. module: farm_core
@@ -2101,6 +2252,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_core/models/farm_harvest.py:0
 msgid "The crop product must track inventory."
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/models/farm_soil.py:0
+msgid "The laboratory report of an approved sample cannot be removed."
 msgstr ""
 
 #. module: farm_core
@@ -2205,6 +2362,11 @@ msgid "Tunnel"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "Type"
+msgstr ""
+
+#. module: farm_core
 #: model:ir.model.fields,help:farm_core.field_farm_measure__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
@@ -2286,6 +2448,7 @@ msgid "Where the planning figures come from, and their version/date."
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_quick_entry_form
 msgid "Work"
 msgstr ""
@@ -2312,8 +2475,21 @@ msgid "e.g. 0-30 or 0-30/30-60/60-90 for Nmin"
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_kanban
 msgid "ha"
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid ""
+"ha ·\n"
+"                                Soil type:"
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid "ha)"
 msgstr ""
 
 #. module: farm_core
@@ -2340,4 +2516,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_core/models/farm_soil.py:0
 msgid "pH has no unit."
+msgstr ""
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
+msgid ""
+"·\n"
+"                                Production system:"
 msgstr ""

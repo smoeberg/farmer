@@ -50,6 +50,8 @@ class FarmPppUse(models.Model):
     _rec_name = "awg_id"
 
     awg_id = fields.Char("Use ID", required=True, index=True)               # AWG_ID
+    active = fields.Boolean(default=True, help="Uses withdrawn by BVL are archived, not deleted, "
+                                               "so plant protection records keep their reference.")
     ppp_product_id = fields.Many2one("farm.ppp.product", required=True, ondelete="cascade", index=True)
     area_code = fields.Char("Area of use")                                  # ANWENDUNGSBEREICH
     technique = fields.Char()                                               # ANWENDUNGSTECHNIK
@@ -79,6 +81,27 @@ class FarmPppUse(models.Model):
         excluded = set(self.crop_ids.filtered("excluded").mapped("crop_code"))
         return bool(included & set(lineage)) and not (excluded & set(lineage))
 
+    def area_class(self, code=None):
+        """'open' (Freiland), 'protected' (Gewächshaus / unter Glas) or None (unknown),
+        from the BVL code text of ANWENDUNGSBEREICH (or the code itself)."""
+        code = self.area_code if code is None else code
+        if not code:
+            return None
+        text = ("%s %s" % (code, self.env["farm.ppp.code"].text_for(code))).lower()
+        protected = any(k in text for k in ("gewächshaus", "gewaechshaus", "unter glas", "geschützt"))
+        open_field = "freiland" in text
+        if protected and not open_field:
+            return "protected"
+        if open_field and not protected:
+            return "open"
+        return None
+
+    @staticmethod
+    def system_classes(production_system):
+        """Area classes a bed's production system may use. A walk-in tunnel is
+        treated as both (the label decides) and therefore never blocks."""
+        return {"open_field": {"open"}, "greenhouse": {"protected"}}.get(production_system, {"open", "protected"})
+
     def max_dose(self):
         """Largest permitted product amount per area as (amount, unit text) or (0, False)."""
         self.ensure_one()
@@ -88,15 +111,27 @@ class FarmPppUse(models.Model):
         top = max(doses, key=lambda d: d.max_amount)
         return top.max_amount, top.unit
 
-    def waiting_days(self, eppo):
+    def dose_conditions(self):
+        """Distinct (condition, max amount, unit) of the dose rows, if they differ by condition."""
+        self.ensure_one()
+        rows = self.dose_ids.filtered(lambda d: d.max_amount)
+        conditions = {(d.condition or "", d.max_amount, d.unit or "") for d in rows}
+        return sorted(conditions) if len({c[0] for c in conditions}) > 1 else []
+
+    def waiting_days(self, eppo, production_system=None):
         """Pre-harvest interval (days) for crop `eppo`: the most specific matching row
-        (the crop itself before its groups), skipping rows that exclude the crop.
+        (the crop itself before its groups), skipping rows that exclude the crop and
+        rows for another area of use (Freiland/Gewächshaus) than the bed's.
         Returns (days or None, remark, wait record)."""
         self.ensure_one()
         lineage = self.env["farm.ppp.crop.group"].lineage(eppo)
+        allowed = self.system_classes(production_system) if production_system else None
         best = None
         for wait in self.wait_ids:
             if wait.crop_code not in lineage:
+                continue
+            area = self.area_class(wait.area_code) if wait.area_code else None
+            if allowed and area and area not in allowed:
                 continue
             excluded = set(filter(None, (wait.excluded_crop_codes or "").split(",")))
             if excluded & set(lineage):

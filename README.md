@@ -2,37 +2,39 @@
 
 Native Odoo-moduler til en tysk grøntsagsbedrift. Odoo ejer lager, timer, opgaver og økonomi. Modulerne ejer mark-, bed- og afgrødedata og knytter dem til Odoos standardposter.
 
-Mappen er en Odoo **addons-sti**: læg repoets rod i `--addons-path`.
+Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 
 | Mappe | Modul | Indhold |
 |---|---|---|
-| `farm_core/` | Farm Core (20.0.1.1.0) | Marker og bede (som lagerlokationer), dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med lot-sporbarhed, jordprøver, afgrødeprofiler med opgaveskabeloner, hurtigregistrering til mobil |
-| `farm_crop_protection/` | Farm Crop Protection (20.0.1.0.0) | BVL PSM-DB-synkronisering, kontrol af godkendelse, dosis, antal anvendelser, interval og Sachkunde før bogføring, karenstid der blokerer høst, optegnelser efter EU 2023/564, CSV/JSON-eksport |
-| `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Ligger uden for addons-stien og indlæses ikke |
-| `docs/specs/` | — | Specifikationerne, prototypen blev bygget og rettet efter |
+| `farm_core/` | Farm Core (20.0.1.2.0) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport, afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
+| `farm_crop_protection/` | Farm Crop Protection (20.0.1.1.0) | BVL PSM-DB-synk, kontrol af godkendelse, anvendelsesområde, dosis, antal, interval og Sachkunde før bogføring, karenstid der blokerer høst, optegnelser efter EU 2023/564, CSV/JSON-eksport |
+| `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.0.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170 kg, 14-dages registrering, økologisk drift), § 10-optegnelser, Anlage 5-årsopgørelse |
+| `farm_bi/` | Farm BI (20.0.1.0.0) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
+| `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Uden for addons-stien |
+| `docs/` | — | Specifikationer, review-svar og roadmap |
 
 ## Krav
 
-- Odoo 20 Community (testet) – afhænger af `stock_account`, `project_stock_account`, `hr_timesheet`, `maintenance`
-- `farm_crop_protection` kræver Python-pakken `requests` og netadgang til `https://psm-api.bvl.bund.de`
+- Odoo 20 **Community** (alle afhængigheder er LGPL-moduler fra odoo/odoo 20.0, også `project_stock_account`): `stock_account`, `project_stock_account`, `hr_timesheet`, `maintenance`, `sale_stock` (kun `farm_bi`)
+- `farm_crop_protection`: Python-pakken `requests` og netadgang til `https://psm-api.bvl.bund.de`
 
 ## Tests
 
 ```bash
 odoo-bin -d farm_test --addons-path=<odoo>/addons,<repo> \
-  -i farm_core,farm_crop_protection --test-enable --stop-after-init
+  -i farm_core,farm_crop_protection,farm_nutrient,farm_bi \
+  --test-tags /farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi --stop-after-init
 ```
 
-30 tests, 0 fejl på friske databaser (uden demodata, med `l10n_de` + `de_DE`, og `farm_core` alene).
+67 tests, 0 fejl på friske Odoo 20.0 Community-databaser (alle moduler; `l10n_de` + `de_DE`; `farm_core` alene: 25). `.github/workflows/tests.yml` kører de samme tre kombinationer på GitHub ved hvert push og ugentligt mod den nyeste Odoo 20.0, så ændringer i de hooks, modulerne bygger på (`_get_analytic_distribution`, `_get_valid_moves_domain`, timesheet-forbehandling), opdages.
 
 ## Åbne punkter før produktion
 
-1. Første rigtige synkronisering mod BVL-API'et (ikke kørt mod live-API endnu).
-2. Bekræft BVL's dosisenheder mod mappingen i `ppp_checks.py`.
-3. Anvendelsesområde (friland/væksthus) kontrolleres ikke mod bedets dyrkningsform endnu.
-4. Optegnelsesfelter og eksportformat skal valideres af Landwirtschaftskammer.
-5. Kør testene igen på kundens build, hvis der er Enterprise-moduler installeret.
+1. Første rigtige synkronisering mod BVL-API'et, inkl. dosisenheder og koderne for anvendelsesområde.
+2. DüV-tabelværdier stikprøvekontrolleres mod originalteksten; delstatsregler lægges ind som eget regelsæt.
+3. Optegnelser (plantebeskyttelse og gødskning) og eksportformater valideres af Landwirtschaftskammer.
+4. Mobilbrug af hurtigregistreringen afprøves i marken; offline er ikke understøttet.
 
-Detaljer står i README'en i hvert modul. Næste fase: DüV (gødningsbehov og -plan).
+Se `docs/review-2026-11.md` for svar på de eksterne reviews og `docs/roadmap.md` for den videre plan.
 
-Licens: LGPL-3.
+Licens: LGPL-3 (`LICENSE`).

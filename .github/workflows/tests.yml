@@ -1,0 +1,72 @@
+name: Odoo 20 Community tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"   # weekly: catch changes in the Odoo 20.0 branch (hooks we rely on)
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: all-modules
+            modules: farm_core,farm_crop_protection,farm_nutrient,farm_bi
+            extra: ""
+          - name: farm-core-only
+            modules: farm_core
+            extra: ""
+          - name: german-localisation
+            modules: l10n_de,farm_core,farm_crop_protection,farm_nutrient,farm_bi
+            extra: "--load-language=de_DE"
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: farmer
+      - name: Checkout Odoo 20.0 Community
+        uses: actions/checkout@v4
+        with:
+          repository: odoo/odoo
+          ref: "20.0"
+          path: odoo
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libldap2-dev libsasl2-dev libpq-dev
+      - name: Python packages
+        run: |
+          pip install --upgrade pip wheel
+          pip install -r odoo/requirements.txt
+          pip install requests polib
+      - name: Run tests
+        run: |
+          python odoo/odoo-bin \
+            --addons-path=odoo/addons,farmer \
+            --db_host=localhost --db_user=odoo --db_password=odoo \
+            -d test_${{ matrix.name }} \
+            -i ${{ matrix.modules }} ${{ matrix.extra }} \
+            --test-tags=/farm_core,/farm_crop_protection,/farm_nutrient,/farm_bi \
+            --stop-after-init --log-level=test 2>&1 | tee test.log
+          if grep -E "(ERROR|CRITICAL) .*(odoo\.(tests|modules|addons)|FAIL)" test.log; then
+            echo "::error::Test failures"; exit 1
+          fi
+          grep -E "tests? when loading database" test.log

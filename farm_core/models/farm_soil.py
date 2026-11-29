@@ -58,6 +58,9 @@ class FarmSoilSample(models.Model):
     supersedes_id = fields.Many2one("farm.soil.sample", "Supersedes", copy=False,
                                     domain="[('field_id', '=', field_id), ('state', '=', 'approved')]")
     superseded_by_id = fields.Many2one("farm.soil.sample", compute="_compute_superseded_by")
+    report_attachment_ids = fields.Many2many(
+        "ir.attachment", "farm_soil_sample_attachment_rel", "sample_id", "attachment_id",
+        "Laboratory report", help="Original report of the laboratory (PDF); kept with the sample.")
     note = fields.Text()
 
     @api.constrains("bed_id", "field_id")
@@ -83,6 +86,11 @@ class FarmSoilSample(models.Model):
 
     def write(self, vals):
         locked = {"name", "field_id", "bed_id", "sample_date", "result_ids", "depth_cm"}
+        if "report_attachment_ids" in vals and any(rec.state != "draft" for rec in self):
+            # attachments may be added after approval, never removed
+            for cmd in vals["report_attachment_ids"]:
+                if cmd[0] in (2, 3, 5) or (cmd[0] == 6 and set(self.report_attachment_ids.ids) - set(cmd[2])):
+                    raise UserError(_("The laboratory report of an approved sample cannot be removed."))
         if locked & set(vals) and any(rec.state != "draft" for rec in self):
             raise UserError(_("Approved samples cannot be changed. Register a new sample that supersedes it."))
         return super().write(vals)

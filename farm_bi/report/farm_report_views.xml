@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_farm_report_cycle_list" model="ir.ui.view">
+        <field name="name">farm.report.cycle.list</field>
+        <field name="model">farm.report.cycle</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="harvest_year" optional="show"/>
+                <field name="field_id" optional="show"/>
+                <field name="bed_id" optional="show"/>
+                <field name="crop_cycle_id" optional="show"/>
+                <field name="crop_product_id" optional="show"/>
+                <field name="production_system" optional="show"/>
+                <field name="state" optional="show"/>
+                <field name="area_ha" sum="Total" optional="show"/>
+                <field name="harvested_qty" sum="Total" optional="show"/>
+                <field name="sold_qty" sum="Total" optional="show"/>
+                <field name="avg_price" optional="show"/>
+                <field name="revenue_traced" sum="Total" optional="show"/>
+                <field name="revenue_estimated" sum="Total" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="cost_input" sum="Total" optional="show"/>
+                <field name="cost_labour" sum="Total" optional="show"/>
+                <field name="cost_machine" sum="Total" optional="show"/>
+                <field name="cost_other" sum="Total" optional="show"/>
+                <field name="cost_total" sum="Total" optional="show"/>
+                <field name="hours" sum="Total" optional="show"/>
+                <field name="margin" sum="Total" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_report_cycle_pivot" model="ir.ui.view">
+        <field name="name">farm.report.cycle.pivot</field>
+        <field name="model">farm.report.cycle</field>
+        <field name="arch" type="xml">
+            <pivot string="Contribution margin per crop cycle" disable_linking="0">
+                <field name="crop_product_id" type="row"/>
+                <field name="harvest_year" type="col"/>
+                <field name="area_ha" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="cost_total" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_farm_report_cycle_graph" model="ir.ui.view">
+        <field name="name">farm.report.cycle.graph</field>
+        <field name="model">farm.report.cycle</field>
+        <field name="arch" type="xml">
+            <graph string="Contribution margin per crop cycle" type="bar">
+                <field name="crop_product_id"/>
+                <field name="margin" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_farm_report_cycle_search" model="ir.ui.view">
+        <field name="name">farm.report.cycle.search</field>
+        <field name="model">farm.report.cycle</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="field_id"/>
+                <field name="crop_product_id"/>
+                <field name="crop_cycle_id"/>
+                <field name="crop_batch_id"/>
+                <group>
+                    <filter name="group_harvest_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                    <filter name="group_field_id" string="Field" context="{'group_by': 'field_id'}"/>
+                    <filter name="group_crop_product_id" string="Crop" context="{'group_by': 'crop_product_id'}"/>
+                    <filter name="group_production_system" string="Production system" context="{'group_by': 'production_system'}"/>
+                    <filter name="group_crop_batch_id" string="Satz" context="{'group_by': 'crop_batch_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_report_cycle" model="ir.actions.act_window">
+        <field name="name">Contribution margin per crop cycle</field>
+        <field name="res_model">farm.report.cycle</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="view_farm_report_crop_year_list" model="ir.ui.view">
+        <field name="name">farm.report.crop.year.list</field>
+        <field name="model">farm.report.crop.year</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="harvest_year" optional="show"/>
+                <field name="crop_product_id" optional="show"/>
+                <field name="production_system" optional="show"/>
+                <field name="cycle_count" optional="show"/>
+                <field name="area_ha" sum="Total" optional="show"/>
+                <field name="harvested_qty" sum="Total" optional="show"/>
+                <field name="yield_per_ha" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="revenue_per_ha" optional="show"/>
+                <field name="cost_total" sum="Total" optional="show"/>
+                <field name="cost_per_ha" optional="show"/>
+                <field name="hours_per_ha" optional="show"/>
+                <field name="margin" sum="Total" optional="show"/>
+                <field name="margin_per_ha" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_report_crop_year_pivot" model="ir.ui.view">
+        <field name="name">farm.report.crop.year.pivot</field>
+        <field name="model">farm.report.crop.year</field>
+        <field name="arch" type="xml">
+            <pivot string="Margins per crop and year" disable_linking="0">
+                <field name="crop_product_id" type="row"/>
+                <field name="harvest_year" type="col"/>
+                <field name="area_ha" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="cost_total" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_farm_report_crop_year_graph" model="ir.ui.view">
+        <field name="name">farm.report.crop.year.graph</field>
+        <field name="model">farm.report.crop.year</field>
+        <field name="arch" type="xml">
+            <graph string="Margins per crop and year" type="bar">
+                <field name="crop_product_id"/>
+                <field name="margin" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_farm_report_crop_year_search" model="ir.ui.view">
+        <field name="name">farm.report.crop.year.search</field>
+        <field name="model">farm.report.crop.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="crop_product_id"/>
+                <group>
+                    <filter name="group_harvest_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                    <filter name="group_crop_product_id" string="Crop" context="{'group_by': 'crop_product_id'}"/>
+                    <filter name="group_production_system" string="Production system" context="{'group_by': 'production_system'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_report_crop_year" model="ir.actions.act_window">
+        <field name="name">Margins per crop and year</field>
+        <field name="res_model">farm.report.crop.year</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="view_farm_report_field_year_list" model="ir.ui.view">
+        <field name="name">farm.report.field.year.list</field>
+        <field name="model">farm.report.field.year</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="harvest_year" optional="show"/>
+                <field name="field_id" optional="show"/>
+                <field name="field_area_ha" optional="show"/>
+                <field name="area_ha" sum="Total" optional="show"/>
+                <field name="utilisation_pct" optional="show"/>
+                <field name="cycle_count" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+                <field name="cost_total" sum="Total" optional="show"/>
+                <field name="margin" sum="Total" optional="show"/>
+                <field name="margin_per_field_ha" optional="show"/>
+                <field name="margin_per_ha" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_report_field_year_pivot" model="ir.ui.view">
+        <field name="name">farm.report.field.year.pivot</field>
+        <field name="model">farm.report.field.year</field>
+        <field name="arch" type="xml">
+            <pivot string="Margins per field and year" disable_linking="0">
+                <field name="field_id" type="row"/>
+                <field name="harvest_year" type="col"/>
+                <field name="area_ha" type="measure"/>
+                <field name="revenue" type="measure"/>
+                <field name="cost_total" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_farm_report_field_year_graph" model="ir.ui.view">
+        <field name="name">farm.report.field.year.graph</field>
+        <field name="model">farm.report.field.year</field>
+        <field name="arch" type="xml">
+            <graph string="Margins per field and year" type="bar">
+                <field name="field_id"/>
+                <field name="margin" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_farm_report_field_year_search" model="ir.ui.view">
+        <field name="name">farm.report.field.year.search</field>
+        <field name="model">farm.report.field.year</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="field_id"/>
+                <group>
+                    <filter name="group_harvest_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                    <filter name="group_field_id" string="Field" context="{'group_by': 'field_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_report_field_year" model="ir.actions.act_window">
+        <field name="name">Margins per field and year</field>
+        <field name="res_model">farm.report.field.year</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="view_farm_report_cost_list" model="ir.ui.view">
+        <field name="name">farm.report.cost.list</field>
+        <field name="model">farm.report.cost</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date" optional="show"/>
+                <field name="harvest_year" optional="show"/>
+                <field name="field_id" optional="show"/>
+                <field name="bed_id" optional="show"/>
+                <field name="crop_cycle_id" optional="show"/>
+                <field name="crop_product_id" optional="show"/>
+                <field name="kind" optional="show"/>
+                <field name="input_product_id" optional="show"/>
+                <field name="employee_id" optional="show"/>
+                <field name="unit_amount" sum="Total" optional="show"/>
+                <field name="cost" sum="Total" optional="show"/>
+                <field name="is_reversal" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_report_cost_pivot" model="ir.ui.view">
+        <field name="name">farm.report.cost.pivot</field>
+        <field name="model">farm.report.cost</field>
+        <field name="arch" type="xml">
+            <pivot string="Costs" disable_linking="0">
+                <field name="kind" type="row"/>
+                <field name="harvest_year" type="col"/>
+                <field name="cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_farm_report_cost_graph" model="ir.ui.view">
+        <field name="name">farm.report.cost.graph</field>
+        <field name="model">farm.report.cost</field>
+        <field name="arch" type="xml">
+            <graph string="Costs" type="bar">
+                <field name="kind"/>
+                <field name="cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_farm_report_cost_search" model="ir.ui.view">
+        <field name="name">farm.report.cost.search</field>
+        <field name="model">farm.report.cost</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="field_id"/>
+                <field name="crop_product_id"/>
+                <field name="crop_cycle_id"/>
+                <field name="input_product_id"/>
+                <field name="employee_id"/>
+                <filter name="no_reversal" string="Without reversals" domain="[('is_reversal', '=', False)]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_harvest_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                    <filter name="group_kind" string="Cost type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_field_id" string="Field" context="{'group_by': 'field_id'}"/>
+                    <filter name="group_crop_product_id" string="Crop" context="{'group_by': 'crop_product_id'}"/>
+                    <filter name="group_input_product_id" string="Input" context="{'group_by': 'input_product_id'}"/>
+                    <filter name="group_employee_id" string="Employee" context="{'group_by': 'employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_report_cost" model="ir.actions.act_window">
+        <field name="name">Costs</field>
+        <field name="res_model">farm.report.cost</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <record id="view_farm_report_sale_list" model="ir.ui.view">
+        <field name="name">farm.report.sale.list</field>
+        <field name="model">farm.report.sale</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date" optional="show"/>
+                <field name="partner_id" optional="show"/>
+                <field name="crop_product_id" optional="show"/>
+                <field name="lot_id" optional="show"/>
+                <field name="crop_cycle_id" optional="show"/>
+                <field name="field_id" optional="show"/>
+                <field name="harvest_year" optional="show"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="quantity" sum="Total" optional="show"/>
+                <field name="revenue" sum="Total" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_report_sale_pivot" model="ir.ui.view">
+        <field name="name">farm.report.sale.pivot</field>
+        <field name="model">farm.report.sale</field>
+        <field name="arch" type="xml">
+            <pivot string="Sales" disable_linking="0">
+                <field name="partner_id" type="row"/>
+                <field name="date" type="col" interval="year"/>
+                <field name="quantity" type="measure"/>
+                <field name="revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_farm_report_sale_graph" model="ir.ui.view">
+        <field name="name">farm.report.sale.graph</field>
+        <field name="model">farm.report.sale</field>
+        <field name="arch" type="xml">
+            <graph string="Sales" type="bar">
+                <field name="partner_id"/>
+                <field name="revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_farm_report_sale_search" model="ir.ui.view">
+        <field name="name">farm.report.sale.search</field>
+        <field name="model">farm.report.sale</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="crop_product_id"/>
+                <field name="crop_cycle_id"/>
+                <field name="field_id"/>
+                <field name="lot_id"/>
+                <filter name="traced" string="Traced to a crop cycle" domain="[('crop_cycle_id', '!=', False)]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_partner_id" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_crop_product_id" string="Crop" context="{'group_by': 'crop_product_id'}"/>
+                    <filter name="group_field_id" string="Field" context="{'group_by': 'field_id'}"/>
+                    <filter name="group_harvest_year" string="Harvest year" context="{'group_by': 'harvest_year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_report_sale" model="ir.actions.act_window">
+        <field name="name">Sales</field>
+        <field name="res_model">farm.report.sale</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+
+    <menuitem id="menu_farm_analysis" name="Analysis" parent="farm_core.menu_farm_root" sequence="80"/>
+    <menuitem id="menu_farm_report_cycle" name="Contribution margin per crop cycle" parent="menu_farm_analysis" action="action_farm_report_cycle" sequence="10"/>
+    <menuitem id="menu_farm_report_crop_year" name="Margins per crop and year" parent="menu_farm_analysis" action="action_farm_report_crop_year" sequence="20"/>
+    <menuitem id="menu_farm_report_field_year" name="Margins per field and year" parent="menu_farm_analysis" action="action_farm_report_field_year" sequence="30"/>
+    <menuitem id="menu_farm_report_cost" name="Costs" parent="menu_farm_analysis" action="action_farm_report_cost" sequence="40"/>
+    <menuitem id="menu_farm_report_sale" name="Sales" parent="menu_farm_analysis" action="action_farm_report_sale" sequence="50"/>
+</odoo>

@@ -45,10 +45,19 @@ Blokerende kontroller kan kun tilsidesættes af en **lagerchef** (`stock.group_s
 
 1. **Første rigtige synkronisering mod BVL-API'et.** Feltnavnene er taget fra BVL's OpenAPI-spec (bundesAPI/pflanzenschutzmittelzulassung-api). ORDS kan returnere nøgler med små bogstaver. Modulet læser begge varianter, men det er ikke afprøvet mod live-data.
 2. **Dosisenheder:** BVL's faktiske værdier i `M_AUFWAND_EINHEIT` skal sammenlignes med tabellen `BVL_DOSE_UNITS`. Ukendte enheder giver en advarsel, ikke en blokering.
-3. **Anvendelsesområde (frilands-/drivhus-kode `ANWENDUNGSBEREICH`)** gemmes og vises, men kontrolleres endnu ikke mod bedets anbausystem (Freiland/Tunnel/Gewächshaus). Det kræver BVL's kodeliste.
+3. **Anvendelsesområde (`ANWENDUNGSBEREICH`)** kontrolleres nu mod bedets dyrkningsform ud fra BVL's kodetekst (Freiland / Gewächshaus): forkert område blokerer, ukendt kode giver en advarsel, folietunnel blokerer aldrig (etiketten afgør). Kodeteksterne skal bekræftes ved første live-synk.
 4. **Intervalenhed:** Mindsteintervallet kontrolleres kun, når enheden er dage (`T`/`Tag`).
 5. **Optegnelsernes indhold og eksportformat** skal bekræftes af Landwirtschaftskammer eller en rådgiver ud fra VO (EU) 2023/564 og den tyske gennemførelse. Formatet for den maskinlæsbare levering er ikke fastlagt her.
 6. Kontrollerne støtter landmanden, men **erstatter ikke brugsanvisningen** (Anwendungsbestimmungen, Auflagen, afstandskrav er ikke med).
 
+## Sikring efter review (nov. 2026)
+
+- Anvendelsesområde kontrolleres (se ovenfor); karenstid vælges kun blandt rækker for bedets område.
+- Afhænger maksimal dosis af en betingelse (`AUFWANDBEDINGUNG`), vises en advarsel med alle betingelser og værdier.
+- Advarsel, når BVL-data er ældre end 40 dage eller aldrig synkroniseret (`farm_crop_protection.max_data_age_days`).
+- Synkronisering pr. godkendelsesnummer i eget savepoint: én fejl stopper ikke resten; fejl gemmes i `farm_crop_protection.last_sync_errors`.
+- Anvendelser, som BVL trækker tilbage, arkiveres i stedet for at blive slettet.
+- Kontrolrækker er skrivebeskyttede for brugere; optegnelser kan ikke ændres eller slettes af brugere.
+
 ## Ikke med (endnu)
-Anvendelsesbestemmelser og pålæg (`auflagen`), afstandskrav til vandløb, tankblandingspartnere (`awg_partner`), automatisk kontrol af anvendelsesområde, DüV (fase 3).
+Anvendelsesbestemmelser og pålæg (`auflagen`), afstandskrav til vandløb, tankblandingspartnere (`awg_partner`), aktivstoffer pr. middel.

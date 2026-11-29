@@ -23,3 +23,4 @@ access_farm_soil_type_manager,farm.soil.type.manager,farm.soil.type,stock.group_
 access_farm_crop_profile_manager,farm.crop.profile.manager,farm.crop.profile,stock.group_stock_manager,crud,
 access_farm_crop_task_template_manager,farm.crop.task.template.manager,farm.crop.task.template,stock.group_stock_manager,crud,
 access_farm_soil_sample_manager,farm.soil.sample.manager,farm.soil.sample,stock.group_stock_manager,crud,
+access_farm_field_passport_user,farm.field.passport.user,farm.field.passport,stock.group_stock_user,crud,

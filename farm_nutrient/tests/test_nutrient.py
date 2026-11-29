@@ -1,0 +1,297 @@
+"""Phase 3: DüV fertilizer requirement, checks, records and Anlage 5."""
+from datetime import date, datetime, timedelta
+
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import Form, tagged
+
+from odoo.addons.farm_core.tests.common import FarmCase
+
+
+@tagged("post_install", "-at_install", "farm")
+class TestNutrient(FarmCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        env = cls.env
+        kg = env.ref("uom.product_uom_kgm")
+        m3 = env.ref("uom.product_uom_cubic_meter")
+
+        def fert(name, uom, n, kind, avail=100.0, p=0.0, qty=100000):
+            prod = env["product.product"].create({
+                "name": name, "type": "consu", "is_storable": True, "uom_id": uom.id, "standard_price": 0.3,
+                "farm_fertilizer_kind": kind, "farm_n_per_unit": n, "farm_n_available_pct": avail,
+                "farm_p2o5_per_unit": p})
+            env["stock.quant"]._update_available_quantity(prod, cls.stock, qty)
+            return prod
+
+        cls.kas = fert("KAS 27", kg, 0.27, "mineral")
+        cls.slurry = fert("Rindergülle", m3, 4.0, "liquid_manure", avail=50.0, p=1.5)
+        cls.compost = fert("Grüngutkompost", kg, 0.012, "compost", avail=5.0, p=0.005)
+        cls.carrot.farm_duev_code = "moehren_wasch"          # 125 kg N/ha at 700 dt/ha
+        cls.rules = env.ref("farm_nutrient.rule_set_duev_2020")
+        cls.cycle = cls.cycles[0]                             # bed 016-1, 0.4 ha
+        cls.cycle.planned_plant_date = date(2027, 4, 1)
+
+    # ---------------------------------------------------------------- helpers
+    def _plan(self, cycle=None, approve=True, **vals):
+        plan = self.env["farm.nutrient.plan"].create(dict({"crop_cycle_id": (cycle or self.cycle).id,
+                                                           "date": date(2027, 3, 20)}, **vals))
+        if approve:
+            plan.action_approve()
+        return plan
+
+    def _fert_measure(self, product, dose, cycle=None, day=datetime(2027, 4, 15, 8, 0), area=None):
+        cycle = cycle or self.cycle
+        return self.env["farm.measure"].create({
+            "measure_type": "fertilize", "date_start": day,
+            "line_ids": [(0, 0, {"crop_cycle_id": cycle.id, "area_ha": area or cycle.area_ha})],
+            "input_ids": [(0, 0, {"product_id": product.id, "dose_per_ha": dose})],
+        })
+
+    def _levels(self, measure, rule):
+        measure.action_nutrient_check()
+        return measure.nutrient_check_ids.filtered(lambda c: c.rule == rule).mapped("level")
+
+    def _sample(self, bed, results):
+        sample = self.env["farm.soil.sample"].create({
+            "name": "LUFA-%s" % bed.name, "field_id": bed.field_id.id, "bed_id": bed.id,
+            "sample_date": date(2027, 3, 10),
+            "result_ids": [(0, 0, {"analyte": a, "value": v, "unit": u, "lab_label": a}) for a, v, u in results]})
+        sample.action_approve()
+        return sample
+
+    # ---------------------------------------------------------------- tests
+    def test_01_rule_data(self):
+        """Anlage 4 Tabelle 4 is loaded as versioned data with Tabelle 5 steps."""
+        values = self.rules.crop_value_ids
+        self.assertEqual(len(values), 78)
+        carrot = values.filtered(lambda v: v.code == "moehren_wasch")
+        self.assertEqual((carrot.n_demand, carrot.yield_level_dt, carrot.residue_deduction, carrot.nmin_week),
+                         (125, 700, 30, "6"))
+        self.assertEqual(values.filtered(lambda v: v.code == "porree").yield_step_kg, 40)
+        self.assertFalse(values.filtered(lambda v: v.code == "spargel_1_standjahr").residue_known)
+        self.assertEqual(self.env["farm.nutrient.rule.set"]._for_date(date(2027, 1, 1)), self.rules)
+
+    def test_02_requirement_from_soil_sample(self):
+        """Nmin and humus come from the approved soil sample: 125 - 40 - 20 = 65."""
+        sample = self._sample(self.cycle.bed_id, [("nmin", 40, "kg_ha"), ("humus", 4.5, "pct")])
+        plan = self._plan(approve=False)
+        self.assertEqual(plan.crop_value_id.code, "moehren_wasch")
+        self.assertEqual((plan.nmin, plan.humus_pct, plan.nmin_sample_id), (40, 4.5, sample))
+        self.assertEqual(plan.avg_yield_dt, 700)
+        self.assertEqual(plan.humus_deduction, 20)
+        self.assertAlmostEqual(plan.n_requirement_ha, 65)
+        self.assertAlmostEqual(plan.n_limit_total, 65 * 0.4)
+
+    def test_03_yield_difference(self):
+        """Tabelle 5: 20 kg N/ha per full 20 % yield difference."""
+        plan = self._plan(approve=False)
+        for avg, expected in ((700, 0), (840, 20), (900, 20), (980, 40), (500, -20), (560, -20), (559, -20)):
+            plan.avg_yield_dt = avg
+            self.assertEqual(plan.yield_adjust, expected, "avg %s" % avg)
+        plan.avg_yield_dt = 420
+        self.assertEqual(plan.yield_adjust, -40)
+
+    def test_04_previous_crop_residues(self):
+        """Residues of the previous crop on the same bed are deducted (Kohlrabi: 30)."""
+        kohlrabi = self.env["product.product"].create({
+            "name": "Kohlrabi", "type": "consu", "farm_duev_code": "kohlrabi"})
+        early = self.env["farm.crop.cycle"].create({
+            "bed_id": self.cycle.bed_id.id, "product_id": kohlrabi.id, "harvest_year": 2027,
+            "area_ha": 0.4, "planned_plant_date": date(2027, 3, 1), "planned_end": date(2027, 5, 15)})
+        self.cycle.planned_plant_date = date(2027, 5, 20)
+        plan = self._plan(approve=False)
+        self.assertEqual(plan.previous_cycle_id, early)
+        self.assertEqual(plan.residue_deduction, 30)
+        plan.residue_late_nmin = True
+        plan.action_recalculate()
+        self.assertAlmostEqual(plan.residue_deduction, 10)
+        self.assertAlmostEqual(plan.n_requirement_ha, 125 - 10)
+
+    def test_05_no_requirement_blocks_significant_amounts(self):
+        """Without an approved requirement only up to 50 kg N/ha per year may be applied."""
+        small = self._fert_measure(self.kas, 150)              # 40.5 kg N/ha
+        self.assertEqual(self._levels(small, "no_plan"), ["info"])
+        small.action_confirm()
+        record = small.nutrient_application_ids
+        self.assertEqual(len(record), 1)
+        self.assertAlmostEqual(record.quantity, 60)
+        self.assertAlmostEqual(record.n_total_kg, 16.2)
+        self.assertAlmostEqual(record.n_total_ha, 40.5)
+        big = self._fert_measure(self.kas, 50)                 # cumulative 54 kg N/ha
+        self.assertEqual(self._levels(big, "no_plan"), ["block"])
+        with self.assertRaises(ValidationError):
+            big.action_confirm()
+        big.nutrient_override_reason = "DBE beim Berater, Nachtrag folgt"
+        big.action_confirm()
+        self.assertEqual(big.nutrient_override_by_id, self.env.user)
+        self.assertEqual(big.nutrient_application_ids.override_reason, "DBE beim Berater, Nachtrag folgt")
+
+    def test_06_requirement_limits_available_n(self):
+        """Available N (here slurry at 50 %) is checked against the approved requirement."""
+        plan = self._plan()                                    # 125 kg N/ha, no Nmin
+        first = self._fert_measure(self.slurry, 25)            # 100 total, 50 available kg N/ha
+        first.action_confirm()
+        rec = first.nutrient_application_ids
+        self.assertAlmostEqual(rec.n_total_ha, 100)
+        self.assertAlmostEqual(rec.n_available_ha, 50)
+        self.assertAlmostEqual(rec.p2o5_kg, 25 * 0.4 * 1.5)
+        self.assertEqual(rec.plan_id, plan)
+        self.assertAlmostEqual(plan.remaining_n_ha, 75)
+        second = self._fert_measure(self.kas, 300)             # +81 -> 131 > 125
+        self.assertEqual(self._levels(second, "n_requirement"), ["block"])
+        ok = self._fert_measure(self.kas, 250)                 # +67.5 -> 117.5
+        self.assertEqual(self._levels(ok, "n_requirement"), ["info"])
+        ok.action_confirm()
+        self.assertEqual(ok.state, "confirmed")
+
+    def test_07_later_surcharge(self):
+        """§ 3 (3): at most 10 % later surcharge, only with a reason; allowed after approval."""
+        plan = self._plan()
+        with self.assertRaises(ValidationError):
+            plan.later_surcharge_ha = 10
+        with self.assertRaises(ValidationError):
+            plan.write({"later_surcharge_ha": 13, "later_surcharge_reason": "Starkregen"})
+        plan.write({"later_surcharge_ha": 12, "later_surcharge_reason": "Starkregen, Auswaschung"})
+        self.assertAlmostEqual(plan.n_limit_ha, 137)
+        with self.assertRaises(UserError):
+            plan.nmin = 10
+
+    def test_08_blackout_periods(self):
+        """Sperrfristen: N to vegetables until 1 Dec; compost/solid manure 1 Dec-15 Jan; stricter in nitrate areas."""
+        self._plan()
+        winter = self._fert_measure(self.kas, 50, day=datetime(2027, 12, 10, 9, 0))
+        self.assertIn("block", self._levels(winter, "blackout"))
+        november = self._fert_measure(self.kas, 50, day=datetime(2027, 11, 28, 9, 0))
+        self.assertFalse(self._levels(november, "blackout"))
+        compost_jan10 = self._fert_measure(self.compost, 1000, day=datetime(2027, 1, 10, 9, 0))
+        self.assertIn("block", self._levels(compost_jan10, "blackout"))
+        compost_jan20 = self._fert_measure(self.compost, 1000, day=datetime(2027, 1, 20, 9, 0))
+        self.assertFalse(self._levels(compost_jan20, "blackout"))
+        self.field.farm_nitrate_area = True
+        self.assertIn("block", self._levels(compost_jan20, "blackout"))
+        self.cycle.bed_id.production_system = "greenhouse"
+        self.assertFalse(self._levels(winter, "blackout"))
+
+    def test_09_locks(self):
+        plan = self._plan()
+        with self.assertRaises(ValidationError):
+            self._plan()                                       # second approved plan
+        with self.assertRaises(UserError):
+            self.rules.significant_n = 60
+        with self.assertRaises(UserError):
+            plan.crop_value_id.n_demand = 200
+        plan.action_cancel()
+        self._plan()                                           # new version after cancel
+
+    def test_10_return_reverses_records(self):
+        plan = self._plan()
+        measure = self._fert_measure(self.kas, 200)
+        measure.action_confirm()
+        self.assertAlmostEqual(plan.applied_n_available_ha, 54)
+        measure.return_reason = "Falsches Beet"
+        measure.action_return()
+        self.assertEqual(measure.nutrient_application_ids.state, "reversed")
+        plan.invalidate_recordset(["applied_n_available_ha"])
+        self.assertAlmostEqual(plan.applied_n_available_ha, 0)
+
+    def test_11_organic_previous_year(self):
+        """10 % of the organic total N of the previous year on the bed is deducted."""
+        old = self.env["farm.crop.cycle"].create({
+            "bed_id": self.cycle.bed_id.id, "product_id": self.carrot.id, "harvest_year": 2026, "area_ha": 0.4})
+        measure = self._fert_measure(self.slurry, 10, cycle=old, day=datetime(2026, 4, 1, 9, 0))  # 40 kg N/ha
+        measure.nutrient_override_reason = "test"
+        measure.action_confirm()
+        plan = self._plan(approve=False)
+        self.assertAlmostEqual(plan.organic_prev_n_ha, 40)
+        self.assertAlmostEqual(plan.organic_deduction, 4)
+        self.assertAlmostEqual(plan.n_requirement_ha, 121)
+
+    def test_12_late_recording(self):
+        day = datetime.combine(date.today() - timedelta(days=20), datetime.min.time())
+        measure = self._fert_measure(self.kas, 100, day=day)
+        self.assertEqual(self._levels(measure, "record_deadline"), ["warning"])
+        measure.action_confirm()
+        self.assertTrue(measure.nutrient_application_ids.late)
+
+    def test_13_history_yield(self):
+        """The average yield defaults to harvested cycles of the last 5 years (kg -> dt)."""
+        kg = self.env.ref("uom.product_uom_kgm")
+        onion = self.env["product.product"].create({
+            "name": "Zwiebel", "type": "consu", "is_storable": True, "uom_id": kg.id, "tracking": "lot",
+            "farm_duev_code": "zwiebel_trocken"})
+        past = self.env["farm.crop.cycle"].create({
+            "bed_id": self.beds[1].id, "product_id": onion.id, "harvest_year": 2025, "area_ha": 0.3})
+        self.env["farm.harvest"].create({"crop_cycle_id": past.id, "quantity": 21000, "is_final": True,
+                                         "date": date(2025, 9, 1)}).action_confirm()
+        now = self.env["farm.crop.cycle"].create({
+            "bed_id": self.beds[2].id, "product_id": onion.id, "harvest_year": 2027, "area_ha": 0.3})
+        plan = self._plan(cycle=now, approve=False)
+        self.assertAlmostEqual(plan.avg_yield_dt, 700)        # 21 t / 0.3 ha = 700 dt/ha
+        self.assertEqual(plan.yield_adjust, 0)                # 600 -> +16.7 %: no full step
+
+    def test_14_annual_summary(self):
+        """Anlage 5: totals of requirements and applications; CSV and report."""
+        self._plan()
+        self._fert_measure(self.kas, 200).action_confirm()     # 21.6 kg N
+        self._fert_measure(self.slurry, 10).action_confirm()   # 16 kg N total, 8 available, 6 P2O5
+        annual = self.env["farm.nutrient.annual"].create({"year": 2027})
+        annual.action_compute()
+        self.assertEqual(annual.deadline, date(2028, 3, 31))
+        self.assertAlmostEqual(annual.n_requirement, 125 * 0.4)
+        self.assertAlmostEqual(annual.n_total_mineral, 21.6)
+        self.assertAlmostEqual(annual.n_total_organic, 16)
+        self.assertAlmostEqual(annual.n_available, 29.6)
+        self.assertAlmostEqual(annual.p2o5, 6)
+        area = sum(self.env["farm.field"].search([]).mapped("area_ha"))
+        self.assertAlmostEqual(annual.organic_n_per_ha, 16 / area, places=1)
+        self.assertEqual(annual.line_ids.field_id, self.field)
+        annual.action_export_records()
+        content = bytes(annual.export_file).decode("utf-8")
+        self.assertTrue(content.startswith("﻿Datum;Schlag"))
+        self.assertIn("21,600", content)
+        html = self.env["ir.actions.report"]._render_qweb_html("farm_nutrient.report_anlage5", annual.ids)[0]
+        self.assertIn(b"Anlage 5", html)
+        annual.action_finalize()
+        with self.assertRaises(UserError):
+            annual.action_compute()
+
+    def test_15_quick_entry_sets_fertilize(self):
+        form = Form(self.env["farm.quick.entry"])
+        form.entry_type = "other"
+        form.crop_cycle_id = self.cycle
+        form.product_id = self.kas
+        form.dose_per_ha = 100
+        action = form.save().action_save()
+        measure = self.env["farm.measure"].browse(action["res_id"])
+        self.assertEqual(measure.measure_type, "fertilize")
+        self.assertEqual(len(measure.nutrient_application_ids), 1)
+
+    def test_16_organic_farm(self):
+        """Organic farm: only fertilizers permitted under Reg. (EU) 2021/1165 Annex II."""
+        self.env.company.farm_organic = True
+        measure = self._fert_measure(self.kas, 100)
+        self.assertEqual(self._levels(measure, "organic"), ["block"])
+        self.compost.farm_organic_permitted = True
+        self.assertFalse(self._levels(self._fert_measure(self.compost, 1000), "organic"))
+
+    def test_17_checks_read_only_for_users(self):
+        user = self.env["res.users"].create({
+            "name": "Feld", "login": "feld_nutrient",
+            "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id])]})
+        measure = self._fert_measure(self.kas, 100).with_user(user)
+        measure.action_nutrient_check()
+        self.assertTrue(measure.nutrient_check_ids)
+        from odoo.exceptions import AccessError
+        with self.assertRaises(AccessError):
+            measure.nutrient_check_ids.unlink()
+
+    def test_18_field_passport(self):
+        self._plan()
+        self._fert_measure(self.kas, 200).action_confirm()
+        wiz = self.env["farm.field.passport"].create({"field_ids": [(6, 0, self.field.ids)], "year": 2027})
+        html = self.env["ir.actions.report"]._render_qweb_html("farm_core.report_field_passport", wiz.ids)[0]
+        self.assertIn(b"016", html)
+        self.assertIn(b"KAS 27", html)
+        self.assertIn(b"Fertilizing (D", html)

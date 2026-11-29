@@ -59,13 +59,16 @@ class FarmPppBvl(models.AbstractModel):
                 [("farm_ppp_approval_number", "!=", False)]).mapped("farm_ppp_approval_number")))))
         crops = sorted(set(filter(None, self.env["product.template"].with_context(active_test=False).search(
             [("farm_eppo_code", "!=", False)]).mapped("farm_eppo_code"))))
-        self.sync_products(kennrs)
+        errors = self.sync_products(kennrs)
         self.sync_crop_tree(crops)
         stand = self._get("stand")
         if stand:
             self.env["ir.config_parameter"].sudo().set_str(
                 "farm_crop_protection.bvl_stand", (stand[0].get("datum") or stand[0].get("DATUM") or "")[:10])
-        _logger.info("BVL sync: %s products, %s crops", len(kennrs), len(crops))
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_str("farm_crop_protection.last_sync", fields.Datetime.to_string(fields.Datetime.now()))
+        params.set_str("farm_crop_protection.last_sync_errors", "; ".join(errors))
+        _logger.info("BVL sync: %s products, %s crops, %s errors", len(kennrs), len(crops), len(errors))
         return True
 
     @staticmethod
@@ -75,35 +78,48 @@ class FarmPppBvl(models.AbstractModel):
 
     @api.model
     def sync_products(self, kennrs):
+        """Each approval number in its own savepoint: one failing product (network,
+        bad data) does not roll back the others. Returns the error messages."""
+        errors = []
+        for kennr in kennrs:
+            try:
+                with self.env.cr.savepoint():
+                    self._sync_product(kennr)
+            except Exception as exc:  # noqa: BLE001
+                _logger.warning("BVL sync of %s failed: %s", kennr, exc)
+                errors.append("%s: %s" % (kennr, exc))
+        return errors
+
+    @api.model
+    def _sync_product(self, kennr):
         Product = self.env["farm.ppp.product"].sudo()
         now = fields.Datetime.now()
-        for kennr in kennrs:
-            v = self._v
-            rows = self._get("mittel", kennr=kennr)
-            expired = False
-            if not rows:
-                rows = self._get("mittel_abgelaufen", kennr=kennr)
-                expired = bool(rows)
-            if not rows:
-                _logger.warning("BVL: approval number %s not found", kennr)
-                continue
-            row = rows[0]
-            vals = {
-                "kennr": kennr,
-                "name": v(row, "MITTELNAME"),
-                "formulation": v(row, "FORMULIERUNG_ART"),
-                "approval_start": _date(v(row, "ZUL_ERSTMALIG_AM")),
-                "approval_end": _date(v(row, "ZUL_ENDE")),
-                "use_up_until": _date(v(row, "AUFBRAUCHFRIST")),
-                "expired": expired,
-                "last_sync": now,
-            }
-            product = Product.search([("kennr", "=", kennr)], limit=1)
-            if product:
-                product.write(vals)
-            else:
-                product = Product.create(vals)
-            self._sync_uses(product)
+        v = self._v
+        rows = self._get("mittel", kennr=kennr)
+        expired = False
+        if not rows:
+            rows = self._get("mittel_abgelaufen", kennr=kennr)
+            expired = bool(rows)
+        if not rows:
+            _logger.warning("BVL: approval number %s not found", kennr)
+            return False
+        row = rows[0]
+        vals = {
+            "kennr": kennr,
+            "name": v(row, "MITTELNAME"),
+            "formulation": v(row, "FORMULIERUNG_ART"),
+            "approval_start": _date(v(row, "ZUL_ERSTMALIG_AM")),
+            "approval_end": _date(v(row, "ZUL_ENDE")),
+            "use_up_until": _date(v(row, "AUFBRAUCHFRIST")),
+            "expired": expired,
+            "last_sync": now,
+        }
+        product = Product.search([("kennr", "=", kennr)], limit=1)
+        if product:
+            product.write(vals)
+        else:
+            product = Product.create(vals)
+        self._sync_uses(product)
         return True
 
     @api.model
@@ -129,7 +145,8 @@ class FarmPppBvl(models.AbstractModel):
                 "interval_unit": v(row, "AW_ABSTAND_EINHEIT"),
                 "approval_end": _date(v(zul[0], "ZUL_ENDE")) if zul else False,
             }
-            use = Use.search([("awg_id", "=", awg_id)], limit=1)
+            vals["active"] = True
+            use = Use.with_context(active_test=False).search([("awg_id", "=", awg_id)], limit=1)
             if use:
                 use.write(vals)
                 use.crop_ids.unlink()
@@ -152,7 +169,7 @@ class FarmPppBvl(models.AbstractModel):
                 "wait_ids": [(0, 0, self._wait_vals(w)) for w in self._get("awg_wartezeit", awg_id=awg_id)],
             })
             seen |= use
-        (product.use_ids - seen).unlink()     # uses withdrawn by BVL
+        (product.use_ids - seen).write({"active": False})     # withdrawn by BVL: archive, keep history
         return seen
 
     @api.model

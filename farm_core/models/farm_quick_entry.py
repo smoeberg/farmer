@@ -29,6 +29,7 @@ class FarmQuickEntry(models.TransientModel):
     harvest_qty = fields.Float("Harvested quantity", digits="Product Unit")
     harvest_uom_id = fields.Many2one(related="crop_cycle_id.product_id.uom_id", string="Harvest unit")
     quality = fields.Char()
+    harvest_final = fields.Boolean("Last pick")
     note = fields.Text()
 
     @api.onchange("task_id")
@@ -85,6 +86,7 @@ class FarmQuickEntry(models.TransientModel):
                 "crop_cycle_id": self.crop_cycle_id.id,
                 "date": fields.Date.to_date(self.date),
                 "quantity": self.harvest_qty,
+                "is_final": self.harvest_final,
                 "quality": self.quality,
                 "task_id": self.task_id.id,
             })

@@ -181,7 +181,7 @@
                 <page string="Plant protection" name="ppp" invisible="not is_plant_protection">
                     <field name="is_plant_protection" invisible="1"/>
                     <field name="ppp_blocking" invisible="1"/>
-                    <field name="ppp_check_ids">
+                    <field name="ppp_check_ids" readonly="1">
                         <list decoration-danger="level == 'block'" decoration-warning="level == 'warning'"
                               decoration-muted="level == 'info'">
                             <field name="level" widget="badge"/>

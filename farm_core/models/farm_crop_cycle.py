@@ -28,6 +28,7 @@ class FarmCropCycle(models.Model):
     _order = "harvest_year desc, name"
 
     name = fields.Char(required=True, copy=False, default=lambda self: _("New"))
+    active = fields.Boolean(default=True)
     company_id = fields.Many2one(related="bed_id.company_id", store=True)
     bed_id = fields.Many2one("farm.bed", required=True, ondelete="restrict", index=True, tracking=True)
     field_id = fields.Many2one(related="bed_id.field_id", store=True)
@@ -72,10 +73,15 @@ class FarmCropCycle(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        # Name is generated when none is given; no comparison with a translated "New".
+        auto = [not vals.get("name") or vals.get("name") in ("New", _("New")) for vals in vals_list]
+        for vals, generate in zip(vals_list, auto):
+            if generate:
+                vals["name"] = "/"
         records = super().create(vals_list)
         plan = self._crop_plan()
-        for rec in records:
-            if rec.name == _("New"):
+        for rec, generate in zip(records, auto):
+            if generate:
                 rec.name = "%s-%s-%s" % (
                     rec.bed_id.field_id.field_number or rec.bed_id.field_id.name,
                     rec.bed_id.bed_number or rec.bed_id.name,

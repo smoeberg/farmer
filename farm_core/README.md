@@ -46,7 +46,19 @@ Afhængigheder: `stock_account`, `project_stock_account`, `hr_timesheet`, `maint
 5. Høst: kostpris 0 og ingen analytisk fordeling (ingen dobbeltregning).
 6. Odoo 20 API: `ir.access.csv`, `stock.move.uom_id`, `move_ids`, `consu` + `is_storable`, `models.Constraint`.
 
-## Tests (16)
+## Sikring efter review (nov. 2026)
+
+- **Bekræftede Maßnahmen er låst på modelniveau** (også via RPC): kun note og returbegrundelse kan ændres; linjer kan ikke ændres/slettes. Bekræft/retur tager en rækkelås (`FOR UPDATE NOWAIT`), så to samtidige klik ikke bogfører dobbelt.
+- **Én Maßnahme = ét lager og ét firma**; ellers afvises den med en tydelig besked.
+- **Samme betriebsmittel to gange med forskellige lots** giver to lagerbevægelser, hver med sin inputlinjes lot (bevægelsen peger på inputlinjen, og Odoo må ikke slå dem sammen).
+- **Høst kræver lot-sporing** af afgrødeproduktet (EU 178/2002 art. 18). Kan slås fra med systemparameteren `farm_core.require_harvest_lot = 0`.
+- **Delhøst:** en høst holder dyrkningsforløbet aktivt; først høsten markeret *Letzte Ernte* sætter det til *høstet* og udfylder høstslut.
+- **Omkostninger på dyrkningsforløbet** opdateres straks, når der kommer nye analytiske linjer (cache ryddes).
+- **Jordprøver** kan have laboratoriets originalrapport vedhæftet; efter godkendelse kan den ikke fjernes.
+- **Schlagpass** (*Stammdaten → Schlagpass*, eller fra marklisten): én side pr. mark og høstår med dyrkningsforløb, jordprøver, arbejder og høst. `farm_crop_protection` og `farm_nutrient` tilføjer deres optegnelser.
+- Dyrkningsforløb kan arkiveres (`active`); marker og bede kan arkiveres via deres lagerlokation.
+
+## Tests (25)
 
 `test_flows.py`, prototype A: forbrugslokation og internt bed afvist, Maßnahme over 3 forløb med fordeling og afrunding, individuelle timer og flere maskiner, dosis/ha og tankblanding, returnering, høst og lot-sporbarhed, hierarki, perpetual valuation.
 
@@ -56,8 +68,6 @@ Afhængigheder: `stock_account`, `project_stock_account`, `hr_timesheet`, `maint
 
 `i18n/de.po` dækker modulets egne tekster (menuer, felter, knapper, valgværdier, fejlmeddelelser), 274 af 358. De resterende er tekniske standardfelter, som Odoo arver fra `stock.location` og `mail` (fx "Removal Strategy" og "Followers"). De vises på engelsk i formularer, hvor de forekommer.
 
-## Ikke med endnu (fase 2-3)
+## Andre moduler
 
-- **Plantebeskyttelse:** BVL-synkronisering, godkendelse pr. kultur, karenstid mod høst, optegnelser efter EU 2023/564 og maskinlæsbar eksport fra 2027. Felterne EPPO-kode og godkendelsesnr. findes allerede.
-- **DüV:** gødningsbehovsberegning med Sätze-regler, kontroller, årssum (bilag 5).
-- **Andet:** kort/polygoner, import fra Agrarantrag, BI/DB-rapport. Offline-brug af hurtigregistreringen er ikke afprøvet (kræver netforbindelse).
+Plantebeskyttelse: `farm_crop_protection`. Gødskning/DüV: `farm_nutrient`. Dækningsbidrag/BI: `farm_bi`. Ikke med endnu: se `docs/roadmap.md` (kort/GIS, import fra Agrarantrag, offline).

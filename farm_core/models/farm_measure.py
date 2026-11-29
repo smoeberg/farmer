@@ -63,7 +63,29 @@ class FarmMeasure(models.Model):
             rec.total_area_ha = sum(rec.line_ids.mapped("area_ha"))
 
     # ------------------------------------------------------------------ confirm
+    # Fields that may still change once a measure is confirmed or returned.
+    _FARM_EDITABLE_AFTER_CONFIRM = {
+        "note", "return_reason", "message_follower_ids", "message_ids", "activity_ids",
+        "message_main_attachment_id",
+    }
+
+    def write(self, vals):
+        if not self.env.context.get("farm_measure_internal") and any(rec.state != "draft" for rec in self):
+            locked = set(vals) - self._FARM_EDITABLE_AFTER_CONFIRM
+            if locked:
+                raise UserError(_(
+                    "Confirmed or returned measures cannot be changed (%s). Return the measure "
+                    "and register a new one.", ", ".join(sorted(locked))))
+        return super().write(vals)
+
+    def _farm_lock_row(self):
+        """Serialise concurrent confirm/return of the same measure (second click,
+        two devices): the second transaction fails instead of booking twice."""
+        self.env.cr.execute("SELECT id FROM farm_measure WHERE id IN %s FOR UPDATE NOWAIT", [tuple(self.ids)])
+        self.invalidate_recordset(["state"])
+
     def action_confirm(self):
+        self._farm_lock_row()
         for measure in self:
             if measure.state != "draft" or measure.picking_ids or measure.analytic_line_ids:
                 raise UserError(_("Measure %s is already confirmed; it cannot be confirmed twice.", measure.name))
@@ -71,7 +93,7 @@ class FarmMeasure(models.Model):
             measure._create_and_validate_pickings()
             measure._create_labour_lines()
             measure._create_machine_lines()
-            measure.state = "confirmed"
+            measure.with_context(farm_measure_internal=True).state = "confirmed"
             measure.task_id._farm_mark_done()
             cycles = measure.line_ids.crop_cycle_id.filtered(lambda c: c.state in ("draft", "planned"))
             cycles.state = "active"
@@ -100,7 +122,13 @@ class FarmMeasure(models.Model):
                 ", ".join(valued_beds.mapped("display_name"))))
         warehouses = self.line_ids.crop_cycle_id.bed_id.field_id.warehouse_id
         if len(warehouses) > 1:
-            raise ValidationError(_("One measure cannot span several warehouses."))
+            raise ValidationError(_(
+                "One measure cannot span several warehouses (%s). Register one measure per warehouse.",
+                ", ".join(warehouses.mapped("name"))))
+        foreign = self.line_ids.crop_cycle_id.filtered(lambda c: c.company_id != self.company_id)
+        if foreign:
+            raise ValidationError(_("Crop cycles %(c)s belong to another company than measure %(m)s.",
+                                    c=", ".join(foreign.mapped("name")), m=self.name))
 
     def _create_and_validate_pickings(self):
         """One stock move per input x crop cycle, destination = that cycle's
@@ -139,12 +167,13 @@ class FarmMeasure(models.Model):
                 "company_id": self.company_id.id,
                 "crop_cycle_id": line.crop_cycle_id.id,
                 "farm_measure_id": self.id,
+                "farm_measure_input_id": item.id,
             } for line, item, qty in rows])
             picking.action_confirm()
             for move in picking.move_ids:
                 move.quantity = move.product_uom_qty
                 move.picked = True
-                item = self.input_ids.filtered(lambda i: i.product_id == move.product_id)[:1]
+                item = move.farm_measure_input_id      # the input line this move comes from
                 if item.lot_id:
                     move.move_line_ids.lot_id = item.lot_id
             res = picking.button_validate()
@@ -211,6 +240,7 @@ class FarmMeasure(models.Model):
         """A confirmed measure is never deleted: stock comes back through a return
         transfer (stock_account reverses the analytic cost of the stock moves),
         labour and machine lines get explicit counter-lines."""
+        self._farm_lock_row()
         for measure in self:
             if measure.state != "confirmed":
                 raise UserError(_("Only confirmed measures can be returned."))
@@ -252,7 +282,7 @@ class FarmMeasure(models.Model):
                     vals["amount"] = -line.amount
                 counter.append(vals)
             self.env["account.analytic.line"].create(counter)
-            measure.write({
+            measure.with_context(farm_measure_internal=True).write({
                 "state": "returned",
                 "returned_by_id": self.env.user.id,
                 "returned_date": fields.Datetime.now(),
@@ -260,7 +290,32 @@ class FarmMeasure(models.Model):
         return True
 
 
+class _FarmMeasureChildLock(models.AbstractModel):
+    """Lines of a confirmed measure are part of the booking; they cannot change."""
+    _name = "farm.measure.child.lock"
+    _description = "Lock measure lines after confirmation"
+
+    def _farm_check_parent_draft(self, measures):
+        if not self.env.context.get("farm_measure_internal") and any(m.state != "draft" for m in measures):
+            raise UserError(_("Lines of a confirmed or returned measure cannot be changed."))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._farm_check_parent_draft(self.env["farm.measure"].browse(
+            [v.get("measure_id") for v in vals_list if v.get("measure_id")]))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        self._farm_check_parent_draft(self.measure_id)
+        return super().write(vals)
+
+    def unlink(self):
+        self._farm_check_parent_draft(self.measure_id)
+        return super().unlink()
+
+
 class FarmMeasureLine(models.Model):
+    _inherit = ["farm.measure.child.lock"]
     _name = "farm.measure.line"
     _description = "Crop cycle covered by a measure"
 
@@ -276,6 +331,7 @@ class FarmMeasureLine(models.Model):
 
 
 class FarmMeasureInput(models.Model):
+    _inherit = ["farm.measure.child.lock"]
     _name = "farm.measure.input"
     _description = "Input used in a measure (applies to every crop cycle line)"
 
@@ -301,6 +357,7 @@ class FarmMeasureInput(models.Model):
 
 
 class FarmMeasureEmployeeLine(models.Model):
+    _inherit = ["farm.measure.child.lock"]
     _name = "farm.measure.employee.line"
     _description = "Person working on a measure, with own hours"
 
@@ -310,6 +367,7 @@ class FarmMeasureEmployeeLine(models.Model):
 
 
 class FarmMeasureEquipmentLine(models.Model):
+    _inherit = ["farm.measure.child.lock"]
     _name = "farm.measure.equipment.line"
     _description = "Machine or implement used in a measure"
 
