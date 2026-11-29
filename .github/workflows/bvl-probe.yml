@@ -1,0 +1,63 @@
+name: BVL API probe (manual)
+
+# Prints raw responses of the BVL PSM-DB API for one product and one carrot use,
+# to check field names and value formats against farm_crop_protection.
+on:
+  workflow_dispatch:
+    inputs:
+      kennr:
+        description: "Approval number (empty = first product approved for carrots)"
+        required: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Probe
+        env:
+          KENNR: ${{ github.event.inputs.kennr }}
+        run: |
+          python - <<'PY'
+          import json, os, requests
+          B = "https://psm-api.bvl.bund.de/ords/psm/api-v1"
+          def get(ep, **p):
+              r = requests.get(f"{B}/{ep}/", params=dict(p, limit=50), timeout=60)
+              r.raise_for_status()
+              return r.json().get("items", [])
+          def show(title, rows, n=3):
+              print(f"\n=== {title}: {len(rows)} rows")
+              for row in rows[:n]:
+                  print(json.dumps({k: v for k, v in row.items() if k != "m_row$$"}, ensure_ascii=False))
+          kennr = os.environ.get("KENNR")
+          carrot = get("awg_kultur", kultur="DAUCS")
+          show("awg_kultur kultur=DAUCS", carrot, 3)
+          awg_id = carrot[0]["awg_id"] if carrot else None
+          if not kennr and awg_id:
+              kennr = awg_id.split("/")[0]
+          print("\nKENNR", kennr, "AWG", awg_id)
+          show("mittel", get("mittel", kennr=kennr), 1)
+          awgs = get("awg", kennr=kennr)
+          show("awg", awgs, 2)
+          awg_id = awg_id or awgs[0]["awg_id"]
+          for ep in ("awg_aufwand", "awg_wartezeit", "awg_kultur", "awg_zulassung", "awg_partner",
+                     "awg_partner_aufwand", "awg_schadorg", "awg_zeitpunkt", "awg_bem"):
+              show(f"{ep} awg_id={awg_id}", get(ep, awg_id=awg_id), 5)
+          gehalt = get("wirkstoff_gehalt", kennr=kennr)
+          show("wirkstoff_gehalt", gehalt, 5)
+          if gehalt:
+              show("wirkstoff", get("wirkstoff", wirknr=gehalt[0]["wirknr"]), 1)
+          auf = get("auflagen", ebene=kennr)
+          show("auflagen ebene=kennr", auf, 20)
+          show("auflagen ebene=awg_id", get("auflagen", ebene=awg_id), 20)
+          nw = [a for a in auf if (a.get("auflage") or "").startswith("NW") and a.get("redu_abstand")]
+          if nw:
+              show(f"auflage_redu auflagenr={nw[0]['auflagenr']}", get("auflage_redu", auflagenr=nw[0]["auflagenr"]), 10)
+          codes = {awgs[0].get("anwendungsbereich")} | {a.get("auflage") for a in auf[:5]}
+          for code in filter(None, codes):
+              show(f"kode {code}", get("kode", kode=code), 3)
+          show("kodeliste_feldname", get("kodeliste_feldname"), 50)
+          PY
