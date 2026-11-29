@@ -119,13 +119,25 @@ jobs:
               r = bvl._get(ep, **{key: kennr})
               print(ep, len(r), sorted(r[0].keys()) if r else None)
           env["product.product"].create({"name": "BVL live test", "type": "consu",
+                                         "uom_id": env.ref("uom.product_uom_litre").id,
                                          "farm_ppp_approval_number": kennr})
           bvl.sync_all()
           prod = env["farm.ppp.product"].search([("kennr", "=", kennr)])
           print("synced:", prod.name, "uses:", len(prod.use_ids), "substances:", prod.substance_text,
                 "conditions:", prod.condition_ids.mapped("code")[:10])
-          use = prod.use_ids[:1]
-          print("use:", use.awg_id, use.area_code, use.max_dose(), [(d.condition, d.unit) for d in use.dose_ids][:5])
+          use = prod.use_ids.filtered("dose_ids")[:1] or prod.use_ids[:1]
+          amount, unit = use.max_dose()
+          code = env["farm.ppp.code"]
+          print("use:", use.awg_id, "area:", use.area_code, code.text_for(use.area_code, list_no=4), use.area_class(),
+                "dose:", amount, unit, code.text_for(unit, list_no=25) if unit else None,
+                "interval:", use.interval_from, use.interval_unit, "max/veg:", use.max_per_crop,
+                "BBCH:", use.bbch_from, use.bbch_to)
+          item = env["farm.measure.input"].new({"product_id": env["product.product"].search(
+              [("farm_ppp_approval_number", "=", kennr)], limit=1).id, "dose_per_ha": amount or 1.0})
+          print("dose_in_bvl_unit:", item._ppp_dose_in(unit) if unit else None)
+          water = (prod.condition_ids | prod.use_ids.condition_ids).filtered("has_distance")
+          for c in water[:5]:
+              print("distance:", c.code, c.distance_m, c.reducible, c._reductions(), c.required_distance("75"))
           print("errors:", env["ir.config_parameter"].sudo().get_str("farm_crop_protection.last_sync_errors"))
           env.cr.rollback()
           PY
