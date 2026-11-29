@@ -1,0 +1,54 @@
+# Farm Crop Protection – Odoo 20 Community (fase 2)
+
+Plantebeskyttelse oven på `farm_core`. Modulet henter BVL's godkendelsesdata, kontrollerer hver udbringning, inden den bogføres, styrer karenstiden mod høst, fører de lovpligtige optegnelser og eksporterer dem.
+
+**Testet:** Odoo 20.0 Community, PostgreSQL 16. Testsuiten for `farm_core` og `farm_crop_protection` består samlet på friske databaser uden demodata, med demodata og med `l10n_de` + tysk sprog. BVL-API'et er erstattet af fiktive testdata i samme format som API'et (`tests/bvl_fixture.py`). **Modulet er ikke kørt mod det rigtige BVL-API**, fordi testmiljøet ikke har adgang til det. Se "Før produktion".
+
+```
+odoo-bin -d <db> -i farm_crop_protection --test-enable --test-tags /farm_core,/farm_crop_protection --stop-after-init
+```
+
+## Hvad modulet gør
+
+**1. BVL-data (`farm.ppp.product`, `farm.ppp.use` + afgrøder, doser, karenstider, afgrødegrupper, koder)**
+- Kilde: `https://psm-api.bvl.bund.de/ords/psm/api-v1` (BVL opdaterer månedligt), med ORDS-paging (`offset`/`limit`/`hasMore`).
+- **Målrettet synkronisering:** Kun de midler, hvis godkendelsesnr. står på et Odoo-produkt, og kun de afgrøder (EPPO), der står på afgrødeprodukter. For hvert middel hentes `mittel` (eller `mittel_abgelaufen` med opbrugsfrist), `awg`, `awg_zulassung`, `awg_kultur`, `awg_aufwand`, `awg_wartezeit` og `awg_wartezeit_ausg_kultur`. For hver afgrøde hentes hele afgrødetræet opad via `kultur_gruppe` samt tyske navne fra `kode`.
+- Idempotent: Afgrøder, doser og karenstider erstattes pr. anvendelse, og anvendelser, som BVL har trukket tilbage, slettes lokalt.
+- Planlagt opgave hver uge, plus knappen "BVL-Daten jetzt abgleichen" på listen over BVL-midler.
+
+**2. Kontroller ved hver udbringning** (knappen *Pflanzenschutz prüfen*, og automatisk ved *Bestätigen*)
+
+| Kontrol | Niveau |
+|---|---|
+| Midlet findes ikke i BVL-data | blokerer |
+| Godkendelsen er udløbet: inden for opbrugsfristen / efter | advarsel / blokerer |
+| Afgrøden (EPPO) er ikke omfattet af en gyldig anvendelse, enten direkte eller via afgrødegruppe, eller den er undtaget (`AUSGENOMMEN=J`) | blokerer |
+| Dosis/ha over maksimum. Omregnes fra produktets enhed (fx ml) til BVL's enhed (l/ha, ml/ha, kg/ha, g/ha) | blokerer |
+| Dosisenheden kan ikke sammenlignes | advarsel |
+| Antal anvendelser pr. afgrøde over maksimum | blokerer |
+| Mindsteinterval mellem anvendelser er ikke overholdt (når enheden er dage) | advarsel |
+| Ingen anvender, eller anvender uden gyldigt Sachkundenachweis | blokerer |
+| Mangler skadegører/begrundelse | advarsel |
+| Karenstid uden antal dage (BVL-bemærkning) | advarsel |
+
+Blokerende kontroller kan kun tilsidesættes af en **lagerchef** (`stock.group_stock_manager`) med en skriftlig begrundelse. Begrundelsen gemmes på optegnelsen og i chatten. Når en blokering stopper bekræftelsen, bogføres der hverken lager, timer eller omkostninger.
+
+**3. Optegnelser (`farm.ppp.application`)**: én linje pr. middel × dyrkningsforløb × udbringning med dato og klokkeslæt (start/slut), mark/bed, areal, afgrøde (EPPO + navn), BBCH, middel + godkendelsesnr., anvendelses-ID, dosis/ha + enhed, samlet mængde, skadegører/begrundelse, anvender(e), maskine, karenstid og "høst tidligst" samt evt. begrundelse for tilsidesættelse. Optegnelser slettes aldrig. Returneres en Maßnahme, markeres de som *storniert* og tæller så ikke længere med i antal anvendelser eller karenstid.
+
+**4. Karenstid:** Dyrkningsforløbet får *Ernte frühestens* (det seneste karenstidsudløb). En høst før den dato afvises, også fra hurtigregistreringen. Kun en lagerchef kan godkende den med begrundelse. Karenstiden er den mest specifikke række for afgrøden (selve afgrøden går foran afgrødegruppen), og afgrøder, der er undtaget fra karenstidsrækken, springes over.
+
+**5. Eksport** (*Pflanzenschutz → Export*): Periode og marker giver en CSV (semikolon, decimalkomma, UTF-8 med BOM til Excel) og en JSON-fil (`farm_core.ppp_records.v1`). Kolonnerne er defineret ét sted (`wizard/ppp_export.py`, `COLUMNS`), så de kan tilpasses det officielle maskinlæsbare format.
+
+**Andet:** Sachkundenachweis (nr. + gyldig til) på medarbejderen. BBCH pr. dyrkningsforløb og skadegører pr. middel på Maßnahmen. Hurtigregistreringen har felterne skadegører og BBCH og sætter automatisk typen *Pflanzenschutz*, når der vælges et plantebeskyttelsesmiddel. Produktformularen viser koblingen til BVL-midlet.
+
+## Før produktion: skal afklares
+
+1. **Første rigtige synkronisering mod BVL-API'et.** Feltnavnene er taget fra BVL's OpenAPI-spec (bundesAPI/pflanzenschutzmittelzulassung-api). ORDS kan returnere nøgler med små bogstaver. Modulet læser begge varianter, men det er ikke afprøvet mod live-data.
+2. **Dosisenheder:** BVL's faktiske værdier i `M_AUFWAND_EINHEIT` skal sammenlignes med tabellen `BVL_DOSE_UNITS`. Ukendte enheder giver en advarsel, ikke en blokering.
+3. **Anvendelsesområde (frilands-/drivhus-kode `ANWENDUNGSBEREICH`)** gemmes og vises, men kontrolleres endnu ikke mod bedets anbausystem (Freiland/Tunnel/Gewächshaus). Det kræver BVL's kodeliste.
+4. **Intervalenhed:** Mindsteintervallet kontrolleres kun, når enheden er dage (`T`/`Tag`).
+5. **Optegnelsernes indhold og eksportformat** skal bekræftes af Landwirtschaftskammer eller en rådgiver ud fra VO (EU) 2023/564 og den tyske gennemførelse. Formatet for den maskinlæsbare levering er ikke fastlagt her.
+6. Kontrollerne støtter landmanden, men **erstatter ikke brugsanvisningen** (Anwendungsbestimmungen, Auflagen, afstandskrav er ikke med).
+
+## Ikke med (endnu)
+Anvendelsesbestemmelser og pålæg (`auflagen`), afstandskrav til vandløb, tankblandingspartnere (`awg_partner`), automatisk kontrol af anvendelsesområde, DüV (fase 3).

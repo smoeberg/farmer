@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_farm_ppp_export_form" model="ir.ui.view">
+        <field name="name">farm.ppp.export.form</field>
+        <field name="model">farm.ppp.export</field>
+        <field name="arch" type="xml">
+            <form string="Export plant protection records">
+                <group>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="field_ids" widget="many2many_tags"/>
+                    <field name="include_reversed"/>
+                </group>
+                <group invisible="not csv_file">
+                    <field name="record_count"/>
+                    <field name="csv_name" invisible="1"/>
+                    <field name="csv_file" filename="csv_name"/>
+                    <field name="json_name" invisible="1"/>
+                    <field name="json_file" filename="json_name"/>
+                </group>
+                <footer>
+                    <button name="action_export" type="object" string="Create export" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_farm_ppp_export" model="ir.actions.act_window">
+        <field name="name">Export plant protection records</field>
+        <field name="res_model">farm.ppp.export</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

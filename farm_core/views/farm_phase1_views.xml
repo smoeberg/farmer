@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Soil types -->
+    <record id="view_farm_soil_type_list" model="ir.ui.view">
+        <field name="name">farm.soil.type.list</field>
+        <field name="model">farm.soil.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Soil samples -->
+    <record id="view_farm_soil_sample_list" model="ir.ui.view">
+        <field name="name">farm.soil.sample.list</field>
+        <field name="model">farm.soil.sample</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'superseded'">
+                <field name="sample_date"/>
+                <field name="name"/>
+                <field name="field_id"/>
+                <field name="bed_id"/>
+                <field name="laboratory_id" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_soil_sample_form" model="ir.ui.view">
+        <field name="name">farm.soil.sample.form</field>
+        <field name="model">farm.soil.sample</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="state != 'draft'"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="field_id" readonly="state != 'draft'"/>
+                            <field name="bed_id" readonly="state != 'draft'"/>
+                            <field name="sample_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="laboratory_id"/>
+                            <field name="depth_cm" readonly="state != 'draft'"/>
+                            <field name="supersedes_id" readonly="state != 'draft'"/>
+                            <field name="superseded_by_id" invisible="state != 'superseded'"/>
+                        </group>
+                    </group>
+                    <field name="result_ids" readonly="state != 'draft'">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="analyte"/>
+                            <field name="lab_label"/>
+                            <field name="value"/>
+                            <field name="unit"/>
+                            <field name="method" optional="show"/>
+                        </list>
+                    </field>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Crop profiles -->
+    <record id="view_farm_crop_profile_list" model="ir.ui.view">
+        <field name="name">farm.crop.profile.list</field>
+        <field name="model">farm.crop.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="production_system"/>
+                <field name="expected_yield_per_ha"/>
+                <field name="uom_id"/>
+                <field name="cycle_days"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_crop_profile_form" model="ir.ui.view">
+        <field name="name">farm.crop.profile.form</field>
+        <field name="model">farm.crop.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_id"/>
+                            <field name="production_system"/>
+                            <field name="plant_family"/>
+                        </group>
+                        <group>
+                            <field name="expected_yield_per_ha"/>
+                            <field name="uom_id"/>
+                            <field name="harvest_start_offset"/>
+                            <field name="cycle_days"/>
+                            <field name="source"/>
+                        </group>
+                    </group>
+                    <field name="task_template_ids">
+                        <list editable="bottom">
+                            <field name="offset_days"/>
+                            <field name="name"/>
+                            <field name="activity_type"/>
+                            <field name="planned_hours_per_ha"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Crop cycles: kanban for the phone -->
+    <record id="view_farm_crop_cycle_kanban" model="ir.ui.view">
+        <field name="name">farm.crop.cycle.kanban</field>
+        <field name="model">farm.crop.cycle</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" default_group_by="state">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <div>
+                            <field name="bed_id"/> · <field name="area_ha"/> ha
+                        </div>
+                        <div class="text-muted">
+                            <field name="planned_plant_date"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Project task -->
+    <record id="view_task_form2_farm" model="ir.ui.view">
+        <field name="name">project.task.form.farm</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_farm_register" type="object" string="Register" class="btn-primary"
+                        invisible="not crop_cycle_id or is_closed"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Field" name="farm" invisible="not crop_cycle_id and not farm_activity_type">
+                    <group>
+                        <group>
+                            <field name="crop_cycle_id"/>
+                            <field name="farm_field_id"/>
+                            <field name="farm_bed_id"/>
+                        </group>
+                        <group>
+                            <field name="farm_activity_type"/>
+                            <field name="farm_planned_area_ha"/>
+                            <field name="farm_task_template_id"/>
+                        </group>
+                    </group>
+                    <field name="farm_measure_ids" readonly="1"/>
+                    <field name="farm_harvest_ids" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quick entry (phone) -->
+    <record id="view_farm_quick_entry_form" model="ir.ui.view">
+        <field name="name">farm.quick.entry.form</field>
+        <field name="model">farm.quick.entry</field>
+        <field name="arch" type="xml">
+            <form string="Quick registration">
+                <group>
+                    <field name="task_id" options="{'no_create': True}"/>
+                    <field name="entry_type"/>
+                    <field name="crop_cycle_id" options="{'no_create': True}"/>
+                    <field name="date"/>
+                    <field name="area_ha" invisible="entry_type == 'harvest'"/>
+                </group>
+                <group string="Harvest" invisible="entry_type != 'harvest'">
+                    <field name="harvest_qty"/>
+                    <field name="harvest_uom_id"/>
+                    <field name="quality"/>
+                </group>
+                <group string="Input" invisible="entry_type == 'harvest'">
+                    <field name="product_id" options="{'no_create': True}"/>
+                    <field name="dose_per_ha" invisible="not product_id"/>
+                    <field name="product_uom_id" invisible="not product_id"/>
+                </group>
+                <group string="Work" invisible="entry_type == 'harvest'">
+                    <field name="employee_id" options="{'no_create': True}"/>
+                    <field name="hours" widget="float_time"/>
+                    <field name="equipment_id" options="{'no_create': True}"/>
+                    <field name="equipment_hours" invisible="not equipment_id"/>
+                </group>
+                <field name="note" placeholder="Note"/>
+                <footer>
+                    <button name="action_save" type="object" string="Save and confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_farm_quick_entry" model="ir.actions.act_window">
+        <field name="name">Quick registration</field>
+        <field name="res_model">farm.quick.entry</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_farm_soil_samples" model="ir.actions.act_window">
+        <field name="name">Soil samples</field>
+        <field name="res_model">farm.soil.sample</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_soil_types" model="ir.actions.act_window">
+        <field name="name">Soil types</field>
+        <field name="res_model">farm.soil.type</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="action_farm_crop_profiles" model="ir.actions.act_window">
+        <field name="name">Crop profiles</field>
+        <field name="res_model">farm.crop.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_tasks" model="ir.actions.act_window">
+        <field name="name">Field tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,form,calendar</field>
+        <field name="domain">[('crop_cycle_id', '!=', False)]</field>
+        <field name="context">{'default_project_id': ref('farm_core.project_field_work'), 'search_default_open_tasks': 1}</field>
+    </record>
+    <record id="farm_core.action_farm_cycles" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <menuitem id="menu_farm_quick_entry" name="Quick registration" parent="menu_farm_ops"
+              action="action_farm_quick_entry" sequence="1"/>
+    <menuitem id="menu_farm_tasks" name="Field tasks" parent="menu_farm_ops" action="action_farm_tasks" sequence="5"/>
+    <menuitem id="menu_farm_soil_samples" name="Soil samples" parent="menu_farm_master"
+              action="action_farm_soil_samples" sequence="40"/>
+    <menuitem id="menu_farm_config" name="Configuration" parent="menu_farm_root" sequence="90"/>
+    <menuitem id="menu_farm_crop_profiles" name="Crop profiles" parent="menu_farm_config"
+              action="action_farm_crop_profiles" sequence="10"/>
+    <menuitem id="menu_farm_soil_types" name="Soil types" parent="menu_farm_config"
+              action="action_farm_soil_types" sequence="20"/>
+</odoo>

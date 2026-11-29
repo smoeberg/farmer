@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- BVL products and uses -->
+    <record id="view_farm_ppp_product_list" model="ir.ui.view">
+        <field name="name">farm.ppp.product.list</field>
+        <field name="model">farm.ppp.product</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="expired">
+                <field name="kennr"/>
+                <field name="name"/>
+                <field name="formulation" optional="show"/>
+                <field name="approval_end"/>
+                <field name="use_up_until" optional="show"/>
+                <field name="expired" optional="hide"/>
+                <field name="last_sync" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_ppp_product_form" model="ir.ui.view">
+        <field name="name">farm.ppp.product.form</field>
+        <field name="model">farm.ppp.product</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kennr" readonly="1"/>
+                            <field name="formulation" readonly="1"/>
+                            <field name="approval_start" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="approval_end" readonly="1"/>
+                            <field name="use_up_until" readonly="1"/>
+                            <field name="expired" readonly="1"/>
+                            <field name="last_sync"/>
+                        </group>
+                    </group>
+                    <field name="use_ids" readonly="1">
+                        <list>
+                            <field name="awg_id"/>
+                            <field name="crop_text"/>
+                            <field name="target_text"/>
+                            <field name="area_code"/>
+                            <field name="max_per_crop"/>
+                            <field name="approval_end"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_ppp_use_form" model="ir.ui.view">
+        <field name="name">farm.ppp.use.form</field>
+        <field name="model">farm.ppp.use</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="awg_id"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="ppp_product_id"/>
+                            <field name="crop_text"/>
+                            <field name="target_text"/>
+                            <field name="purpose"/>
+                            <field name="area_code"/>
+                            <field name="technique"/>
+                        </group>
+                        <group>
+                            <field name="max_per_crop"/>
+                            <field name="max_per_season"/>
+                            <field name="interval_from"/>
+                            <field name="interval_to"/>
+                            <field name="interval_unit"/>
+                            <field name="approval_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Crops">
+                            <field name="crop_ids">
+                                <list>
+                                    <field name="crop_code"/>
+                                    <field name="crop_name"/>
+                                    <field name="excluded"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Doses">
+                            <field name="dose_ids">
+                                <list>
+                                    <field name="condition"/>
+                                    <field name="max_amount"/>
+                                    <field name="unit"/>
+                                    <field name="water_from"/>
+                                    <field name="water_to"/>
+                                    <field name="water_unit"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Pre-harvest intervals">
+                            <field name="wait_ids">
+                                <list>
+                                    <field name="crop_code"/>
+                                    <field name="days"/>
+                                    <field name="days_set"/>
+                                    <field name="remark"/>
+                                    <field name="excluded_crop_codes"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Records -->
+    <record id="view_farm_ppp_application_list" model="ir.ui.view">
+        <field name="name">farm.ppp.application.list</field>
+        <field name="model">farm.ppp.application</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state == 'reversed'">
+                <field name="date"/>
+                <field name="field_id"/>
+                <field name="bed_id" optional="show"/>
+                <field name="crop_name"/>
+                <field name="crop_eppo" optional="show"/>
+                <field name="product_name"/>
+                <field name="kennr"/>
+                <field name="dose_per_ha"/>
+                <field name="uom_id"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="applicator_names"/>
+                <field name="target" optional="show"/>
+                <field name="bbch_stage" optional="hide"/>
+                <field name="waiting_days"/>
+                <field name="harvest_allowed_from"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_ppp_application_search" model="ir.ui.view">
+        <field name="name">farm.ppp.application.search</field>
+        <field name="model">farm.ppp.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_name"/>
+                <field name="kennr"/>
+                <field name="field_id"/>
+                <field name="crop_cycle_id"/>
+                <filter name="done" string="Valid" domain="[('state', '=', 'done')]"/>
+                <filter name="reversed" string="Reversed" domain="[('state', '=', 'reversed')]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_field" string="Field" context="{'group_by': 'field_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_name'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Measure: plant protection tab -->
+    <record id="view_farm_measure_form_ppp" model="ir.ui.view">
+        <field name="name">farm.measure.form.ppp</field>
+        <field name="model">farm.measure</field>
+        <field name="inherit_id" ref="farm_core.view_farm_measure_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <button name="action_ppp_check" type="object" string="Check plant protection"
+                        invisible="state != 'draft' or not is_plant_protection"/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='area_ha']" position="after">
+                <field name="bbch_stage" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='input_ids']/list/field[@name='dose_per_ha']" position="after">
+                <field name="is_ppp" column_invisible="1"/>
+                <field name="ppp_target" invisible="not is_ppp"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Plant protection" name="ppp" invisible="not is_plant_protection">
+                    <field name="is_plant_protection" invisible="1"/>
+                    <field name="ppp_blocking" invisible="1"/>
+                    <field name="ppp_check_ids">
+                        <list decoration-danger="level == 'block'" decoration-warning="level == 'warning'"
+                              decoration-muted="level == 'info'">
+                            <field name="level" widget="badge"/>
+                            <field name="crop_cycle_id"/>
+                            <field name="product_id"/>
+                            <field name="message"/>
+                            <field name="use_id" optional="show"/>
+                        </list>
+                    </field>
+                    <group invisible="not ppp_blocking and not ppp_override_reason">
+                        <field name="ppp_override_reason" readonly="state != 'draft'"
+                               groups="stock.group_stock_manager"/>
+                        <field name="ppp_override_by_id"/>
+                    </group>
+                    <field name="ppp_application_ids" invisible="state == 'draft'"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Harvest: pre-harvest interval -->
+    <record id="view_farm_harvest_form_ppp" model="ir.ui.view">
+        <field name="name">farm.harvest.form.ppp</field>
+        <field name="model">farm.harvest</field>
+        <field name="inherit_id" ref="farm_core.view_farm_harvest_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='quality']" position="after">
+                <field name="harvest_allowed_from"
+                       decoration-danger="harvest_allowed_from and date &lt; harvest_allowed_from"/>
+                <field name="waiting_override_reason" groups="stock.group_stock_manager"
+                       invisible="not harvest_allowed_from or date &gt;= harvest_allowed_from"
+                       readonly="state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Crop cycle -->
+    <record id="view_farm_crop_cycle_form_ppp" model="ir.ui.view">
+        <field name="name">farm.crop.cycle.form.ppp</field>
+        <field name="model">farm.crop.cycle</field>
+        <field name="inherit_id" ref="farm_core.view_farm_crop_cycle_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='harvested_per_ha']" position="after">
+                <field name="harvest_allowed_from"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Plant protection">
+                    <field name="ppp_application_ids" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quick entry -->
+    <record id="view_farm_quick_entry_form_ppp" model="ir.ui.view">
+        <field name="name">farm.quick.entry.form.ppp</field>
+        <field name="model">farm.quick.entry</field>
+        <field name="inherit_id" ref="farm_core.view_farm_quick_entry_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_uom_id']" position="after">
+                <field name="is_ppp" invisible="1"/>
+                <field name="ppp_target" invisible="not is_ppp"/>
+                <field name="bbch_stage" invisible="not is_ppp"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee certificate -->
+    <record id="view_employee_form_ppp" model="ir.ui.view">
+        <field name="name">hr.employee.form.ppp</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='work_information']" position="inside">
+                <group string="Plant protection">
+                    <field name="farm_sachkunde_number"/>
+                    <field name="farm_sachkunde_valid_until"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Product: link to BVL -->
+    <record id="product_template_form_view_ppp" model="ir.ui.view">
+        <field name="name">product.template.form.ppp</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="farm_core.product_template_form_view_farm"/>
+        <field name="arch" type="xml">
+            <field name="farm_ppp_approval_number" position="after">
+                <field name="farm_ppp_product_id" invisible="not farm_ppp_approval_number"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Actions and menus -->
+    <record id="action_farm_ppp_applications" model="ir.actions.act_window">
+        <field name="name">Plant protection records</field>
+        <field name="res_model">farm.ppp.application</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_done': 1}</field>
+    </record>
+    <record id="action_farm_ppp_products" model="ir.actions.act_window">
+        <field name="name">BVL products</field>
+        <field name="res_model">farm.ppp.product</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_farm_ppp" name="Plant protection" parent="farm_core.menu_farm_root" sequence="15"/>
+    <menuitem id="menu_farm_ppp_applications" name="Records" parent="menu_farm_ppp"
+              action="action_farm_ppp_applications" sequence="10"/>
+    <menuitem id="menu_farm_ppp_export" name="Export" parent="menu_farm_ppp"
+              action="action_farm_ppp_export" sequence="20"/>
+    <menuitem id="menu_farm_ppp_products" name="BVL products" parent="menu_farm_ppp"
+              action="action_farm_ppp_products" sequence="30"/>
+</odoo>

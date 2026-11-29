@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_farm_measure" model="ir.sequence">
+            <field name="name">Farm measure</field>
+            <field name="code">farm.measure</field>
+            <field name="prefix">MASS/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Own analytic plan: every crop cycle gets an account in it. Timesheets keep
+             the project plan (project 'Field work') AND carry the crop-cycle account. -->
+        <record id="analytic_plan_crop_cycle" model="account.analytic.plan">
+            <field name="name">Crop cycles</field>
+        </record>
+
+        <record id="project_field_work" model="project.project">
+            <field name="name">Field work (farm)</field>
+            <field name="allow_timesheets" eval="True"/>
+        </record>
+
+        <!-- Bodenarten (Bodenschätzung) -->
+        <record id="soil_type_sand" model="farm.soil.type">
+            <field name="code">S</field>
+            <field name="name">Sand</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="soil_type_lehmiger_sand" model="farm.soil.type">
+            <field name="code">lS</field>
+            <field name="name">Lehmiger Sand</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="soil_type_stark_lehmiger_sand" model="farm.soil.type">
+            <field name="code">SL</field>
+            <field name="name">Stark lehmiger Sand</field>
+            <field name="sequence">30</field>
+        </record>
+        <record id="soil_type_sandiger_lehm" model="farm.soil.type">
+            <field name="code">sL</field>
+            <field name="name">Sandiger Lehm</field>
+            <field name="sequence">40</field>
+        </record>
+        <record id="soil_type_lehm" model="farm.soil.type">
+            <field name="code">L</field>
+            <field name="name">Lehm</field>
+            <field name="sequence">50</field>
+        </record>
+        <record id="soil_type_schwerer_lehm" model="farm.soil.type">
+            <field name="code">LT</field>
+            <field name="name">Schwerer Lehm</field>
+            <field name="sequence">60</field>
+        </record>
+        <record id="soil_type_ton" model="farm.soil.type">
+            <field name="code">T</field>
+            <field name="name">Ton</field>
+            <field name="sequence">70</field>
+        </record>
+        <record id="soil_type_moor" model="farm.soil.type">
+            <field name="code">Mo</field>
+            <field name="name">Moor</field>
+            <field name="sequence">80</field>
+        </record>
+    </data>
+</odoo>

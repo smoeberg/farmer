@@ -1,0 +1,1109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* farm_crop_protection
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 16:32+0000\n"
+"PO-Revision-Date: 2026-11-29 16:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"%(p)s (approval no. %(n)s) is not in the BVL data. Run the BVL sync or check"
+" the number."
+msgstr ""
+"%(p)s (Zulassungsnr. %(n)s) ist nicht in den BVL-Daten. BVL-Abgleich "
+"ausführen oder Nummer prüfen."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "%(p)s is not approved in %(c)s (%(e)s)."
+msgstr "%(p)s ist in %(c)s (%(e)s) nicht zugelassen."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"%(p)s may no longer be used (approval ended %(e)s, use-up period %(u)s)."
+msgstr ""
+"%(p)s darf nicht mehr angewendet werden (Zulassungsende %(e)s, "
+"Aufbrauchfrist %(u)s)."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"%(p)s: application %(n)s exceeds the maximum of %(m)s per crop on %(c)s."
+msgstr ""
+"%(p)s: Anwendung %(n)s überschreitet die Höchstzahl von %(m)s je Kultur auf "
+"%(c)s."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "%s has no plant protection certificate (Sachkundenachweis)."
+msgstr "%s hat keinen Sachkundenachweis Pflanzenschutz."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__applicator_names
+msgid "Applicator Names"
+msgstr "Anwender"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__applicator_ids
+msgid "Applicators"
+msgstr "Anwender"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__approval_end
+msgid "Approval ends"
+msgstr "Zulassungsende"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__kennr
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__kennr
+msgid "Approval no."
+msgstr "Zulassungsnummer"
+
+#. module: farm_crop_protection
+#: model:ir.model.constraint,message:farm_crop_protection.constraint_farm_ppp_product_kennr_unique
+msgid "Approval number must be unique."
+msgstr "Die Zulassungsnummer muss eindeutig sein."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Approval of %(p)s ended on %(e)s; use-up period runs until %(u)s."
+msgstr ""
+"Die Zulassung von %(p)s endete am %(e)s; die Aufbrauchfrist läuft bis %(u)s."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__approval_start
+msgid "Approved since"
+msgstr "Zugelassen seit"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__use_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__use_id
+msgid "Approved use"
+msgstr "Anwendungsgebiet"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Approved use %(u)s: %(t)s"
+msgstr "Anwendungsgebiet %(u)s: %(t)s"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_use
+msgid "Approved use of a plant protection product (BVL AWG)"
+msgstr "Anwendungsgebiet eines Pflanzenschutzmittels (BVL AWG)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__use_ids
+msgid "Approved uses"
+msgstr "Anwendungsgebiete"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__area_code
+msgid "Area Code"
+msgstr "Anwendungsbereich"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__area_code
+msgid "Area of use"
+msgstr "Anwendungsbereich"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_product__use_up_until
+msgid "Aufbrauchfrist of an expired product."
+msgstr "Aufbrauchfrist eines nicht mehr zugelassenen Mittels."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_line__bbch_stage
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__bbch_stage
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__bbch_stage
+msgid "BBCH"
+msgstr "BBCH"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_bvl
+msgid "BVL PSM-DB client"
+msgstr "BVL-PSM-DB-Schnittstelle"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_code
+msgid "BVL code text (kode)"
+msgstr "BVL-Kodetext"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_crop_group
+msgid "BVL crop group link"
+msgstr "BVL-Kulturgruppe"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/bvl_sync.py:0
+msgid "BVL database not reachable (%(url)s): %(err)s"
+msgstr "BVL-Datenbank nicht erreichbar (%(url)s): %(err)s"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_product__farm_ppp_product_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_template__farm_ppp_product_id
+msgid "BVL product"
+msgstr "BVL-Mittel"
+
+#. module: farm_crop_protection
+#: model:ir.actions.act_window,name:farm_crop_protection.action_farm_ppp_products
+#: model:ir.ui.menu,name:farm_crop_protection.menu_farm_ppp_products
+msgid "BVL products"
+msgstr "BVL-Mittel"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__bed_id
+msgid "Bed"
+msgstr "Beet"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields.selection,name:farm_crop_protection.selection__farm_ppp_check__level__block
+msgid "Blocking"
+msgstr "Blockierend"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Certificate of %(n)s expired on %(d)s."
+msgstr "Der Sachkundenachweis von %(n)s ist am %(d)s abgelaufen."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_hr_employee__farm_sachkunde_valid_until
+msgid "Certificate valid until"
+msgstr "Sachkundenachweis gültig bis"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_measure_form_ppp
+msgid "Check plant protection"
+msgstr "Pflanzenschutz prüfen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__ppp_check_ids
+msgid "Checks"
+msgstr "Prüfungen"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_export_form
+msgid "Close"
+msgstr "Schließen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__code
+msgid "Code"
+msgstr "Kürzel"
+
+#. module: farm_crop_protection
+#: model:ir.model.constraint,message:farm_crop_protection.constraint_farm_ppp_code_code_unique
+msgid "Code exists."
+msgstr "Der Kode existiert bereits."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__list_no
+msgid "Code list"
+msgstr "Kodeliste"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_use_wait__excluded_crop_codes
+msgid "Comma separated (awg_wartezeit_ausg_kultur)."
+msgstr "Kommagetrennt (awg_wartezeit_ausg_kultur)."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__condition
+msgid "Condition"
+msgstr "Bedingung"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_export_form
+msgid "Create export"
+msgstr "Export erstellen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__create_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__create_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__crop_eppo
+msgid "Crop (EPPO)"
+msgstr "Kultur (EPPO)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__crop_code
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__crop_code
+msgid "Crop Code"
+msgstr "Kultur-Kode"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__crop_cycle_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__crop_cycle_id
+msgid "Crop Cycle"
+msgstr "Anbau"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__crop_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__crop_name
+msgid "Crop Name"
+msgstr "Kultur"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__crop_code
+msgid "Crop code (EPPO)"
+msgstr "Kultur-Kode (EPPO)"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_crop_cycle
+msgid "Crop cycle (bed x crop/variety x harvest year)"
+msgstr "Anbau (Beet x Kultur/Sorte x Erntejahr)"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_measure_line
+msgid "Crop cycle covered by a measure"
+msgstr "Von einer Maßnahme erfasster Anbau"
+
+#. module: farm_crop_protection
+#: model:ir.model.constraint,message:farm_crop_protection.constraint_farm_ppp_crop_group_pair_unique
+msgid "Crop group link exists."
+msgstr "Die Kulturgruppen-Zuordnung existiert bereits."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Crop of %s has no EPPO code; approval cannot be checked."
+msgstr ""
+"Die Kultur von %s hat keinen EPPO-Code; die Zulassung kann nicht geprüft "
+"werden."
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_use_crop
+msgid "Crop of an approved use (BVL awg_kultur)"
+msgstr "Kultur eines Anwendungsgebiets (BVL awg_kultur)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__crop_ids
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_use_form
+msgid "Crops"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__crop_text
+msgid "Crops (text)"
+msgstr "Kulturen (Text)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__csv_file
+msgid "Csv File"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__csv_name
+msgid "Csv Name"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__date
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
+msgid "Date"
+msgstr "Datum"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__date_from
+msgid "Date From"
+msgstr "Von"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__date_to
+msgid "Date To"
+msgstr "Bis"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__days
+msgid "Days"
+msgstr "Tage"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__days_set
+msgid "Days Set"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_line__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_bvl__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_template__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields.selection,name:farm_crop_protection.selection__farm_ppp_application__state__done
+msgid "Done"
+msgstr "Erledigt"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Dose %(d).3f %(u)s exceeds the permitted maximum %(m).3f %(u)s (%(a)s)."
+msgstr ""
+"Die Aufwandmenge %(d).3f %(u)s überschreitet die zulässige Höchstmenge "
+"%(m).3f %(u)s (%(a)s)."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__dose_per_ha
+msgid "Dose Per Ha"
+msgstr "Aufwandmenge je ha"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Dose not checked automatically for %s (unit not comparable). Check the "
+"label."
+msgstr ""
+"Aufwandmenge für %s nicht automatisch geprüft (Einheit nicht vergleichbar). "
+"Gebrauchsanleitung prüfen."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__dose_ids
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_use_form
+msgid "Doses"
+msgstr "Aufwandmengen"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_hr_employee
+msgid "Employee"
+msgstr "Mitarbeiter"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_export__field_ids
+msgid "Empty = all fields"
+msgstr "Leer = alle Schläge"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__datetime_end
+msgid "End"
+msgstr "Ende"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Enter the target organism / reason for %s."
+msgstr "Schadorganismus / Grund für %s angeben."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__equipment_names
+msgid "Equipment"
+msgstr "Maschine"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__excluded
+msgid "Excluded"
+msgstr "Ausgenommen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__excluded_crop_codes
+msgid "Excluded Crop Codes"
+msgstr "Ausgenommene Kulturen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__expired
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#. module: farm_crop_protection
+#: model:ir.ui.menu,name:farm_crop_protection.menu_farm_ppp_export
+msgid "Export"
+msgstr "Export"
+
+#. module: farm_crop_protection
+#: model:ir.actions.act_window,name:farm_crop_protection.action_farm_ppp_export
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_export
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_export_form
+msgid "Export plant protection records"
+msgstr "Pflanzenschutz-Aufzeichnungen exportieren"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_use_wait__days_set
+msgid "False when BVL gives a remark instead of a number of days."
+msgstr "Falsch, wenn das BVL statt einer Anzahl Tage eine Bemerkung angibt."
+
+#. module: farm_crop_protection
+#: model:ir.module.module,shortdesc:base.module_farm_crop_protection
+msgid "Farm Crop Protection"
+msgstr "Farm Pflanzenschutz"
+
+#. module: farm_crop_protection
+#: model:ir.actions.server,name:farm_crop_protection.cron_bvl_sync_ir_actions_server
+msgid "Farm: BVL plant protection data sync"
+msgstr "Betrieb: BVL-Pflanzenschutzdaten abgleichen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__field_id
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
+msgid "Field"
+msgstr "Feld"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_measure
+msgid "Field measure (one work pass, possibly over several crop cycles)"
+msgstr "Maßnahme (ein Arbeitsgang, ggf. über mehrere Anbauten)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__field_ids
+msgid "Fields"
+msgstr "Schläge"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__formulation
+msgid "Formulation"
+msgstr "Formulierung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__group_code
+msgid "Group Code"
+msgstr "Gruppen-Kode"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_measure_line__bbch_stage
+msgid "Growth stage of the crop at application, e.g. 14"
+msgstr "Entwicklungsstadium der Kultur bei der Anwendung, z. B. 14"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_measure_input__ppp_target
+msgid "Harmful organism or purpose (Schadorganismus)"
+msgstr "Schadorganismus oder Zweck"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_harvest
+msgid "Harvest (one pick from one crop cycle)"
+msgstr "Ernte (ein Erntegang aus einem Anbau)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__harvest_allowed_from
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__harvest_allowed_from
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__harvest_allowed_from
+msgid "Harvest Allowed From"
+msgstr "Ernte frühestens"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/farm_hooks.py:0
+msgid ""
+"Harvest before end of pre-harvest interval (%(d)s) approved by %(u)s: %(r)s"
+msgstr "Ernte vor Ablauf der Wartezeit (%(d)s) genehmigt von %(u)s: %(r)s"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_line__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_bvl__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_hr_employee__id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_template__id
+msgid "ID"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__include_reversed
+msgid "Include reversed records"
+msgstr "Stornierte Aufzeichnungen einbeziehen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields.selection,name:farm_crop_protection.selection__farm_ppp_check__level__info
+msgid "Info"
+msgstr "Info"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_measure_input
+msgid "Input used in a measure (applies to every crop cycle line)"
+msgstr "Betriebsmittel einer Maßnahme (gilt für jeden Anbau der Maßnahme)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__interval_unit
+msgid "Interval Unit"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__is_plant_protection
+msgid "Is Plant Protection"
+msgstr "Pflanzenschutz"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__json_file
+msgid "Json File"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__json_name
+msgid "Json Name"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__lang
+msgid "Lang"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__last_sync
+msgid "Last Sync"
+msgstr "Letzter Abgleich"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__write_uid
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_crop_group__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__write_date
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_crop_cycle__harvest_allowed_from
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_harvest__harvest_allowed_from
+msgid ""
+"Latest end of a pre-harvest interval from plant protection on this crop "
+"cycle."
+msgstr ""
+"Spätestes Ende einer Wartezeit aus Pflanzenschutzmaßnahmen auf diesem Anbau."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__level
+msgid "Level"
+msgstr "Stufe"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__level_order
+msgid "Level Order"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__max_per_crop
+msgid "Max. applications per crop"
+msgstr "Max. Anwendungen je Kultur"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__max_per_season
+msgid "Max. applications per season"
+msgstr "Max. Anwendungen je Vegetation"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__interval_to
+msgid "Max. interval"
+msgstr "Max. Abstand"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__max_amount
+msgid "Max. product amount"
+msgstr "Max. Aufwandmenge"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__measure_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__measure_id
+msgid "Measure"
+msgstr "Maßnahme"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__message
+msgid "Message"
+msgstr "Meldung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__interval_from
+msgid "Min. interval"
+msgstr "Min. Abstand"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__name
+msgid "Name"
+msgstr "Name"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"No pre-harvest interval in days for %(c)s (remark: %(r)s). Check the label."
+msgstr ""
+"Keine Wartezeit in Tagen für %(c)s (Bemerkung: %(r)s). Gebrauchsanleitung "
+"prüfen."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__note
+msgid "Note"
+msgstr "Notiz"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Only %(g)s days since the last application of %(p)s; minimum interval %(m)s "
+"days."
+msgstr ""
+"Erst %(g)s Tage seit der letzten Anwendung von %(p)s; Mindestabstand %(m)s "
+"Tage."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Only a stock manager can override blocking plant protection checks."
+msgstr ""
+"Nur ein Lagerverwalter kann blockierende Pflanzenschutzprüfungen "
+"übersteuern."
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/farm_hooks.py:0
+msgid "Only a stock manager can override the pre-harvest interval."
+msgstr "Nur ein Lagerverwalter kann die Wartezeit übersteuern."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_ppp_product__expired
+msgid "Only found in BVL 'mittel_abgelaufen'."
+msgstr "Nur in BVL „mittel_abgelaufen“ enthalten."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_harvest__waiting_override_reason
+msgid ""
+"Only stock managers; required to harvest before the pre-harvest interval has"
+" ended."
+msgstr ""
+"Nur Lagerverwalter; erforderlich, um vor Ablauf der Wartezeit zu ernten."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__ppp_override_by_id
+msgid "Overridden by"
+msgstr "Übersteuert von"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__override_reason
+msgid "Override Reason"
+msgstr "Begründung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__ppp_override_reason
+msgid "Override reason"
+msgstr "Begründung der Übersteuerung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_crop_cycle__ppp_application_ids
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__ppp_application_ids
+msgid "PPP records"
+msgstr "Pflanzenschutz-Aufzeichnungen"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_use_dose
+msgid "Permitted dose of an approved use (BVL awg_aufwand)"
+msgstr "Zulässige Aufwandmenge eines Anwendungsgebiets (BVL awg_aufwand)"
+
+#. module: farm_crop_protection
+#: model:ir.ui.menu,name:farm_crop_protection.menu_farm_ppp
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_employee_form_ppp
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_crop_cycle_form_ppp
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_measure_form_ppp
+msgid "Plant protection"
+msgstr "Pflanzenschutz"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_hr_employee__farm_sachkunde_number
+msgid "Plant protection certificate no."
+msgstr "Nr. Sachkundenachweis"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_check
+msgid "Plant protection check result"
+msgstr "Ergebnis der Pflanzenschutzprüfung"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Plant protection checks failed for %(m)s:\n"
+"%(l)s"
+msgstr ""
+"Pflanzenschutzprüfung für %(m)s nicht bestanden:\n"
+"%(l)s"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid ""
+"Plant protection checks overridden by %(u)s: %(r)s\n"
+"%(l)s"
+msgstr ""
+"Pflanzenschutzprüfung übersteuert von %(u)s: %(r)s\n"
+"%(l)s"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Plant protection needs the applying person(s)."
+msgstr "Für Pflanzenschutz ist der Anwender anzugeben."
+
+#. module: farm_crop_protection
+#: model:ir.module.module,summary:base.module_farm_crop_protection
+msgid ""
+"Plant protection on farm_core: BVL approval data, checks on every "
+"application, pre-harvest intervals, records and export (EU 2023/564)"
+msgstr ""
+"Pflanzenschutz für farm_core: BVL-Zulassungsdaten, Prüfung jeder Anwendung, "
+"Wartezeiten, Aufzeichnungen und Export (VO (EU) 2023/564)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__is_ppp
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__is_ppp
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_product__farm_is_ppp
+#: model:ir.model.fields,field_description:farm_crop_protection.field_product_template__farm_is_ppp
+msgid "Plant protection product"
+msgstr "Pflanzenschutzmittel"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_product
+msgid "Plant protection product (BVL Mittel)"
+msgstr "Pflanzenschutzmittel (BVL)"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_application
+msgid "Plant protection record"
+msgstr "Pflanzenschutz-Aufzeichnung"
+
+#. module: farm_crop_protection
+#: model:ir.actions.act_window,name:farm_crop_protection.action_farm_ppp_applications
+msgid "Plant protection records"
+msgstr "Pflanzenschutz-Aufzeichnungen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure__ppp_blocking
+msgid "Ppp Blocking"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__ppp_product_id
+msgid "Ppp Product"
+msgstr ""
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/ppp_checks.py:0
+msgid "Pre-harvest interval %(d)s days: harvest from %(h)s (use %(u)s)."
+msgstr "Wartezeit %(d)s Tage: Ernte ab %(h)s (Anwendungsgebiet %(u)s)."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__waiting_days
+msgid "Pre-harvest interval (days)"
+msgstr "Wartezeit (Tage)"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_ppp_use_wait
+msgid "Pre-harvest interval of an approved use (BVL awg_wartezeit)"
+msgstr "Wartezeit eines Anwendungsgebiets (BVL awg_wartezeit)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_harvest__waiting_override_reason
+msgid "Pre-harvest interval override"
+msgstr "Begründung Ernte vor Ablauf der Wartezeit"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/models/farm_hooks.py:0
+msgid ""
+"Pre-harvest interval: %(c)s may be harvested from %(d)s at the earliest "
+"(plant protection records)."
+msgstr ""
+"Wartezeit: %(c)s darf frühestens ab %(d)s geerntet werden (Pflanzenschutz-"
+"Aufzeichnungen)."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__wait_ids
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_use_form
+msgid "Pre-harvest intervals"
+msgstr "Wartezeiten"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_product_template
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__product_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__product_id
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
+msgid "Product"
+msgstr "Produkt"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__product_name
+msgid "Product Name"
+msgstr "Mittelname"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__purpose
+msgid "Purpose"
+msgstr "Wirkungsbereich"
+
+#. module: farm_crop_protection
+#: model:ir.model,name:farm_crop_protection.model_farm_quick_entry
+msgid "Quick field registration"
+msgstr "Schnellerfassung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_export__record_count
+msgid "Record Count"
+msgstr "Anzahl Aufzeichnungen"
+
+#. module: farm_crop_protection
+#: model:ir.ui.menu,name:farm_crop_protection.menu_farm_ppp_applications
+msgid "Records"
+msgstr "Aufzeichnungen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__remark
+msgid "Remark"
+msgstr "Bemerkung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_farm_measure__ppp_override_reason
+msgid "Required to confirm despite blocking checks (stock managers only)."
+msgstr ""
+"Erforderlich, um trotz blockierender Prüfungen zu bestätigen (nur "
+"Lagerverwalter)."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields.selection,name:farm_crop_protection.selection__farm_ppp_application__state__reversed
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
+msgid "Reversed"
+msgstr "Storniert"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_check__rule
+msgid "Rule"
+msgstr "Regel"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,help:farm_crop_protection.field_hr_employee__farm_sachkunde_number
+msgid "Sachkundenachweis Pflanzenschutz"
+msgstr "Sachkundenachweis Pflanzenschutz"
+
+#. module: farm_crop_protection
+#: model:ir.module.module,description:base.module_farm_crop_protection
+msgid "See README.md."
+msgstr "Siehe README.md."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__sequence
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__sequence
+msgid "Sequence"
+msgstr "Reihenfolge"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__datetime_start
+msgid "Start"
+msgstr "Beginn"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__state
+msgid "State"
+msgstr "Status"
+
+#. module: farm_crop_protection
+#: model:ir.actions.server,name:farm_crop_protection.action_server_bvl_sync
+msgid "Sync BVL data now"
+msgstr "BVL-Daten jetzt abgleichen"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_measure_input__ppp_target
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__target
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_quick_entry__ppp_target
+msgid "Target / reason"
+msgstr "Schadorganismus / Grund"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__target_text
+msgid "Targets (text)"
+msgstr "Schadorganismen (Text)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__technique
+msgid "Technique"
+msgstr "Anwendungstechnik"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_code__text
+msgid "Text"
+msgstr "Text"
+
+#. module: farm_crop_protection
+#. odoo-python
+#: code:addons/farm_crop_protection/wizard/ppp_export.py:0
+msgid "The start date is after the end date."
+msgstr "Das Startdatum liegt nach dem Enddatum."
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_list
+msgid "Total"
+msgstr "Summe"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__total_quantity
+msgid "Total Quantity"
+msgstr "Gesamtmenge"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__area_ha
+msgid "Treated area (ha)"
+msgstr "Behandelte Fläche (ha)"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__uom_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__unit
+msgid "Unit"
+msgstr "Einheit"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_crop__use_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__use_id
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__use_id
+msgid "Use"
+msgstr "Anwendungsgebiet"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__awg_id
+msgid "Use ID"
+msgstr "Anwendungsgebiet-ID"
+
+#. module: farm_crop_protection
+#: model:ir.model.constraint,message:farm_crop_protection.constraint_farm_ppp_use_awg_unique
+msgid "Use ID must be unique."
+msgstr "Die Anwendungsgebiet-ID muss eindeutig sein."
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use__approval_end
+msgid "Use approved until"
+msgstr "Anwendungsgebiet zugelassen bis"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_product__use_up_until
+msgid "Use-up period ends"
+msgstr "Aufbrauchfrist endet"
+
+#. module: farm_crop_protection
+#: model_terms:ir.ui.view,arch_db:farm_crop_protection.view_farm_ppp_application_search
+msgid "Valid"
+msgstr "Gültig"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_wait__wait_nr
+msgid "Wait Nr"
+msgstr ""
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_application__waiting_known
+msgid "Waiting Known"
+msgstr "Wartezeit bekannt"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields.selection,name:farm_crop_protection.selection__farm_ppp_check__level__warning
+msgid "Warning"
+msgstr "Warnung"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__water_from
+msgid "Water From"
+msgstr "Wasser von"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__water_to
+msgid "Water To"
+msgstr "Wasser bis"
+
+#. module: farm_crop_protection
+#: model:ir.model.fields,field_description:farm_crop_protection.field_farm_ppp_use_dose__water_unit
+msgid "Water Unit"
+msgstr "Einheit Wasser"

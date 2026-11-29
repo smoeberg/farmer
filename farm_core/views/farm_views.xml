@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Fields -->
+    <record id="view_farm_field_list" model="ir.ui.view">
+        <field name="name">farm.field.list</field>
+        <field name="model">farm.field</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="field_number"/>
+                <field name="name"/>
+                <field name="warehouse_id"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="bed_area_ha"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_field_form" model="ir.ui.view">
+        <field name="name">farm.field.form</field>
+        <field name="model">farm.field</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not area_warning">
+                        <field name="area_warning" readonly="1"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="field_number"/>
+                            <field name="name"/>
+                            <field name="warehouse_id"/>
+                        </group>
+                        <group>
+                            <field name="area_ha"/>
+                            <field name="bed_area_ha"/>
+                            <field name="expense_account_id"/>
+                            <field name="soil_type_id"/>
+                            <field name="production_system"/>
+                            <field name="latest_soil_sample_id"/>
+                            <field name="stock_location_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="bed_ids" context="{'default_field_id': id}">
+                        <list editable="bottom">
+                            <field name="bed_number"/>
+                            <field name="name"/>
+                            <field name="area_ha" sum="Total"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Beds -->
+    <record id="view_farm_bed_list" model="ir.ui.view">
+        <field name="name">farm.bed.list</field>
+        <field name="model">farm.bed</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="field_id"/>
+                <field name="bed_number"/>
+                <field name="name"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="usage"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_bed_form" model="ir.ui.view">
+        <field name="name">farm.bed.form</field>
+        <field name="model">farm.bed</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="field_id"/>
+                            <field name="bed_number"/>
+                            <field name="name"/>
+                            <field name="area_ha"/>
+                        </group>
+                        <group>
+                            <field name="soil_type_id"/>
+                            <field name="production_system"/>
+                            <field name="latest_soil_sample_id"/>
+                            <field name="stock_location_id" readonly="1"/>
+                            <field name="usage" readonly="1"/>
+                            <field name="valuation_account_id"/>
+                        </group>
+                    </group>
+                    <field name="cycle_ids" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Crop cycles -->
+    <record id="view_farm_crop_cycle_list" model="ir.ui.view">
+        <field name="name">farm.crop.cycle.list</field>
+        <field name="model">farm.crop.cycle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="field_id"/>
+                <field name="bed_id"/>
+                <field name="product_id"/>
+                <field name="harvest_year"/>
+                <field name="crop_batch_id" optional="show"/>
+                <field name="area_ha" sum="Total"/>
+                <field name="cost_total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_crop_cycle_form" model="ir.ui.view">
+        <field name="name">farm.crop.cycle.form</field>
+        <field name="model">farm.crop.cycle</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate_tasks" type="object" string="Generate tasks"
+                            invisible="not profile_id or state in ('done', 'cancel')"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not overlap_warning">
+                        <field name="overlap_warning" readonly="1"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="bed_id"/>
+                            <field name="field_id"/>
+                            <field name="product_id"/>
+                            <field name="product_tmpl_id" invisible="1"/>
+                            <field name="profile_id"/>
+                            <field name="eppo_code"/>
+                        </group>
+                        <group>
+                            <field name="harvest_year"/>
+                            <field name="crop_batch_id"/>
+                            <field name="area_ha"/>
+                            <field name="analytic_account_id"/>
+                            <field name="cost_total"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="planned_plant_date"/>
+                            <field name="planned_harvest_start"/>
+                            <field name="planned_end"/>
+                            <field name="actual_plant_date"/>
+                            <field name="actual_harvest_end"/>
+                        </group>
+                        <group string="Yield">
+                            <field name="expected_yield"/>
+                            <field name="harvested_qty"/>
+                            <field name="harvested_per_ha"/>
+                            <field name="yield_uom_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Costs">
+                            <field name="analytic_line_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="farm_cost_kind"/>
+                                    <field name="employee_id" optional="show"/>
+                                    <field name="product_id" optional="show"/>
+                                    <field name="unit_amount"/>
+                                    <field name="amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Measures">
+                            <field name="measure_line_ids" readonly="1">
+                                <list>
+                                    <field name="measure_id"/>
+                                    <field name="area_ha"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Harvest lots">
+                            <field name="lot_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Measures -->
+    <record id="view_farm_measure_list" model="ir.ui.view">
+        <field name="name">farm.measure.list</field>
+        <field name="model">farm.measure</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="measure_type"/>
+                <field name="total_area_ha"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_measure_form" model="ir.ui.view">
+        <field name="name">farm.measure.form</field>
+        <field name="model">farm.measure</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_return" type="object" string="Return / reverse"
+                            invisible="state != 'confirmed'"
+                            confirm="Stock is returned and labour/machine costs are reversed. Continue?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="measure_type" readonly="state != 'draft'"/>
+                            <field name="task_id" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="total_area_ha"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="return_reason" invisible="state == 'draft'" readonly="state == 'returned'"/>
+                            <field name="returned_by_id" invisible="state != 'returned'"/>
+                            <field name="returned_date" invisible="state != 'returned'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Crop cycles">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="crop_cycle_id"/>
+                                    <field name="bed_id"/>
+                                    <field name="area_ha" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Inputs">
+                            <field name="input_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="approval_number" optional="show"/>
+                                    <field name="dose_per_ha"/>
+                                    <field name="uom_id"/>
+                                    <field name="lot_id" optional="show"/>
+                                    <field name="total_quantity"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="People">
+                            <field name="employee_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="hours" widget="float_time" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Machines">
+                            <field name="equipment_line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="equipment_id"/>
+                                    <field name="rate_basis"/>
+                                    <field name="hours"/>
+                                    <field name="cost_rate"/>
+                                    <field name="basis_quantity"/>
+                                    <field name="cost" sum="Total"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Postings" invisible="state == 'draft'">
+                            <field name="picking_ids" readonly="1"/>
+                            <field name="analytic_line_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="farm_crop_cycle_id"/>
+                                    <field name="farm_cost_kind"/>
+                                    <field name="unit_amount"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="farm_is_reversal"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Harvest -->
+    <record id="view_farm_harvest_list" model="ir.ui.view">
+        <field name="name">farm.harvest.list</field>
+        <field name="model">farm.harvest</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="crop_cycle_id"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="uom_id"/>
+                <field name="lot_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_harvest_form" model="ir.ui.view">
+        <field name="name">farm.harvest.form</field>
+        <field name="model">farm.harvest</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm harvest" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="crop_cycle_id" readonly="state != 'draft'"/>
+                            <field name="task_id" readonly="state != 'draft'"/>
+                            <field name="bed_id"/>
+                            <field name="product_id"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="quantity" readonly="state != 'draft'"/>
+                            <field name="uom_id"/>
+                            <field name="quality" readonly="state != 'draft'"/>
+                            <field name="lot_id"/>
+                            <field name="picking_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Product: crop EPPO code and PPP approval number from day one -->
+    <record id="product_template_form_view_farm" model="ir.ui.view">
+        <field name="name">product.template.form.farm</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="farm_eppo_code"/>
+                <field name="farm_ppp_approval_number"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Actions and menus -->
+    <record id="action_farm_fields" model="ir.actions.act_window">
+        <field name="name">Fields</field>
+        <field name="res_model">farm.field</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_beds" model="ir.actions.act_window">
+        <field name="name">Beds</field>
+        <field name="res_model">farm.bed</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_batches" model="ir.actions.act_window">
+        <field name="name">Sätze</field>
+        <field name="res_model">farm.crop.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_cycles" model="ir.actions.act_window">
+        <field name="name">Crop cycles</field>
+        <field name="res_model">farm.crop.cycle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_measures" model="ir.actions.act_window">
+        <field name="name">Measures</field>
+        <field name="res_model">farm.measure</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_farm_harvests" model="ir.actions.act_window">
+        <field name="name">Harvests</field>
+        <field name="res_model">farm.harvest</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_farm_root" name="Farm" sequence="70" groups="stock.group_stock_user"/>
+    <menuitem id="menu_farm_ops" name="Operations" parent="menu_farm_root" sequence="10"/>
+    <menuitem id="menu_farm_measures" name="Measures" parent="menu_farm_ops" action="action_farm_measures" sequence="10"/>
+    <menuitem id="menu_farm_harvests" name="Harvests" parent="menu_farm_ops" action="action_farm_harvests" sequence="20"/>
+    <menuitem id="menu_farm_cycles" name="Crop cycles" parent="menu_farm_ops" action="action_farm_cycles" sequence="30"/>
+    <menuitem id="menu_farm_master" name="Master data" parent="menu_farm_root" sequence="20"/>
+    <menuitem id="menu_farm_fields" name="Fields" parent="menu_farm_master" action="action_farm_fields" sequence="10"/>
+    <menuitem id="menu_farm_beds" name="Beds" parent="menu_farm_master" action="action_farm_beds" sequence="20"/>
+    <menuitem id="menu_farm_batches" name="Sätze" parent="menu_farm_master" action="action_farm_batches" sequence="30"/>
+</odoo>
