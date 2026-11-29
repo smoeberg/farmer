@@ -25,4 +25,4 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | Applikationskort, ISOBUS/ISOXML | ⬜ | særskilt Precision Farming-spor |
 | Pacht, lønarbejde, græsning | – | uden for scope for en grøntsagsgartner (Pacht kan ligge i Odoo-regnskab) |
 
-Foreslået rækkefølge: (1) testinstans hos kunden med live BVL-synk og kundens marker importeret fra Plantivo-CSV, (2) import af marker fra Plantivo/Agrarantrag, (3) kort, (4) precision farming efter behov.
+Foreslået rækkefølge: (1) testinstans med live BVL-synk, hvor marker og bede oprettes direkte i Odoo, (2) evt. import af marker fra Agrarantrag/Shape, (3) kort, (4) precision farming efter behov. Der importeres ikke data fra Plantivo.
