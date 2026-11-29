@@ -7,6 +7,8 @@ and the crop codes used on crop products are fetched.
 """
 import logging
 
+import psycopg2
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
@@ -206,10 +208,16 @@ class FarmPppBvl(models.AbstractModel):
             if code in done:
                 continue
             done.add(code)
-            for row in self._get("kultur_gruppe", kultur=code):
-                parent = self._v(row, "KULTUR_GRUPPE")
+            # live API: the same parent can be delivered more than once, and another
+            # transaction (cron) may insert the pair meanwhile -> dedupe and tolerate
+            parents = {self._v(row, "KULTUR_GRUPPE") for row in self._get("kultur_gruppe", kultur=code)} - {None, ""}
+            for parent in sorted(parents):
                 if not Group.search_count([("crop_code", "=", code), ("group_code", "=", parent)]):
-                    Group.create({"crop_code": code, "group_code": parent})
+                    try:
+                        with self.env.cr.savepoint():
+                            Group.create({"crop_code": code, "group_code": parent})
+                    except psycopg2.IntegrityError:
+                        _logger.info("BVL crop group %s -> %s already exists", code, parent)
                 todo.append(parent)
         self._sync_codes(done)
         return done
@@ -227,4 +235,8 @@ class FarmPppBvl(models.AbstractModel):
                 if existing:
                     existing.write(vals)
                 else:
-                    Code.create(vals)
+                    try:
+                        with self.env.cr.savepoint():
+                            Code.create(vals)
+                    except psycopg2.IntegrityError:      # created meanwhile by another sync
+                        _logger.info("BVL code %s/%s already exists", code, vals["list_no"])

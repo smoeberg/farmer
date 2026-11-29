@@ -66,7 +66,9 @@ FIXTURE = {
     ("awg_wartezeit", (("awg_id", "000002-00/00-001"),)): [
         {"awg_wartezeit_nr": 21, "awg_id": "000002-00/00-001", "kultur": "DAUCS", "gesetzt_wartezeit": 7}],
     # --- crop tree: DAUCS, APUGD -> XWURZ -> XGEMU
-    ("kultur_gruppe", (("kultur", "DAUCS"),)): [{"kultur": "DAUCS", "kultur_gruppe": "XWURZ"}],
+    # live API delivers duplicate parent rows
+    ("kultur_gruppe", (("kultur", "DAUCS"),)): [{"kultur": "DAUCS", "kultur_gruppe": "XWURZ"},
+                                               {"kultur": "DAUCS", "kultur_gruppe": "XWURZ"}],
     ("kultur_gruppe", (("kultur", "APUGD"),)): [{"kultur": "APUGD", "kultur_gruppe": "XWURZ"}],
     ("kultur_gruppe", (("kultur", "XWURZ"),)): [{"kultur": "XWURZ", "kultur_gruppe": "XGEMU"}],
     ("kode", (("kode", "DAUCS"), ("sprache", "DE"))): [
