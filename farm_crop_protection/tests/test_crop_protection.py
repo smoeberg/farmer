@@ -365,6 +365,106 @@ class TestCropProtection(FarmCase):
         self.assertIn(b"Plant protection", html)
         self.assertIn(b"000001-00", html)
 
+    # ---------------------------------------------------------------- phase 2b
+    def _spray_with(self, cycle, items, when="2027-06-01 08:00:00", equipment=None):
+        return self.env["farm.measure"].create({
+            "measure_type": "plant_protection", "date_start": when, "date_end": when.replace("08:00", "09:30"),
+            "line_ids": [(0, 0, {"crop_cycle_id": cycle.id, "area_ha": cycle.area_ha, "bbch_stage": "41"})],
+            "input_ids": [(0, 0, {"product_id": p.id, "dose_per_ha": d, "ppp_target": "Möhrenschwärze"})
+                          for p, d in items],
+            "employee_line_ids": [(0, 0, {"employee_id": self.emp_a.id, "hours": 1.0})],
+            "equipment_line_ids": [(0, 0, {"equipment_id": (equipment or self.tractor).id, "hours": 1.0})],
+        })
+
+    def _msgs(self, measure, rule):
+        return measure.ppp_check_ids.filtered(lambda c: c.rule == rule)
+
+    def test_sync_substances_conditions_partners(self):
+        demo = self.fungicide.farm_ppp_product_id
+        self.assertEqual(demo.substance_text, "Demostrobin 250 g/l")
+        self.assertEqual(sorted(demo.condition_ids.mapped("code")), ["NW605", "SF245-02"])
+        nw = demo.condition_ids.filtered(lambda c: c.code == "NW605")
+        self.assertEqual((nw.kind, nw.distance_m, nw.is_regulation), ("water", 10.0, True))
+        self.assertEqual(nw.text, "Abstand zu Oberflächengewässern (Test)")
+        self.assertEqual(nw.required_distance(None)[0], 10.0)
+        self.assertEqual(nw.required_distance("75")[0], 5.0)
+        self.assertEqual(nw.required_distance("90")[0], 1.0)
+        use1 = demo.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-001")
+        self.assertEqual(use1.partner_ids.partner_kennr, "000002-00")
+        self.assertFalse(use1.partner_ids.required)
+        use2 = demo.use_ids.filtered(lambda u: u.awg_id == "000001-00/00-002")
+        self.assertTrue(use2.partner_ids.required)
+        # crop-specific condition only for its crop
+        self.assertNotIn("WH951", use1.all_conditions("DAUCS").mapped("code"))
+        self.assertIn("WH951", use1.all_conditions("APUGD").mapped("code"))
+        # idempotent
+        counts = [self.env[m].search_count([]) for m in ("farm.ppp.substance", "farm.ppp.product.substance",
+                                                          "farm.ppp.condition", "farm.ppp.use.partner",
+                                                          "farm.ppp.condition.reduction")]
+        self.env["farm.ppp.bvl"].sync_all()
+        self.assertEqual(counts, [self.env[m].search_count([]) for m in (
+            "farm.ppp.substance", "farm.ppp.product.substance", "farm.ppp.condition", "farm.ppp.use.partner",
+            "farm.ppp.condition.reduction")])
+
+    def test_water_distance(self):
+        bed = self.carrot_cycle.bed_id
+        m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2)])
+        m.action_ppp_check()
+        self.assertEqual(set(self._msgs(m, "water_distance").mapped("level")), {"info"})   # no water nearby
+        bed.write({"farm_water_adjacent": True})
+        m.action_ppp_check()
+        self.assertEqual(set(self._msgs(m, "water_distance").mapped("level")), {"warning"})  # distance unknown
+        bed.farm_water_distance_m = 3
+        self._assert_blocked(m, "water_distance")                     # 10 m needed
+        self.tractor.farm_drift_class = "75"
+        m.action_ppp_check()
+        self.assertIn("block", self._msgs(m, "water_distance").mapped("level"))   # 5 m needed, 3 kept
+        m.ppp_water_distance_m = 6                                    # untreated strip on this application
+        m.action_ppp_check()
+        self.assertNotIn("block", self._msgs(m, "water_distance").mapped("level"))
+        m.ppp_water_distance_m = 0
+        self.tractor.farm_drift_class = "90"                          # 1 m needed
+        m.action_ppp_check()
+        self.assertNotIn("block", self._msgs(m, "water_distance").mapped("level"))
+        m.action_confirm()
+        rec = m.ppp_application_ids
+        self.assertEqual((rec.water_distance_m, rec.drift_class), (3.0, "90"))
+        self.assertEqual(rec.active_substances, "Demostrobin 250 g/l")
+
+    def test_tank_mix(self):
+        m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2), (self.old_insecticide, 0.1)])
+        m.action_ppp_check()
+        mix = self._msgs(m, "tank_mix").filtered(lambda c: c.product_id == self.fungicide)
+        self.assertEqual(mix.mapped("level"), ["info"])
+        self.assertIn(self.old_insecticide.display_name, mix.message)   # language-independent
+        m2 = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2), (self.old_insecticide, 0.2)])
+        m2.action_ppp_check()
+        self.assertIn("warning", self._msgs(m2, "tank_mix").filtered(
+            lambda c: c.product_id == self.fungicide).mapped("level"))          # 0.2 > 0.15 l/ha in the mix
+        # lettuce use requires partner 000003-00
+        m3 = self._spray_with(self.lettuce_cycle, [(self.fungicide, 0.8)])
+        m3.action_ppp_check()
+        self.assertIn("warning", self._msgs(m3, "tank_mix").mapped("level"))
+
+    def test_dose_per_square_metre(self):
+        """BVL dose in l/m2: 1.5 l/ha = 0.00015 l/m2 (was multiplied instead of divided)."""
+        item = self._spray(self.carrot_cycle, self.fungicide, 1.5).input_ids
+        self.assertAlmostEqual(item._ppp_dose_in("l/m2"), 0.00015)
+        self.assertAlmostEqual(item._ppp_dose_in("l/ha"), 1.5)
+        self.assertIsNone(item._ppp_dose_in("kg/ha"))
+
+    def test_export_has_substances_and_distance(self):
+        self.carrot_cycle.bed_id.write({"farm_water_adjacent": True, "farm_water_distance_m": 12})
+        m = self._spray_with(self.carrot_cycle, [(self.fungicide, 1.2)])
+        m.action_confirm()
+        wiz = self.env["farm.ppp.export"].create({"date_from": "2027-01-01", "date_to": "2027-12-31"})
+        wiz.action_export()
+        content = bytes(wiz.csv_file).decode("utf-8-sig")
+        header, row = content.splitlines()[:2]
+        self.assertIn("Wirkstoffe", header)
+        self.assertIn("Abstand Gewässer (m)", header)
+        self.assertIn("Demostrobin 250 g/l", row)
+
 
 @tagged("post_install", "-at_install", "farm")
 class TestBvlTransport(FarmCase):

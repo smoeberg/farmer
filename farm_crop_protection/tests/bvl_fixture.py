@@ -71,6 +71,35 @@ FIXTURE = {
         {"kode": "DAUCS", "kodeliste": 948, "kodetext": "Möhre", "sprache": "DE"}],
     ("kode", (("kode", "XWURZ"), ("sprache", "DE"))): [
         {"kode": "XWURZ", "kodeliste": 948, "kodetext": "Wurzelgemüse (Test)", "sprache": "DE"}],
+    # --- phase 2b: active substances, conditions of use, tank mixtures (fictitious)
+    ("wirkstoff_gehalt", (("kennr", "000001-00"),)): [
+        {"kennr": "000001-00", "wirknr": "0901", "wirkvar": "", "gehalt_rein": 250, "gehalt_einheit": "g/l"}],
+    ("wirkstoff", (("wirknr", "0901"),)): [
+        {"wirknr": "0901", "wirkstoffname": "Demostrobin", "wirkstoffname_en": "demostrobin",
+         "genehmigt": "J", "kategorie": "Fungizid"}],
+    ("auflagen", (("ebene", "000001-00"),)): [
+        {"ebene": "000001-00", "auflage": "NW605", "auflagenr": 101, "abstand": 10, "redu_abstand": "J",
+         "anwendbest": "J"},
+        {"ebene": "000001-00", "auflage": "SF245-02", "auflagenr": 102, "anwendbest": "J"}],
+    ("auflagen", (("ebene", "000001-00/00-001"),)): [
+        {"ebene": "000001-00/00-001", "auflage": "NT102", "auflagenr": 103, "anwendbest": "J"},
+        {"ebene": "000001-00/00-001", "auflage": "WH951", "auflagenr": 104, "kultur": "APUGD"}],
+    ("auflage_redu", (("auflagenr", "101"),)): [
+        {"auflagenr": 101, "kategorie": "50", "redu_abstand": "5"},
+        {"auflagenr": 101, "kategorie": "75", "redu_abstand": "5"},
+        {"auflagenr": 101, "kategorie": "90", "redu_abstand": "1"}],
+    ("awg_partner", (("awg_id", "000001-00/00-001"),)): [
+        {"awg_id": "000001-00/00-001", "partner_kennr": "000002-00", "mischung_art": "TM"}],
+    ("awg_partner_aufwand", (("awg_id", "000001-00/00-001"),)): [
+        {"awg_id": "000001-00/00-001", "partner_kennr": "000002-00", "m_aufwand": 0.15, "m_aufwand_einheit": "l/ha"}],
+    ("awg_partner", (("awg_id", "000001-00/00-002"),)): [
+        {"awg_id": "000001-00/00-002", "partner_kennr": "000003-00", "mischung_art": "VM"}],
+    ("kode", (("kode", "NW605"), ("sprache", "DE"))): [
+        {"kode": "NW605", "kodeliste": 3, "kodetext": "Abstand zu Oberflächengewässern (Test)", "sprache": "DE"}],
+    ("kode", (("kode", "TM"), ("sprache", "DE"))): [
+        {"kode": "TM", "kodeliste": 40, "kodetext": "Tankmischung möglich (Test)", "sprache": "DE"}],
+    ("kode", (("kode", "VM"), ("sprache", "DE"))): [
+        {"kode": "VM", "kodeliste": 40, "kodetext": "Tankmischung vorgeschrieben (Test)", "sprache": "DE"}],
 }
 
 

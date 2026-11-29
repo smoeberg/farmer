@@ -57,8 +57,19 @@ Afhængigheder: `stock_account`, `project_stock_account`, `hr_timesheet`, `maint
 - **Jordprøver** kan have laboratoriets originalrapport vedhæftet; efter godkendelse kan den ikke fjernes.
 - **Schlagpass** (*Stammdaten → Schlagpass*, eller fra marklisten): én side pr. mark og høstår med dyrkningsforløb, jordprøver, arbejder og høst. `farm_crop_protection` og `farm_nutrient` tilføjer deres optegnelser.
 - Dyrkningsforløb kan arkiveres (`active`); marker og bede kan arkiveres via deres lagerlokation.
+- Maskiner har nu felterne for timesats/ha-sats og pris på udstyrsformularen (de var ikke synlige før).
 
-## Tests (25)
+## Import af laboratorieresultater
+
+*Stammdaten → Bodenanalyse importieren*: laboratoriets CSV- eller Excel-fil (.xlsx) indlæses efter en **laboratorieprofil** (*Konfiguration → Laborprofile*): skilletegn, decimaltegn, tegnsæt, overskriftsrække, datoformat og hvilke kolonner der er prøvenr., marknr., bed, dato og dybde, samt for hver resultatkolonne analyt, enhed og evt. omregningsfaktor (fx Mg → MgO 1,6582, P → P2O5 2,2914). En eksempelprofil følger med og kan kopieres.
+
+- **Forhåndsvisning pr. række:** marken findes via marknummer eller navn (også når Excel har fjernet foranstillede nuller), bedet via nummer eller navn i marken. Fejl vises pr. række (ukendt mark/bed, ulæselig dato, tekst i talfelt).
+- Værdier under bestemmelsesgrænsen ("<1,0") importeres med grænseværdien og noteres på prøven.
+- Prøver, der allerede er importeret (samme prøvenr. og mark), springes over.
+- Prøverne oprettes som **kladder**; godkendelse sker manuelt som før. Laboratoriets originalfil vedhæftes alle importerede prøver.
+- *Leere Vorlage herunterladen* giver en tom CSV med profilens kolonner.
+
+## Tests (29)
 
 `test_flows.py`, prototype A: forbrugslokation og internt bed afvist, Maßnahme over 3 forløb med fordeling og afrunding, individuelle timer og flere maskiner, dosis/ha og tankblanding, returnering, høst og lot-sporbarhed, hierarki, perpetual valuation.
 

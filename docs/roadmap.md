@@ -16,13 +16,13 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | Økologisk drift: kun tilladte gødninger | ✅ (flag pr. produkt) | `farm_nutrient` |
 | Dækningsbidrag pr. forløb, afgrøde, mark og år | ✅ | `farm_bi` |
 | Delstatsregler (Landesdüngeverordnung) | 🟡 som eget regelsæt (data) | `farm_nutrient` |
-| Aktivstoffer, afstandskrav (Auflagen), tankblandingspartnere | ⬜ næste skridt i PS | BVL-endpoints `mittel_wirkstoff`, `auflagen`, `awg_partner` |
+| Aktivstoffer, pålæg med afstand til vand (abdriftsklasse), tankblandingspartnere | ✅ (live-API ikke afprøvet) | `farm_crop_protection` |
 | Import af marker fra Agrarantrag / Shape | ⬜ | foreslået: import af FLIK/Schlag-CSV og Shape → `farm.field` |
-| Import af laboratorieresultater | ⬜ | foreslået: CSV-skabelon pr. laboratorium |
+| Import af laboratorieresultater (CSV/Excel, profil pr. laboratorium) | ✅ | `farm_core` |
 | Kort/GIS (polygoner, georefererede prøver) | ⬜ | kræver geo-felt (fx `base_geoengine` fra OCA) |
 | Offline mobil | ⬜ | afklar behov; Odoo-appen kræver net |
 | Nmin-simulering, Stoffstrom-/Humusbilanz | ⬜ | Stoffstrombilanz er afskaffet (2025); humusbilanz efter behov |
 | Applikationskort, ISOBUS/ISOXML | ⬜ | særskilt Precision Farming-spor |
 | Pacht, lønarbejde, græsning | – | uden for scope for en grøntsagsgartner (Pacht kan ligge i Odoo-regnskab) |
 
-Foreslået rækkefølge: (1) testinstans hos kunden med live BVL-synk og kundens marker importeret fra Plantivo-CSV, (2) aktivstoffer og afstandskrav i PS, (3) import af marker/laboratoriedata, (4) kort, (5) precision farming efter behov.
+Foreslået rækkefølge: (1) testinstans hos kunden med live BVL-synk og kundens marker importeret fra Plantivo-CSV, (2) import af marker fra Plantivo/Agrarantrag, (3) kort, (4) precision farming efter behov.

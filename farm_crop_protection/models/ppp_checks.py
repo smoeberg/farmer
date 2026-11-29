@@ -69,6 +69,20 @@ class FarmMeasureInput(models.Model):
     ppp_target = fields.Char("Target / reason", help="Harmful organism or purpose (Schadorganismus)")
 
 
+    def _ppp_dose_in(self, bvl_unit):
+        """Dose per ha of this input expressed in the BVL unit (e.g. 'l/ha', 'l/m2');
+        None if the unit is unknown or not convertible."""
+        self.ensure_one()
+        spec = BVL_DOSE_UNITS.get((bvl_unit or "").strip().lower().replace(" ", ""))
+        if not spec:
+            return None
+        bvl_uom = self.env.ref(spec[0])
+        product_uom = self.product_id.uom_id
+        if _uom_root(bvl_uom) != _uom_root(product_uom):
+            return None
+        # spec[1] = hectare equivalent of one BVL unit (1 l/m2 = 10 000 l/ha)
+        return product_uom._compute_quantity(self.dose_per_ha, bvl_uom, round=False) / spec[1]
+
 class FarmMeasure(models.Model):
     _inherit = "farm.measure"
 
@@ -218,15 +232,10 @@ class FarmMeasure(models.Model):
         checked, unknown = [], []
         for use in uses:
             amount, unit = use.max_dose()
-            spec = BVL_DOSE_UNITS.get((unit or "").strip().lower().replace(" ", ""))
-            if not amount or not spec:
+            dose_in_bvl = item._ppp_dose_in(unit) if amount else None
+            if dose_in_bvl is None:
                 unknown.append(use)
                 continue
-            bvl_uom = self.env.ref(spec[0])
-            if _uom_root(bvl_uom) != _uom_root(product_uom):
-                unknown.append(use)
-                continue
-            dose_in_bvl = product_uom._compute_quantity(item.dose_per_ha, bvl_uom, round=False) * spec[1]
             checked.append((use, amount, unit, dose_in_bvl))
         fitting = [c for c in checked if c[3] <= c[1] + 1e-9]
         if fitting:

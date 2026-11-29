@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Example profile; copy it and adjust the headings to the laboratory's export. -->
+        <record id="lab_profile_example" model="farm.soil.lab.profile">
+            <field name="name">Beispiel Labor (CSV)</field>
+            <field name="delimiter">;</field>
+            <field name="decimal">,</field>
+            <field name="col_sample">Probe-Nr.</field>
+            <field name="col_field">Schlag-Nr.</field>
+            <field name="col_bed">Beet</field>
+            <field name="col_date">Probenahme</field>
+            <field name="col_depth">Tiefe (cm)</field>
+        </record>
+        <record id="lab_profile_example_ph" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">1</field>
+            <field name="column">pH</field><field name="analyte">ph</field><field name="unit">none</field>
+            <field name="method">VDLUFA A 5.1.1 (CaCl2)</field>
+        </record>
+        <record id="lab_profile_example_p" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">2</field>
+            <field name="column">P2O5 (CAL) mg/100g</field><field name="analyte">p2o5</field><field name="unit">mg_100g</field>
+            <field name="lab_label">P2O5 (CAL)</field><field name="method">VDLUFA A 6.2.1.1</field>
+        </record>
+        <record id="lab_profile_example_k" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">3</field>
+            <field name="column">K2O (CAL) mg/100g</field><field name="analyte">k2o</field><field name="unit">mg_100g</field>
+            <field name="lab_label">K2O (CAL)</field><field name="method">VDLUFA A 6.2.1.1</field>
+        </record>
+        <record id="lab_profile_example_mg" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">4</field>
+            <field name="column">Mg mg/100g</field><field name="analyte">mgo</field><field name="unit">mg_100g</field>
+            <field name="factor">1.6582</field><field name="lab_label">MgO (aus Mg, CaCl2)</field>
+        </record>
+        <record id="lab_profile_example_humus" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">5</field>
+            <field name="column">Humus %</field><field name="analyte">humus</field><field name="unit">pct</field>
+        </record>
+        <record id="lab_profile_example_nmin" model="farm.soil.lab.profile.line">
+            <field name="profile_id" ref="lab_profile_example"/><field name="sequence">6</field>
+            <field name="column">Nmin kg N/ha</field><field name="analyte">nmin</field><field name="unit">kg_ha</field>
+        </record>
+    </data>
+</odoo>

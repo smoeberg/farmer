@@ -1,7 +1,7 @@
 {
     "name": "Farm Crop Protection",
     "author": "WM-group / Digi-consult",
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.2.0",
     "category": "Inventory/Agriculture",
     "summary": "Plant protection on farm_core: BVL approval data, checks on every "
                "application, pre-harvest intervals, records and export (EU 2023/564)",

@@ -36,6 +36,28 @@
                             <field name="last_sync"/>
                         </group>
                     </group>
+                    <group string="Active substances">
+                        <field name="substance_ids" readonly="1" nolabel="1" colspan="2">
+                            <list>
+                                <field name="substance_id"/>
+                                <field name="variant" optional="hide"/>
+                                <field name="content"/>
+                                <field name="unit"/>
+                            </list>
+                        </field>
+                    </group>
+                    <group string="Conditions of use (product)">
+                        <field name="condition_ids" readonly="1" nolabel="1" colspan="2">
+                            <list>
+                                <field name="code"/>
+                                <field name="text"/>
+                                <field name="kind"/>
+                                <field name="distance_m"/>
+                                <field name="crop_code" optional="show"/>
+                                <field name="is_regulation" optional="show"/>
+                            </list>
+                        </field>
+                    </group>
                     <field name="use_ids" readonly="1">
                         <list>
                             <field name="awg_id"/>
@@ -97,6 +119,34 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="Conditions of use">
+                            <field name="condition_ids" readonly="1">
+                                <list>
+                                    <field name="code"/>
+                                    <field name="text"/>
+                                    <field name="kind"/>
+                                    <field name="distance_m"/>
+                                    <field name="reducible" optional="show"/>
+                                    <field name="crop_code" optional="show"/>
+                                    <field name="technique" optional="hide"/>
+                                    <field name="further_condition" optional="hide"/>
+                                    <field name="is_regulation" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tank mix partners">
+                            <field name="partner_ids" readonly="1">
+                                <list>
+                                    <field name="partner_kennr"/>
+                                    <field name="mix_type"/>
+                                    <field name="mix_text"/>
+                                    <field name="required"/>
+                                    <field name="max_amount"/>
+                                    <field name="unit"/>
+                                    <field name="condition" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
                         <page string="Pre-harvest intervals">
                             <field name="wait_ids">
                                 <list>
@@ -128,6 +178,7 @@
                 <field name="crop_eppo" optional="show"/>
                 <field name="product_name"/>
                 <field name="kennr"/>
+                <field name="active_substances" optional="show"/>
                 <field name="dose_per_ha"/>
                 <field name="uom_id"/>
                 <field name="area_ha" sum="Total"/>
@@ -136,6 +187,8 @@
                 <field name="bbch_stage" optional="hide"/>
                 <field name="waiting_days"/>
                 <field name="harvest_allowed_from"/>
+                <field name="water_distance_m" optional="hide"/>
+                <field name="drift_class" optional="hide"/>
                 <field name="state" widget="badge"/>
             </list>
         </field>
@@ -191,6 +244,9 @@
                             <field name="use_id" optional="show"/>
                         </list>
                     </field>
+                    <group>
+                        <field name="ppp_water_distance_m" readonly="state != 'draft'"/>
+                    </group>
                     <group invisible="not ppp_blocking and not ppp_override_reason">
                         <field name="ppp_override_reason" readonly="state != 'draft'"
                                groups="stock.group_stock_manager"/>
@@ -296,4 +352,27 @@
               action="action_farm_ppp_export" sequence="20"/>
     <menuitem id="menu_farm_ppp_products" name="BVL products" parent="menu_farm_ppp"
               action="action_farm_ppp_products" sequence="30"/>
+
+    <record id="view_farm_bed_form_ppp" model="ir.ui.view">
+        <field name="name">farm.bed.form.ppp</field>
+        <field name="model">farm.bed</field>
+        <field name="inherit_id" ref="farm_core.view_farm_bed_form"/>
+        <field name="arch" type="xml">
+            <field name="production_system" position="after">
+                <field name="farm_water_adjacent"/>
+                <field name="farm_water_distance_m" invisible="not farm_water_adjacent"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_form_ppp" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.ppp</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="farm_core.hr_equipment_view_form_farm"/>
+        <field name="arch" type="xml">
+            <field name="farm_cost_rate" position="after">
+                <field name="farm_drift_class"/>
+            </field>
+        </field>
+    </record>
 </odoo>

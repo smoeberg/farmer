@@ -257,4 +257,16 @@
               action="action_farm_crop_profiles" sequence="10"/>
     <menuitem id="menu_farm_soil_types" name="Soil types" parent="menu_farm_config"
               action="action_farm_soil_types" sequence="20"/>
+
+    <record id="hr_equipment_view_form_farm" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.farm</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <field name="category_id" position="after">
+                <field name="farm_rate_basis"/>
+                <field name="farm_cost_rate"/>
+            </field>
+        </field>
+    </record>
 </odoo>

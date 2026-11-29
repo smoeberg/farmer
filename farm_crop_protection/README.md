@@ -59,5 +59,16 @@ Blokerende kontroller kan kun tilsidesættes af en **lagerchef** (`stock.group_s
 - Anvendelser, som BVL trækker tilbage, arkiveres i stedet for at blive slettet.
 - Kontrolrækker er skrivebeskyttede for brugere; optegnelser kan ikke ændres eller slettes af brugere.
 
+## Del 2: aktivstoffer, pålæg og tankblanding (nov. 2026)
+
+- **Aktivstoffer** (`wirkstoff`, `wirkstoff_gehalt`): vises på BVL-midlet, gemmes på hver optegnelse og kommer med i eksporten ("Wirkstoffe").
+- **Pålæg og anvendelsesbestemmelser** (`auflagen`, både på middel og pr. anvendelse; kulturspecifikke kun for den kultur): koder og tekster vises.
+  - **Afstand til overfladevand (NW-koder):** bedet registreres med *grænser op til vand* og den afstand, der normalt holdes. Udstyret får en **abdriftsklasse** (50/75/90/95/99 %); den reducerede afstand hentes fra `auflage_redu`. For kort afstand blokerer, ukendt afstand advarer, og en ekstra afstand på den enkelte Maßnahme (fx usprøjtet stribe) kan angives. Afstand og abdriftsklasse gemmes på optegnelsen og eksporteres.
+  - **Saumstrukturer (NT-koder)** og øvrige pålæg vises som påmindelse.
+- **Tankblanding** (`awg_partner`, `awg_partner_aufwand`): godkendt blanding vises; partnerens maksimale dosis i blandingen kontrolleres (advarsel); en påkrævet partner, der mangler, giver en advarsel; ikke-listede blandinger får en henvisning til etiketten.
+- **Rettet:** dosis i BVL-enheden l/m² blev ganget i stedet for divideret (1 l/m² = 10.000 l/ha).
+
+Klassifikationen af pålæg (NW/NT) og af blandingstyper ("vorgeschrieben" i kodeteksten) bygger på BVL's koder og skal bekræftes ved første live-synk.
+
 ## Ikke med (endnu)
-Anvendelsesbestemmelser og pålæg (`auflagen`), afstandskrav til vandløb, tankblandingspartnere (`awg_partner`), aktivstoffer pr. middel.
+Hældnings-/ranker-pålæg, der kræver geodata; GHS-faremærkning; automatisk kontrol af Saum-afstande.

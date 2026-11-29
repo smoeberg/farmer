@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_farm_soil_lab_profile_list" model="ir.ui.view">
+        <field name="name">farm.soil.lab.profile.list</field>
+        <field name="model">farm.soil.lab.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="laboratory_id"/>
+                <field name="delimiter"/>
+                <field name="decimal"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_farm_soil_lab_profile_form" model="ir.ui.view">
+        <field name="name">farm.soil.lab.profile.form</field>
+        <field name="model">farm.soil.lab.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="File">
+                            <field name="laboratory_id"/>
+                            <field name="delimiter"/>
+                            <field name="decimal"/>
+                            <field name="encoding"/>
+                            <field name="header_row"/>
+                            <field name="date_format"/>
+                        </group>
+                        <group string="Columns">
+                            <field name="col_sample"/>
+                            <field name="col_field"/>
+                            <field name="col_bed"/>
+                            <field name="col_date"/>
+                            <field name="col_depth"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="column"/>
+                            <field name="analyte"/>
+                            <field name="unit"/>
+                            <field name="factor"/>
+                            <field name="lab_label"/>
+                            <field name="method" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_farm_soil_import_form" model="ir.ui.view">
+        <field name="name">farm.soil.import.form</field>
+        <field name="model">farm.soil.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <group>
+                    <field name="profile_id" readonly="state != 'upload'"/>
+                    <field name="file" filename="filename" readonly="state == 'done'"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <div invisible="state == 'upload'">
+                    <p>
+                        <strong><field name="ok_count" class="oe_inline"/></strong> rows ready,
+                        <strong><field name="error_count" class="oe_inline"/></strong> with errors
+                        (rows with errors and samples already imported are skipped).
+                    </p>
+                    <field name="line_ids" readonly="1">
+                        <list decoration-danger="status == 'error'" decoration-muted="status in ('exists', 'imported')"
+                              decoration-success="status == 'ok'">
+                            <field name="row_number"/>
+                            <field name="status" widget="badge"/>
+                            <field name="sample_name"/>
+                            <field name="field_id"/>
+                            <field name="bed_id"/>
+                            <field name="sample_date"/>
+                            <field name="depth_cm" optional="show"/>
+                            <field name="values_text"/>
+                            <field name="below_text" optional="show"/>
+                            <field name="message"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_preview" type="object" string="Check file" class="btn-primary"
+                            invisible="state != 'upload'"/>
+                    <button name="action_preview" type="object" string="Check again" invisible="state != 'preview'"/>
+                    <button name="action_import" type="object" string="Import as draft samples" class="btn-primary"
+                            invisible="state != 'preview' or not ok_count"/>
+                    <button name="action_template" type="object" string="Download empty template"
+                            invisible="state != 'upload' or not profile_id"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_farm_soil_import" model="ir.actions.act_window">
+        <field name="name">Import soil analysis</field>
+        <field name="res_model">farm.soil.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="action_farm_soil_lab_profiles" model="ir.actions.act_window">
+        <field name="name">Laboratory profiles</field>
+        <field name="res_model">farm.soil.lab.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_farm_soil_import" name="Import soil analysis" parent="farm_core.menu_farm_master"
+              action="action_farm_soil_import" sequence="41"/>
+    <menuitem id="menu_farm_soil_lab_profiles" name="Laboratory profiles" parent="farm_core.menu_farm_config"
+              action="action_farm_soil_lab_profiles" sequence="35"/>
+</odoo>
