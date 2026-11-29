@@ -22,6 +22,12 @@ Middel 006867-63 (Pilzfrei Saprol Zierpflanzen AF): 6 anvendelser, aktivstoffer 
 | `kode` | flere lister pr. kode, felt `sperre` | gemmes med liste og spærring |
 | `awg_kultur?kultur=…` | filteret ignoreres | bruges kun med `awg_id` |
 
+## Efter rettelserne (synk gennem modulet i CI, 29.11.2026)
+
+- Aktivstoffer: "Tebuconazol 0.125 g/l; Trifloxystrobin 0.125 g/l".
+- Anvendelse 006867-63/01-001: område `UG` = Gewächshaus → genkendt som beskyttet dyrkning; maks. dosis 100 `CQ` = ml/m²; en dosis på 100 l/ha omregnes korrekt til 10 ml/m²; interval 10 `D` (dage); maks. 3 anvendelser pr. vegetation.
+- Live-API'et leverer dublerede rækker i `kultur_gruppe`, og cron-synken kan køre samtidig med en manuel synk – begge dele tåles nu.
+
 ## Stadig ikke afprøvet live
 
 - `awg_partner` / `mischung_art`: det testede middel havde ingen tankblandingspartnere; teksten i kodeliste 82 ("vorgeschrieben" o.l.) er ikke set.
