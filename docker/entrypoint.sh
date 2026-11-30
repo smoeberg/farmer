@@ -11,6 +11,9 @@ export PGPASSWORD="$DB_PASSWORD"
 DB_ARGS=(--db_host="$DB_HOST" --db_port="$DB_PORT" --db_user="$DB_USER" --db_password="$DB_PASSWORD")
 ODOO=(python /opt/odoo/odoo-bin -c /etc/odoo/odoo.conf "${DB_ARGS[@]}")
 
+if [ "${ODOO_PROXY_MODE:-0}" = "1" ]; then
+    ODOO+=(--proxy-mode)
+fi
 if [ -n "${ODOO_MASTER_PASSWORD:-}" ]; then
     ODOO+=(--admin_passwd="$ODOO_MASTER_PASSWORD")
 fi

@@ -1,7 +1,7 @@
 {
     "name": "Farm Core",
     "author": "WM-group / Digi-consult",
-    "version": "20.0.1.4.0",
+    "version": "20.0.1.4.1",
     "category": "Inventory/Agriculture",
     "summary": "Vegetable production on standard Odoo: fields and beds as stock locations, "
                "crop cycles with analytic costs, field measures, harvest lots, soil samples, "
@@ -27,4 +27,8 @@
     ],
     "installable": True,
     "application": True,
+    "assets": {
+        # before everything else, so the fallback exists when Odoo's modules read it
+        "web.assets_backend": [("prepend", "farm_core/static/src/js/clipboard_fallback.js")],
+    },
 }

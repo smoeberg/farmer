@@ -6,7 +6,7 @@ Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 
 | Mappe | Modul | Indhold |
 |---|---|---|
-| `farm_core/` | Farm Core (20.0.1.4.0) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport og import af laboratoriefiler (CSV/Excel), import af marker fra Agrarantrag (CSV/Excel, shapefile, GeoJSON), afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
+| `farm_core/` | Farm Core (20.0.1.4.1) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport og import af laboratoriefiler (CSV/Excel), import af marker fra Agrarantrag (CSV/Excel, shapefile, GeoJSON), afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
 | `farm_crop_protection/` | Farm Crop Protection (20.0.1.2.0) | BVL PSM-DB-synk med aktivstoffer, pålæg og tankblandingspartnere; kontrol af godkendelse, anvendelsesområde, dosis, antal, interval, Sachkunde, afstand til vand (med abdriftsklasse) og tankblanding før bogføring; karenstid der blokerer høst; optegnelser efter EU 2023/564, CSV/JSON-eksport |
 | `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.2.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170/510 kg inkl. kompost, BioAbfV-tørstof, Nmin-kilde, 14-dages registrering, økologisk drift og Anbauverband), § 10-optegnelser, Anlage 5-årsopgørelse |
 | `farm_bi/` | Farm BI (20.0.1.0.0) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
@@ -26,6 +26,14 @@ docker compose up -d        # første start opretter databasen (et par minutter)
 ```
 
 Åbn http://localhost:8069 og log ind med **admin / admin** (skift adgangskoden). Databasen `farm` oprettes automatisk med Odoo 20.0 Community, tysk kontoplan (`l10n_de`), tysk sprog, alle fire moduler og demogården. `FARM_DEMO: "0"` i `docker-compose.yml` giver en tom database. Data ligger i Docker-volumes (`docker compose down -v` sletter dem). Imaget bygges fra `docker/Dockerfile` og afprøves i CI ved hvert push (start, login, moduler og demodata).
+
+**På en server, der kan nås fra internettet:** brug HTTPS, og skift `admin`-adgangskoden med det samme. Med et domæne, der peger på serveren, og port 80/443 åbne:
+
+```bash
+FARM_DOMAIN=farm.example.de docker compose -f docker-compose.yml -f docker-compose.https.yml up -d
+```
+
+Caddy henter selv et Let's Encrypt-certifikat, og Odoo kører bag den med `proxy_mode`. Over ren HTTP på en IP-adresse kører browseren i en *usikker kontekst* uden udklipsholder-API. Odoo 20's guidede ture fejler så ("Cannot destructure property 'TourInteractive'"). `farm_core` har en lille fallback, så klienten også virker der, og CI afprøver det, men HTTPS er den rigtige løsning.
 
 ## Tests
 

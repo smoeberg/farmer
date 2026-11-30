@@ -1,0 +1,24 @@
+# HTTPS in front of Odoo with automatic Let's Encrypt certificates (Caddy).
+#   FARM_DOMAIN=farm.example.de docker compose -f docker-compose.yml -f docker-compose.https.yml up -d
+# The domain must point to this server, and ports 80 and 443 must be open.
+# Odoo is then only reachable through Caddy (port 8069 is no longer published).
+services:
+  odoo:
+    ports: !reset []
+    environment:
+      ODOO_PROXY_MODE: "1"
+
+  caddy:
+    image: caddy:2
+    depends_on:
+      - odoo
+    command: caddy reverse-proxy --from "${FARM_DOMAIN:?set FARM_DOMAIN}" --to odoo:8069
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    restart: unless-stopped
+
+volumes:
+  caddy-data:

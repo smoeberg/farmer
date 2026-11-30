@@ -83,6 +83,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Validate the HTTPS override
+        run: FARM_DOMAIN=farm.example.org docker compose -f docker-compose.yml -f docker-compose.https.yml config -q
       - name: Build and start
         run: docker compose up -d --build
       - name: Wait for Odoo (database setup incl. demo farm)
@@ -103,6 +105,10 @@ jobs:
             -d '{"jsonrpc":"2.0","params":{"db":"farm","login":"admin","password":"admin"}}' \
             http://localhost:8069/web/session/authenticate | grep -q '"uid": *[0-9]'
           if docker compose logs odoo | grep -E " (ERROR|CRITICAL) "; then exit 1; fi
+      - name: Web client over plain HTTP (insecure context)
+        run: |
+          pip install --quiet websocket-client
+          python .github/scripts/insecure_context_check.py "http://$(hostname -I | awk '{print $1}'):8069"
       - name: Live BVL API (informational)
         continue-on-error: true
         run: |
