@@ -1,7 +1,9 @@
 {
     "name": "Farm Nutrient (DüV)",
-    "author": "WM-group / Digi-consult",
-    "version": "20.0.1.2.0",
+    "author": "Eira-Systems",
+    "website": "https://eira-systems.eu",
+    "maintainer": "Eira-Systems",
+    "version": "20.0.1.2.1",
     "category": "Inventory/Agriculture",
     "summary": "Fertilizer requirement (Düngebedarfsermittlung), checks on every fertilizer "
                "application, § 10 records and the Anlage 5 annual summary (German DüV)",

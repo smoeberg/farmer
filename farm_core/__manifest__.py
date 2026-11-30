@@ -1,7 +1,9 @@
 {
     "name": "Farm Core",
-    "author": "WM-group / Digi-consult",
-    "version": "20.0.1.4.1",
+    "author": "Eira-Systems",
+    "website": "https://eira-systems.eu",
+    "maintainer": "Eira-Systems",
+    "version": "20.0.1.4.2",
     "category": "Inventory/Agriculture",
     "summary": "Vegetable production on standard Odoo: fields and beds as stock locations, "
                "crop cycles with analytic costs, field measures, harvest lots, soil samples, "

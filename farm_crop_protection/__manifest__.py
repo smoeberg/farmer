@@ -1,7 +1,9 @@
 {
     "name": "Farm Crop Protection",
-    "author": "WM-group / Digi-consult",
-    "version": "20.0.1.2.0",
+    "author": "Eira-Systems",
+    "website": "https://eira-systems.eu",
+    "maintainer": "Eira-Systems",
+    "version": "20.0.1.2.1",
     "category": "Inventory/Agriculture",
     "summary": "Plant protection on farm_core: BVL approval data, checks on every "
                "application, pre-harvest intervals, records and export (EU 2023/564)",

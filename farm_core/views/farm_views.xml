@@ -399,7 +399,8 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_farm_root" name="Farm" sequence="70" groups="stock.group_stock_user"/>
+    <menuitem id="menu_farm_root" name="Farm" sequence="70" groups="stock.group_stock_user"
+              web_icon="farm_core,static/description/icon.png"/>
     <menuitem id="menu_farm_ops" name="Operations" parent="menu_farm_root" sequence="10"/>
     <menuitem id="menu_farm_measures" name="Measures" parent="menu_farm_ops" action="action_farm_measures" sequence="10"/>
     <menuitem id="menu_farm_harvests" name="Harvests" parent="menu_farm_ops" action="action_farm_harvests" sequence="20"/>

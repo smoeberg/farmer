@@ -1,7 +1,9 @@
 {
     "name": "Farm Demo Data",
-    "author": "WM-group / Digi-consult",
-    "version": "20.0.1.0.0",
+    "author": "Eira-Systems",
+    "website": "https://eira-systems.eu",
+    "maintainer": "Eira-Systems",
+    "version": "20.0.1.0.1",
     "category": "Inventory/Agriculture",
     "summary": "Example vegetable farm for trying the farm modules: fields, beds, crops, "
                "a booked 2026 season with fertilizer requirements, work, harvests and sales, "

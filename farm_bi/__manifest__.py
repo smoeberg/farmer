@@ -1,7 +1,9 @@
 {
     "name": "Farm BI",
-    "author": "WM-group / Digi-consult",
-    "version": "20.0.1.0.0",
+    "author": "Eira-Systems",
+    "website": "https://eira-systems.eu",
+    "maintainer": "Eira-Systems",
+    "version": "20.0.1.0.1",
     "category": "Inventory/Agriculture",
     "summary": "Contribution margin per crop cycle, crop, field and season: costs, labour, "
                "harvest and sales traced through harvest lots. Pivot/graph in Odoo and "

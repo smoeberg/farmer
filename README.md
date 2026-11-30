@@ -1,16 +1,18 @@
 # Farmer – markstyring til grøntsagsproduktion i Odoo 20
 
+Udviklet af **Eira-Systems** – [eira-systems.eu](https://eira-systems.eu). Licens LGPL-3.
+
 Native Odoo-moduler til en tysk grøntsagsbedrift. Odoo ejer lager, timer, opgaver og økonomi. Modulerne ejer mark-, bed- og afgrødedata og knytter dem til Odoos standardposter.
 
 Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 
 | Mappe | Modul | Indhold |
 |---|---|---|
-| `farm_core/` | Farm Core (20.0.1.4.1) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport og import af laboratoriefiler (CSV/Excel), import af marker fra Agrarantrag (CSV/Excel, shapefile, GeoJSON), afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
-| `farm_crop_protection/` | Farm Crop Protection (20.0.1.2.0) | BVL PSM-DB-synk med aktivstoffer, pålæg og tankblandingspartnere; kontrol af godkendelse, anvendelsesområde, dosis, antal, interval, Sachkunde, afstand til vand (med abdriftsklasse) og tankblanding før bogføring; karenstid der blokerer høst; optegnelser efter EU 2023/564, CSV/JSON-eksport |
-| `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.2.0) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170/510 kg inkl. kompost, BioAbfV-tørstof, Nmin-kilde, 14-dages registrering, økologisk drift og Anbauverband), § 10-optegnelser, Anlage 5-årsopgørelse |
-| `farm_bi/` | Farm BI (20.0.1.0.0) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
-| `farm_demo/` | Farm Demo Data (20.0.1.0.0) | Eksempelgård til test og fremvisning: 3 marker, 9 bede, jordprøver, sæson 2026 bogført (gødningsbehov, arbejder, høst, salg, Anlage 5) og sæson 2027 planlagt. **Ikke til produktion** |
+| `farm_core/` | Farm Core (20.0.1.4.2) | Marker og bede som lagerlokationer, dyrkningsforløb med analytisk konto, Sätze, Maßnahmen med lagertræk, timer og maskinomkostninger fordelt på areal, høst med obligatorisk lot-sporing og delhøst, jordprøver med laboratorierapport og import af laboratoriefiler (CSV/Excel), import af marker fra Agrarantrag (CSV/Excel, shapefile, GeoJSON), afgrødeprofiler med opgaveskabeloner, hurtigregistrering, Schlagpass |
+| `farm_crop_protection/` | Farm Crop Protection (20.0.1.2.1) | BVL PSM-DB-synk med aktivstoffer, pålæg og tankblandingspartnere; kontrol af godkendelse, anvendelsesområde, dosis, antal, interval, Sachkunde, afstand til vand (med abdriftsklasse) og tankblanding før bogføring; karenstid der blokerer høst; optegnelser efter EU 2023/564, CSV/JSON-eksport |
+| `farm_nutrient/` | Farm Nutrient – DüV (20.0.1.2.1) | Versionerede DüV-regelsæt med Anlage 4 Tabelle 4 (78 grøntsager), Düngebedarfsermittlung pr. Satz, kontrol før hver gødskning (behov, væsentlige mængder, Sperrfristen, Nitratgebiete, 170/510 kg inkl. kompost, BioAbfV-tørstof, Nmin-kilde, 14-dages registrering, økologisk drift og Anbauverband), § 10-optegnelser, Anlage 5-årsopgørelse |
+| `farm_bi/` | Farm BI (20.0.1.0.1) | Dækningsbidrag pr. dyrkningsforløb, afgrøde × år og mark × år; omkostninger og salg sporet via høst-lots; pivot/graf i Odoo og PostgreSQL-views til ekstern BI |
+| `farm_demo/` | Farm Demo Data (20.0.1.0.1) | Eksempelgård til test og fremvisning: 3 marker, 9 bede, jordprøver, sæson 2026 bogført (gødningsbehov, arbejder, høst, salg, Anlage 5) og sæson 2027 planlagt. **Ikke til produktion** |
 | `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Uden for addons-stien |
 | `docs/` | — | Specifikationer, review-svar og roadmap |
 
@@ -26,6 +28,8 @@ docker compose up -d        # første start opretter databasen (et par minutter)
 ```
 
 Åbn http://localhost:8069 og log ind med **admin / admin** (skift adgangskoden). Databasen `farm` oprettes automatisk med Odoo 20.0 Community, tysk kontoplan (`l10n_de`), tysk sprog, alle fire moduler og demogården. `FARM_DEMO: "0"` i `docker-compose.yml` giver en tom database. Data ligger i Docker-volumes (`docker compose down -v` sletter dem). Imaget bygges fra `docker/Dockerfile` og afprøves i CI ved hvert push (start, login, moduler og demodata).
+
+**Eksisterende Odoo på det officielle `odoo`-image** (addons-mappe mountet som `/mnt/extra-addons`): klon repoet ved siden af og kør `scripts/update-odoo-docker.sh`. Det henter nyeste version, kopierer modulerne, installerer eller opdaterer dem og genstarter Odoo. Standard er `/root/odoo-docker/odoo-addons`, containeren `odoo-web`/`odoo-db` og databasen `farmer-test`; alt kan sættes med miljøvariabler (`ADDONS`, `CONTAINER`, `DB_CONTAINER`, `DB`).
 
 **På en server, der kan nås fra internettet:** brug HTTPS, og skift `admin`-adgangskoden med det samme. Med et domæne, der peger på serveren, og port 80/443 åbne:
 
