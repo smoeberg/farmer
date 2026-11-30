@@ -69,11 +69,25 @@ Afhængigheder: `stock_account`, `project_stock_account`, `hr_timesheet`, `maint
 - Prøverne oprettes som **kladder**; godkendelse sker manuelt som før. Laboratoriets originalfil vedhæftes alle importerede prøver.
 - *Leere Vorlage herunterladen* giver en tom CSV med profilens kolonner.
 
-## Tests (29)
+## Import af marker fra Agrarantrag
+
+*Stammdaten → Schläge importieren (Agrarantrag)* (også i *Aktion* på marklisten; kun lageransvarlige). Filen eksporteres fra delstatens portal til Agrarantrag:
+
+- **Flächenverzeichnis** som CSV eller Excel. Tegnsæt (UTF-8/Windows-1252), skilletegn og en evt. titellinje over overskrifterne genkendes selv.
+- **Shapefile** som ZIP (.shp, .dbf, .prj, evt. .cpg), en bar .dbf eller **GeoJSON**. Polygoner, også med huller, læses uden ekstra Python-pakker; arealet beregnes af omridset (i lon/lat kun omtrentligt).
+- **Kolonner** genkendes på de gængse tyske overskrifter (Schlag-Nr., Teilschlag, Schlagbezeichnung, FLIK/Feldblock, Fläche ha/a/m², NC/Nutzungscode, Nutzung/Kultur) og kan rettes i forhåndsvisningen. Enheden for arealet læses af overskriften; uden enhed tolkes værdier over 500 som m².
+- **Et Schlag over flere Feldblöcke** (flere rækker med samme nummer) lægges sammen: areal summeres, FLIK listes.
+- **Matching:** marknummer (016 = 16), derefter navn. Eksisterende marker opdateres (areal kan slås fra, FLIK, NC, omrids), nye oprettes med ét bed over hele marken. Intet slettes; marker, der ikke er i filen, vises som liste.
+- **Forhåndsvisningen viser** nyt/opdatering/uændret pr. række med ændringerne, afvigelse mellem arealkolonne og omrids, FLIK i forkert format og bede, der bliver større end marken.
+- **Omridset** gemmes som GeoJSON i filens koordinatsystem (fx ETRS89/UTM 32N) til et senere kortmodul.
+
+## Tests (34)
 
 `test_flows.py`, prototype A: forbrugslokation og internt bed afvist, Maßnahme over 3 forløb med fordeling og afrunding, individuelle timer og flere maskiner, dosis/ha og tankblanding, returnering, høst og lot-sporbarhed, hierarki, perpetual valuation.
 
 `test_phase1.py`: jordprøve med enhedskontrol pr. linje, låsning, erstatning og bed-fallback; bodenart og anbausystem arves fra marken; profildatoer og forventet/høstet udbytte; overlap giver advarsel og ikke blokering; opgavegenerering (deadline, timer, idempotent); opgave → Maßnahme lukker opgaven og sætter plantedato; hurtigregistrering med samme posteringer (30,00 € gødning, 10,00 € løn, 11,11 € maskine); hurtigregistrering af høst lukker høstopgaven; validering af ufuldstændige registreringer.
+
+`test_field_import.py`: areal med hul, lon/lat-tilnærmelse, Flächenverzeichnis-CSV med titellinje og decimalkomma, sammenlægning af Feldblöcke, 16 → 016, uændret ved genimport, zippet shapefile med .prj/.cpg, GeoJSON i m², fejlrækker.
 
 ## Tysk oversættelse
 

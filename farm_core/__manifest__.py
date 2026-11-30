@@ -1,7 +1,7 @@
 {
     "name": "Farm Core",
     "author": "WM-group / Digi-consult",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Inventory/Agriculture",
     "summary": "Vegetable production on standard Odoo: fields and beds as stock locations, "
                "crop cycles with analytic costs, field measures, harvest lots, soil samples, "
@@ -22,6 +22,7 @@
         "report/field_passport_report.xml",
         "wizard/field_passport_views.xml",
         "wizard/soil_import_views.xml",
+        "wizard/field_import_views.xml",
         "data/soil_lab_profile_data.xml",
     ],
     "installable": True,

@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 22:09+0000\n"
-"PO-Revision-Date: 2026-11-29 22:09+0000\n"
+"POT-Creation-Date: 2026-11-30 06:11+0000\n"
+"PO-Revision-Date: 2026-11-30 06:11+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -12,6 +12,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid " (approximate, lon/lat)"
+msgstr " (ungefähr, Länge/Breite)"
 
 #. module: farm_core
 #: model:ir.model.fields,help:farm_core.field_farm_bed__cyclic_inventory_frequency
@@ -29,6 +35,12 @@ msgstr "%(c)s: pH hat keine Einheit; alle anderen Messgrößen brauchen eine."
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "%(f)s, %(d)s"
+msgstr "%(f)s, %(d)s"
+
+#. module: farm_core
+#. odoo-python
 #: code:addons/farm_core/models/farm_harvest.py:0
 msgid ""
 "%s is not tracked by lots. Harvests must be traceable to their crop cycle "
@@ -37,6 +49,12 @@ msgstr ""
 "%s wird nicht chargengenau verfolgt. Ernten müssen bis zum Anbau "
 "rückverfolgbar sein (VO (EG) 178/2002 Art. 18): aktivieren Sie die "
 "Chargenverfolgung am Kulturprodukt."
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "%s matched twice"
+msgstr "%s doppelt zugeordnet"
 
 #. module: farm_core
 #. odoo-python
@@ -76,6 +94,22 @@ msgstr ""
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid ""
+"A .shp file alone has no attributes. Upload the shapefile as ZIP (.shp, "
+".dbf, .shx, .prj)."
+msgstr ""
+"Eine .shp-Datei allein enthält keine Attribute. Laden Sie das Shapefile als "
+"ZIP hoch (.shp, .dbf, .shx, .prj)."
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field_import__create_bed
+msgid "A bed covering the whole field, so it can be used at once."
+msgstr ""
+"Ein Beet über den ganzen Schlag, damit er sofort verwendet werden kann."
+
+#. module: farm_core
+#. odoo-python
 #: code:addons/farm_core/models/farm_field.py:0
 msgid "A field is required to create a bed."
 msgstr "Zum Anlegen eines Beetes ist ein Schlag erforderlich."
@@ -91,6 +125,11 @@ msgstr "Eine Probe braucht vor der Freigabe mindestens ein Ergebnis."
 #: code:addons/farm_core/models/farm_field.py:0
 msgid "A warehouse is required to create a field."
 msgstr "Zum Anlegen eines Schlags ist ein Lager erforderlich."
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__action
+msgid "Action"
+msgstr "Aktion"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__message_needaction
@@ -217,6 +256,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__area_ha
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__area_ha
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__area_ha
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__area_ha
 #: model:ir.model.fields,field_description:farm_core.field_farm_quick_entry__area_ha
 msgid "Area (ha)"
 msgstr "Fläche (ha)"
@@ -227,9 +267,19 @@ msgid "Area Ha"
 msgstr "Fläche ha"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__area_unit
+msgid "Area Unit"
+msgstr "Flächeneinheit"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__area_warning
 msgid "Area Warning"
 msgstr "Flächenwarnung"
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_form_application
+msgid "Area aid application (Agrarantrag)"
+msgstr "Agrarantrag"
 
 #. module: farm_core
 #. odoo-python
@@ -238,9 +288,19 @@ msgid "Area cannot be negative."
 msgstr "Die Fläche darf nicht negativ sein."
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__area_from_outline
+msgid "Area from the outline"
+msgstr "Fläche aus dem Umriss"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__bed_area_ha
 msgid "Area of beds (ha)"
 msgstr "Fläche der Beete (ha)"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__geometry_area_ha
+msgid "Area of outline (ha)"
+msgstr "Fläche des Umrisses (ha)"
 
 #. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
@@ -349,17 +409,20 @@ msgid "Cannot allocate on zero area."
 msgstr "Auf eine Fläche von null kann nicht verteilt werden."
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid "Check again"
 msgstr "Erneut prüfen"
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid "Check file"
 msgstr "Datei prüfen"
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "Choose a file."
 msgstr "Wählen Sie eine Datei."
@@ -373,6 +436,7 @@ msgid "Clearing / crop end"
 msgstr "Räumen / Kulturende"
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid "Close"
 msgstr "Schließen"
@@ -381,6 +445,16 @@ msgstr "Schließen"
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_type__code
 msgid "Code"
 msgstr "Kürzel"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_flik
+msgid "Column FLIK"
+msgstr "Spalte FLIK"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_area
+msgid "Column area"
+msgstr "Spalte Fläche"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile__col_bed
@@ -393,6 +467,7 @@ msgid "Column depth"
 msgstr "Spalte Tiefe"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_number
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile__col_field
 msgid "Column field number"
 msgstr "Spalte Schlagnummer"
@@ -401,6 +476,16 @@ msgstr "Spalte Schlagnummer"
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile_line__column
 msgid "Column heading"
 msgstr "Spaltenüberschrift"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_name
+msgid "Column name"
+msgstr "Spalte Bezeichnung"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_part
+msgid "Column part field"
+msgstr "Spalte Teilschlag"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile__col_sample
@@ -413,9 +498,25 @@ msgid "Column sampling date"
 msgstr "Spalte Probenahmedatum"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_use_name
+msgid "Column use"
+msgstr "Spalte Nutzung"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__col_use_code
+msgid "Column use code"
+msgstr "Spalte Nutzungscode"
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_lab_profile_form
 msgid "Columns"
 msgstr "Spalten"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__headers
+msgid "Columns in the file"
+msgstr "Spalten in der Datei"
 
 #. module: farm_core
 #. odoo-python
@@ -425,6 +526,16 @@ msgid ""
 "Found: %(f)s"
 msgstr ""
 "In der Datei fehlen die Spalten: %(m)s.\n"
+"Gefunden: %(f)s"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid ""
+"Columns not in the file: %(c)s.\n"
+"Found: %(f)s"
+msgstr ""
+"Spalten nicht in der Datei: %(c)s.\n"
 "Gefunden: %(f)s"
 
 #. module: farm_core
@@ -484,6 +595,11 @@ msgid "Contains"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__geometry_crs
+msgid "Coordinate system"
+msgstr "Koordinatensystem"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure_equipment_line__cost
 msgid "Cost"
 msgstr "Kosten"
@@ -525,12 +641,34 @@ msgid "Costs to date"
 msgstr "Bisherige Kosten"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__count_create
+msgid "Count Create"
+msgstr "Anzahl neu"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__count_error
+msgid "Count Error"
+msgstr "Anzahl Fehler"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__count_update
+msgid "Count Update"
+msgstr "Anzahl aktualisieren"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__create_bed
+msgid "Create one bed per new field"
+msgstr "Je neuem Schlag ein Beet anlegen"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_batch__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__create_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__create_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__create_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__create_uid
@@ -556,6 +694,8 @@ msgstr "Erstellt von"
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__create_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__create_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__create_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__create_date
@@ -665,6 +805,11 @@ msgstr "Die Anbaufläche darf die Beetfläche nicht überschreiten."
 #: code:addons/farm_core/models/farm_crop_cycle.py:0
 msgid "Crop-cycle area must be greater than zero."
 msgstr "Die Anbaufläche muss größer als null sein."
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__crs
+msgid "Crs"
+msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_crop_task_template__activity_type__cultivation
@@ -808,6 +953,8 @@ msgstr "Bezeichnung"
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__display_name
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__display_name
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__display_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__display_name
@@ -837,6 +984,7 @@ msgstr "Anzeigename"
 
 #. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_crop_cycle__state__done
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__state__done
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_harvest__state__done
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_import__state__done
 msgid "Done"
@@ -925,6 +1073,7 @@ msgid "Equipment Count"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import_line__action__error
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_import_line__status__error
 msgid "Error"
 msgstr "Fehler"
@@ -936,9 +1085,15 @@ msgstr ""
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "Excel files need the Python package openpyxl."
 msgstr "Excel-Dateien benötigen das Python-Paket openpyxl."
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__field_id
+msgid "Existing field"
+msgstr "Vorhandener Schlag"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__expected_yield
@@ -958,6 +1113,20 @@ msgid ""
 "this location"
 msgstr ""
 "Aufwandskonto für Produkte, die aus dem Lager an diesen Ort gebucht werden"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__flik
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__flik
+msgid "FLIK"
+msgstr "FLIK"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "FLIK %s does not look like DExx + 12 characters"
+msgstr "FLIK %s entspricht nicht DExx + 12 Zeichen"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile_line__factor
@@ -1027,6 +1196,11 @@ msgid "Farm field (Schlag)"
 msgstr "Schlag"
 
 #. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field__flik
+msgid "Feldblock identifier(s) from the area aid application."
+msgstr "Feldblockidentifikator(en) aus dem Agrarantrag."
+
+#. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_crop_task_template__activity_type__fertilize
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_measure__measure_type__fertilize
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_quick_entry__entry_type__fertilize
@@ -1067,6 +1241,7 @@ msgstr "Maßnahme (ein Arbeitsgang, ggf. über mehrere Anbauten)"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__field_number
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__field_number
 msgid "Field no."
 msgstr "Schlag-Nr."
 
@@ -1096,21 +1271,45 @@ msgstr "Feldarbeit"
 
 #. module: farm_core
 #: model:ir.actions.act_window,name:farm_core.action_farm_fields
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__line_ids
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__field_ids
 #: model:ir.ui.menu,name:farm_core.menu_farm_fields
 msgid "Fields"
 msgstr "Schläge"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__missing_text
+msgid "Fields not in the file"
+msgstr "Schläge nicht in der Datei"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__file
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import__file
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_lab_profile_form
 msgid "File"
 msgstr "Datei"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__file_kind
+msgid "File type"
+msgstr "Dateityp"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__filename
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import__filename
 msgid "Filename"
 msgstr "Dateiname"
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
+msgid ""
+"Flächenverzeichnis as CSV or Excel, or the field outlines as zipped shapefile\n"
+"                    (.shp, .dbf, .shx, .prj) or GeoJSON, as exported from the Land portal of the area aid application.\n"
+"                    Existing fields are matched by field number, then name, and updated; nothing is deleted."
+msgstr ""
+"Flächenverzeichnis als CSV oder Excel oder die Schlaggeometrien als gezipptes Shapefile\n"
+"                    (.shp, .dbf, .shx, .prj) oder GeoJSON, wie aus dem Landesportal des Agrarantrags exportiert.\n"
+"                    Vorhandene Schläge werden über die Schlagnummer, dann den Namen zugeordnet und aktualisiert; nichts wird gelöscht."
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__message_follower_ids
@@ -1140,6 +1339,11 @@ msgid "Forecasted Weight"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__area_unit__auto
+msgid "From heading / automatic"
+msgstr "Aus der Überschrift / automatisch"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__complete_name
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__complete_name
 msgid "Full Location Name"
@@ -1149,6 +1353,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_form
 msgid "Generate tasks"
 msgstr "Aufgaben erzeugen"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__geometry
+msgid "Geometry"
+msgstr "Geometrie"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__geometry
+msgid "Geometry (GeoJSON)"
+msgstr "Geometrie (GeoJSON)"
 
 #. module: farm_core
 #: model:ir.model.fields,help:farm_core.field_farm_harvest__quality
@@ -1313,6 +1527,8 @@ msgstr "Humus / organische Substanz"
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__id
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__id
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__id
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__id
@@ -1371,9 +1587,32 @@ msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
+msgid "Import"
+msgstr "Importieren"
+
+#. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid "Import as draft samples"
 msgstr "Als Probenentwürfe importieren"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+#: model:ir.actions.act_window,name:farm_core.action_farm_field_import
+#: model:ir.ui.menu,name:farm_core.menu_farm_field_import
+msgid "Import fields (Agrarantrag)"
+msgstr "Schläge importieren (Agrarantrag)"
+
+#. module: farm_core
+#: model:ir.model,name:farm_core.model_farm_field_import
+msgid "Import fields from the area aid application"
+msgstr "Schläge aus dem Agrarantrag importieren"
+
+#. module: farm_core
+#: model:ir.model,name:farm_core.model_farm_field_import_line
+msgid "Import fields: row"
+msgstr "Schläge importieren: Zeile"
 
 #. module: farm_core
 #. odoo-python
@@ -1394,9 +1633,21 @@ msgid "Import soil analysis results: row"
 msgstr "Import Bodenanalyse: Zeile"
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import_line__action__done
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_import_line__status__imported
 msgid "Imported"
 msgstr "Importiert"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "Imported fields"
+msgstr "Importierte Schläge"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__import_source
+msgid "Imported from"
+msgstr "Importiert aus"
 
 #. module: farm_core
 #. odoo-python
@@ -1419,6 +1670,11 @@ msgstr "In der Mengeneinheit des Ernteprodukts."
 #: model:ir.model.fields,help:farm_core.field_farm_measure_input__dose_per_ha
 msgid "In the product's stock unit per hectare; '/ha' is implicit."
 msgstr "In der Lagereinheit des Produkts je Hektar; „/ha“ ist implizit."
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__include
+msgid "Include"
+msgstr "Übernehmen"
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__incoming_move_line_ids
@@ -1565,6 +1821,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__write_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__write_uid
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__write_uid
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__write_uid
@@ -1590,6 +1848,8 @@ msgstr "Zuletzt aktualisiert von"
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__write_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__write_date
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_field_passport__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__write_date
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__write_date
@@ -1778,6 +2038,7 @@ msgid "Measures"
 msgstr "Maßnahmen"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__message
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import_line__message
 msgid "Message"
 msgstr "Meldung"
@@ -1843,6 +2104,7 @@ msgstr "N gesamt"
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_profile__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_task_template__name
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__name
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile__name
@@ -1865,6 +2127,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/farm_core/models/farm_crop_cycle.py:0
 #: code:addons/farm_core/models/farm_measure.py:0
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import_line__action__create
 msgid "New"
 msgstr "Neu"
 
@@ -1908,6 +2171,16 @@ msgid "Nmin"
 msgstr ""
 
 #. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid ""
+"No column for the field number or name found. Enter it below.\n"
+"Found: %s"
+msgstr ""
+"Keine Spalte für Schlagnummer oder Bezeichnung gefunden. Bitte unten angeben.\n"
+"Gefunden: %s"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__note
 #: model:ir.model.fields,field_description:farm_core.field_farm_quick_entry__note
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_sample__note
@@ -1920,6 +2193,12 @@ msgstr "Notiz"
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_sample_form
 msgid "Notes..."
 msgstr "Notizen …"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "Nothing to import."
+msgstr "Nichts zu importieren."
 
 #. module: farm_core
 #. odoo-python
@@ -1958,6 +2237,11 @@ msgstr ""
 #: model:ir.model.fields,help:farm_core.field_farm_soil_sample__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field__land_use_code
+msgid "Nutzungscode of the area aid application."
+msgstr "Nutzungscode aus dem Agrarantrag."
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import__ok_count
@@ -2024,6 +2308,20 @@ msgstr "Sonstiges"
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__outgoing_move_line_ids
 msgid "Outgoing Move Line"
 msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__geometry_area_ha
+msgid "Outline (ha)"
+msgstr "Umriss (ha)"
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field__geometry
+msgid ""
+"Outline from the imported shapefile/GeoJSON in the coordinate system of the "
+"file."
+msgstr ""
+"Umriss aus dem importierten Shapefile/GeoJSON im Koordinatensystem der "
+"Datei."
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__overlap_warning
@@ -2173,6 +2471,7 @@ msgid "Postings"
 msgstr "Buchungen"
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__state__preview
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_import__state__preview
 msgid "Preview"
 msgstr "Vorschau"
@@ -2339,6 +2638,7 @@ msgid "Reversal: %s"
 msgstr "Storno: %s"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__row_number
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import_line__row_number
 msgid "Row"
 msgstr "Zeile"
@@ -2534,6 +2834,7 @@ msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__state
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__state
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__state
 #: model:ir.model.fields,field_description:farm_core.field_farm_measure__state
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import__state
@@ -2651,9 +2952,21 @@ msgstr "Das Ernteprodukt muss lagergeführt sein."
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "The file cannot be read: %s"
+msgstr "Die Datei kann nicht gelesen werden: %s"
+
+#. module: farm_core
+#. odoo-python
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "The file has no header row."
 msgstr "Die Datei hat keine Kopfzeile."
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "The file is empty."
+msgstr "Die Datei ist leer."
 
 #. module: farm_core
 #. odoo-python
@@ -2716,6 +3029,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_list
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_form
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_list
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_harvest_list
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_measure_form
@@ -2794,6 +3108,11 @@ msgid "UTF-8"
 msgstr ""
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import_line__action__unchanged
+msgid "Unchanged"
+msgstr "Unverändert"
+
+#. module: farm_core
 #: model:ir.model.fields,field_description:farm_core.field_farm_crop_cycle__yield_uom_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_harvest__uom_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_lab_profile_line__unit
@@ -2812,9 +3131,48 @@ msgid "Unit per ha"
 msgstr "Einheit je ha"
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import_line__action__update
+msgid "Update"
+msgstr "Aktualisieren"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__update_area
+msgid "Update the area of existing fields"
+msgstr "Fläche vorhandener Schläge aktualisieren"
+
+#. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__state__upload
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_import__state__upload
 msgid "Upload"
 msgstr "Hochladen"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__use_name
+msgid "Use"
+msgstr "Nutzung"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__land_use_name
+msgid "Use (application)"
+msgstr "Nutzung (Antrag)"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__use_code
+msgid "Use code"
+msgstr "Nutzungscode"
+
+#. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field__land_use_code
+msgid "Use code (NC)"
+msgstr "Nutzungscode (NC)"
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field_import__area_from_outline
+msgid ""
+"Use the area computed from the polygon even if the file has an area column."
+msgstr ""
+"Fläche aus dem Polygon verwenden, auch wenn die Datei eine Flächenspalte "
+"hat."
 
 #. module: farm_core
 #: model:ir.model.fields,help:farm_core.field_project_task__display_name
@@ -2856,6 +3214,7 @@ msgstr ""
 #: model:ir.model,name:farm_core.model_stock_warehouse
 #: model:ir.model.fields,field_description:farm_core.field_farm_bed__warehouse_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__warehouse_id
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import__warehouse_id
 msgid "Warehouse"
 msgstr "Lager"
 
@@ -2864,6 +3223,11 @@ msgstr "Lager"
 #: model:ir.model.fields,field_description:farm_core.field_farm_field__warehouse_view_ids
 msgid "Warehouse View"
 msgstr ""
+
+#. module: farm_core
+#: model:ir.model.fields,help:farm_core.field_farm_field_import__warehouse_id
+msgid "Warehouse of new fields."
+msgstr "Lager neuer Schläge."
 
 #. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_crop_task_template__activity_type__weeding
@@ -2889,6 +3253,7 @@ msgid "Windows-1252 (Excel)"
 msgstr "Windows-1252 (Excel)"
 
 #. module: farm_core
+#: model:ir.model.fields,field_description:farm_core.field_farm_field_import_line__wizard_id
 #: model:ir.model.fields,field_description:farm_core.field_farm_soil_import_line__wizard_id
 msgid "Wizard"
 msgstr ""
@@ -2910,10 +3275,57 @@ msgid "Yield unit"
 msgstr "Ertragseinheit"
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__area_unit__a
+msgid "a (ar)"
+msgstr "a (Ar)"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "approx"
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "area %(a).4f -> %(b).4f ha"
+msgstr "Fläche %(a).4f -> %(b).4f ha"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "area '%s' is not a number"
+msgstr "Fläche '%s' ist keine Zahl"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "area from the outline"
+msgstr "Fläche aus dem Umriss"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "area read as m²"
+msgstr "Fläche als m² gelesen"
+
+#. module: farm_core
 #. odoo-python
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "bed '%(b)s' not found in field %(f)s"
 msgstr "Beet '%(b)s' in Schlag %(f)s nicht gefunden"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "beds cover %.4f ha, more than the new area"
+msgstr "Beete umfassen %.4f ha, mehr als die neue Fläche"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "changes: %s"
+msgstr "Änderungen: %s"
 
 #. module: farm_core
 #. odoo-python
@@ -2939,6 +3351,13 @@ msgid "field '%s' not found"
 msgstr "Schlag '%s' nicht gefunden"
 
 #. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "field number"
+msgstr "Schlagnummer"
+
+#. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__area_unit__ha
 #: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_crop_cycle_kanban
 msgid "ha"
@@ -2958,6 +3377,7 @@ msgstr ""
 
 #. module: farm_core
 #. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "id"
 msgstr ""
@@ -2967,6 +3387,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_sample_result__unit__kg_ha
 msgid "kg/ha"
 msgstr "kg/ha"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "land_use_code"
+msgstr ""
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "land_use_name"
+msgstr ""
 
 #. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_lab_profile_line__unit__mg_100g
@@ -2981,6 +3413,28 @@ msgid "mg/kg soil"
 msgstr "mg/kg Boden"
 
 #. module: farm_core
+#: model:ir.model.fields.selection,name:farm_core.selection__farm_field_import__area_unit__m2
+msgid "m²"
+msgstr "m²"
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
+msgid "new,"
+msgstr "neu,"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "no area"
+msgstr "keine Fläche"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "no field number or name"
+msgstr "keine Schlagnummer oder Bezeichnung"
+
+#. module: farm_core
 #. odoo-python
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "no result values"
@@ -2991,6 +3445,18 @@ msgstr "keine Ergebniswerte"
 #: code:addons/farm_core/wizard/soil_import.py:0
 msgid "no sample ID"
 msgstr "keine Probennummer"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "outline"
+msgstr "Umriss"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "outline gives %.4f ha"
+msgstr "Umriss ergibt %.4f ha"
 
 #. module: farm_core
 #: model:ir.model.fields.selection,name:farm_core.selection__farm_soil_lab_profile_line__analyte__ph
@@ -3005,6 +3471,12 @@ msgid "pH has no unit."
 msgstr "pH hat keine Einheit."
 
 #. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "rows %s merged"
+msgstr "Zeilen %s zusammengefasst"
+
+#. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid "rows ready,"
 msgstr "Zeilen bereit,"
@@ -3016,6 +3488,23 @@ msgid "sample already imported"
 msgstr "Probe bereits importiert"
 
 #. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
+msgid "to update,"
+msgstr "zu aktualisieren,"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "use"
+msgstr "Nutzung"
+
+#. module: farm_core
+#. odoo-python
+#: code:addons/farm_core/wizard/field_import.py:0
+msgid "use code"
+msgstr "Nutzungscode"
+
+#. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.view_farm_soil_import_form
 msgid ""
 "with errors\n"
@@ -3023,6 +3512,11 @@ msgid ""
 msgstr ""
 "mit Fehlern\n"
 "                        (fehlerhafte Zeilen und bereits importierte Proben werden übersprungen)."
+
+#. module: farm_core
+#: model_terms:ir.ui.view,arch_db:farm_core.view_farm_field_import_form
+msgid "with errors."
+msgstr "mit Fehlern."
 
 #. module: farm_core
 #: model_terms:ir.ui.view,arch_db:farm_core.report_field_passport

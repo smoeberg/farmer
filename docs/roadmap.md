@@ -20,7 +20,7 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | Testinstans (Docker) med demogård | ✅ afprøvet i CI | `docker-compose.yml`, `farm_demo` |
 | Delstatsregler (Landesdüngeverordnung) | 🟡 som eget regelsæt (data) | `farm_nutrient` |
 | Aktivstoffer, pålæg med afstand til vand (abdriftsklasse), tankblandingspartnere | ✅ (live-API afprøvet; tankblanding ikke set live) | `farm_crop_protection` |
-| Import af marker fra Agrarantrag / Shape | ⬜ | foreslået: import af FLIK/Schlag-CSV og Shape → `farm.field` |
+| Import af marker fra Agrarantrag (CSV/Excel, shapefile, GeoJSON) inkl. omrids | ✅ (afprøvet med syntetiske filer; rigtig eksport fra kundens portal mangler) | `farm_core` |
 | Import af laboratorieresultater (CSV/Excel, profil pr. laboratorium) | ✅ | `farm_core` |
 | Kort/GIS (polygoner, georefererede prøver) | ⬜ | kræver geo-felt (fx `base_geoengine` fra OCA) |
 | Offline mobil | ⬜ | afklar behov; Odoo-appen kræver net |
@@ -28,4 +28,4 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | Applikationskort, ISOBUS/ISOXML | ⬜ | særskilt Precision Farming-spor |
 | Pacht, lønarbejde, græsning | – | uden for scope for en grøntsagsgartner (Pacht kan ligge i Odoo-regnskab) |
 
-Foreslået rækkefølge: (1) testinstans hos kunden (`docker compose up`) med kundens egne marker, bede og midler oprettet i Odoo og en BVL-synk, (2) evt. import af marker fra Agrarantrag/Shape, (3) kort, (4) precision farming efter behov. Der importeres ikke data fra Plantivo.
+Foreslået rækkefølge: (1) testinstans hos kunden (`docker compose up`) med kundens egne marker, bede og midler oprettet i Odoo og en BVL-synk, (2) import af kundens marker fra Agrarantrag, (3) kort ud fra de importerede omrids, (4) precision farming efter behov. Der importeres ikke data fra Plantivo.
