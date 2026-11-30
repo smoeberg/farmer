@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Landwirtschaftskammer Schleswig-Holstein: langjährige Nmin-Ergebnisse in den Naturräumen,
+         Stand 15.10.2025, Nmin 0-90 cm, für eine vorläufige N-Bedarfsermittlung. -->
+    <record id="nmin_region_sh_huegelland" model="farm.nmin.region">
+        <field name="name">Östliches Hügelland</field>
+        <field name="state_code">SH</field>
+    </record>
+    <record id="nmin_region_sh_geest" model="farm.nmin.region">
+        <field name="name">Geest</field>
+        <field name="state_code">SH</field>
+    </record>
+    <record id="nmin_region_sh_marsch" model="farm.nmin.region">
+        <field name="name">Marsch</field>
+        <field name="state_code">SH</field>
+    </record>
+    <record id="nmin_sh_longterm_huegelland_2025" model="farm.nmin.reference">
+        <field name="region_id" ref="nmin_region_sh_huegelland"/>
+        <field name="kind">longterm</field>
+        <field name="name">LKSH langjährige Nmin-Werte</field>
+        <field name="date">2025-10-15</field>
+        <field name="nmin_kg_ha">35</field>
+        <field name="url">https://www.lksh.de/fileadmin/PDFs/Landwirtschaft/Duengung/Nmin-Werte_langjaehrig__251015.pdf</field>
+    </record>
+    <record id="nmin_sh_longterm_geest_2025" model="farm.nmin.reference">
+        <field name="region_id" ref="nmin_region_sh_geest"/>
+        <field name="kind">longterm</field>
+        <field name="name">LKSH langjährige Nmin-Werte</field>
+        <field name="date">2025-10-15</field>
+        <field name="nmin_kg_ha">18</field>
+        <field name="url">https://www.lksh.de/fileadmin/PDFs/Landwirtschaft/Duengung/Nmin-Werte_langjaehrig__251015.pdf</field>
+    </record>
+    <record id="nmin_sh_longterm_marsch_2025" model="farm.nmin.reference">
+        <field name="region_id" ref="nmin_region_sh_marsch"/>
+        <field name="kind">longterm</field>
+        <field name="name">LKSH langjährige Nmin-Werte</field>
+        <field name="date">2025-10-15</field>
+        <field name="nmin_kg_ha">49</field>
+        <field name="url">https://www.lksh.de/fileadmin/PDFs/Landwirtschaft/Duengung/Nmin-Werte_langjaehrig__251015.pdf</field>
+    </record>
+</odoo>

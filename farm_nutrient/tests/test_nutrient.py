@@ -470,3 +470,31 @@ class TestNutrient(FarmCase):
         annual.action_compute()
         self.assertTrue(annual.association_exceeded)
         self.assertAlmostEqual(annual.association_n_ha, total / area, places=1)
+
+    def test_30_nmin_land_reference(self):
+        """No own Nmin analysis: the long-term value of the field's natural region (LKSH)
+        is proposed; a current measuring-service value of the same spring wins; a
+        difference of 10 kg or more to the value used is flagged."""
+        geest = self.env.ref("farm_nutrient.nmin_region_sh_geest")
+        self.field.farm_nmin_region_id = geest
+        plan = self._plan(approve=False)
+        self.assertEqual((plan.nmin, plan.nmin_source), (18.0, "authority"))
+        self.assertIn("Geest", plan.nmin_reference)
+        self.assertIn("15.10.2025", plan.nmin_reference)
+        self.assertFalse(plan.nmin_update_hint)
+        current = self.env["farm.nmin.reference"].create({
+            "region_id": geest.id, "kind": "current", "name": "LKSH Nitratmessdienst Teil 2",
+            "date": date(2027, 3, 11), "nmin_kg_ha": 31})
+        plan.invalidate_recordset(["nmin_update_hint"])
+        self.assertIn("31", plan.nmin_update_hint)                     # 13 kg above the long-term value
+        plan.action_recalculate()
+        self.assertEqual((plan.nmin, plan.nmin_reference_id), (31.0, current))
+        self.assertFalse(plan.nmin_update_hint)
+        plan.action_approve()
+        # a crop-specific value is not chosen automatically
+        self.env["farm.nmin.reference"].create({
+            "region_id": geest.id, "kind": "current", "name": "LKSH Nitratmessdienst Teil 2",
+            "crop_group": "Getreide nach Raps", "date": date(2027, 3, 12), "nmin_kg_ha": 60})
+        other = self.cycles.filtered(lambda c: c.bed_id.field_id == self.field and c != self.cycle)[:1]
+        self.assertTrue(other)
+        self.assertEqual(self._plan(cycle=other, approve=False).nmin, 31.0)

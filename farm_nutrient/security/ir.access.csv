@@ -14,3 +14,7 @@ access_farm_nutrient_annual_manager,farm.nutrient.annual.manager,farm.nutrient.a
 access_farm_nutrient_annual_line_manager,farm.nutrient.annual.line.manager,farm.nutrient.annual.line,stock.group_stock_manager,crud,
 access_farm_organic_association_user,farm.organic.association.user,farm.organic.association,stock.group_stock_user,r,
 access_farm_organic_association_manager,farm.organic.association.manager,farm.organic.association,stock.group_stock_manager,crud,
+access_farm_nmin_region_user,farm.nmin.region.user,farm.nmin.region,stock.group_stock_user,r,
+access_farm_nmin_region_manager,farm.nmin.region.manager,farm.nmin.region,stock.group_stock_manager,crud,
+access_farm_nmin_reference_user,farm.nmin.reference.user,farm.nmin.reference,stock.group_stock_user,r,
+access_farm_nmin_reference_manager,farm.nmin.reference.manager,farm.nmin.reference,stock.group_stock_manager,crud,

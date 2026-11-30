@@ -6,3 +6,4 @@ from . import association
 from . import plan
 from . import application
 from . import annual
+from . import nmin_reference

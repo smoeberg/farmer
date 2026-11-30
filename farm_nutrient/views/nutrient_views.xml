@@ -36,6 +36,9 @@
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not nmin_update_hint">
+                        <field name="nmin_update_hint"/>
+                    </div>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group>
@@ -62,6 +65,8 @@
                             <field name="nmin" readonly="state != 'draft'"/>
                             <field name="nmin_sample_id" readonly="state != 'draft'"/>
                             <field name="nmin_source" readonly="state != 'draft'"/>
+                            <field name="nmin_reference_id" readonly="state != 'draft'"
+                                   invisible="nmin_source == 'sample'" options="{'no_create': True}"/>
                             <field name="nmin_reference" readonly="state != 'draft'"
                                    invisible="nmin_source == 'sample'"/>
                             <field name="yield_step_kg" readonly="state != 'draft'"/>
@@ -436,6 +441,7 @@
         <field name="arch" type="xml">
             <field name="production_system" position="after">
                 <field name="farm_nitrate_area"/>
+                <field name="farm_nmin_region_id"/>
             </field>
         </field>
     </record>
@@ -540,6 +546,56 @@
             </form>
         </field>
     </record>
+    <record id="view_farm_nmin_reference_list" model="ir.ui.view">
+        <field name="name">farm.nmin.reference.list</field>
+        <field name="model">farm.nmin.reference</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="date"/>
+                <field name="region_id"/>
+                <field name="kind"/>
+                <field name="name"/>
+                <field name="crop_group" optional="show"/>
+                <field name="depth" optional="hide"/>
+                <field name="nmin_kg_ha"/>
+                <field name="url" widget="url" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_nmin_reference_search" model="ir.ui.view">
+        <field name="name">farm.nmin.reference.search</field>
+        <field name="model">farm.nmin.reference</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="region_id"/>
+                <field name="name"/>
+                <filter name="current" string="Current measuring service" domain="[('kind', '=', 'current')]"/>
+                <filter name="longterm" string="Long-term values" domain="[('kind', '=', 'longterm')]"/>
+                <filter name="by_region" string="Region" context="{'group_by': 'region_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_nmin_references" model="ir.actions.act_window">
+        <field name="name">Nmin values (Land authority)</field>
+        <field name="res_model">farm.nmin.reference</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="view_farm_nmin_region_list" model="ir.ui.view">
+        <field name="name">farm.nmin.region.list</field>
+        <field name="model">farm.nmin.region</field>
+        <field name="arch" type="xml">
+            <list editable="top">
+                <field name="name"/>
+                <field name="state_code"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_farm_nmin_regions" model="ir.actions.act_window">
+        <field name="name">Natural regions (Nmin)</field>
+        <field name="res_model">farm.nmin.region</field>
+        <field name="view_mode">list</field>
+    </record>
+
     <record id="action_farm_organic_associations" model="ir.actions.act_window">
         <field name="name">Organic associations</field>
         <field name="res_model">farm.organic.association</field>
@@ -579,6 +635,10 @@
               action="action_farm_nutrient_annual" sequence="30"/>
     <menuitem id="menu_farm_nutrient_rule_sets" name="DüV rule sets" parent="farm_core.menu_farm_config"
               action="action_farm_nutrient_rule_sets" sequence="40" groups="stock.group_stock_manager"/>
+    <menuitem id="menu_farm_nmin_references" name="Nmin values (Land authority)" parent="farm_core.menu_farm_config"
+              action="action_farm_nmin_references" sequence="42"/>
+    <menuitem id="menu_farm_nmin_regions" name="Natural regions (Nmin)" parent="farm_core.menu_farm_config"
+              action="action_farm_nmin_regions" sequence="43" groups="stock.group_stock_manager"/>
     <menuitem id="menu_farm_organic_associations" name="Organic associations" parent="farm_core.menu_farm_config"
               action="action_farm_organic_associations" sequence="41" groups="stock.group_stock_manager"/>
 </odoo>

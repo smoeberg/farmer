@@ -13,6 +13,8 @@ Plantivo.de bruges som målbillede for en tysk Ackerschlagkartei. Status for fun
 | PS-optegnelser og maskinlæsbar eksport (2027) | 🟡 CSV/JSON klar, officielt format afventes | `farm_crop_protection` |
 | DüV: behovsberegning, Nmin-kilde, restmængde, advarsler, Sperrfristen, Nitratgebiete (også bedriftsniveau), 170/510 kg inkl. kompost | ✅ (forbundsregler) | `farm_nutrient` |
 | BioAbfV: tørstofgrænse 20/30 t på 3 år | ✅ | `farm_nutrient` |
+| Nmin-værdier fra delstaten (SH: LKSH naturregioner, Nitratmessdienst, ±10 kg-korrektur) | ✅ | `farm_nutrient` |
+| ENDO-SH: melding af DBE og gødningsdokumentation | ⬜ | afventer adgang til ENDO-SH's felter/format |
 | Anbauverband (Bioland afstemt, Naturland som skabelon): positivliste, N-grænser med anrechnung | ✅ | `farm_nutrient` |
 | Anlage 5-årssum | ✅ | `farm_nutrient` |
 | Økologisk drift: kun tilladte gødninger | ✅ (flag pr. produkt) | `farm_nutrient` |

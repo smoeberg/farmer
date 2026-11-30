@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 23:09+0000\n"
-"PO-Revision-Date: 2026-11-29 23:09+0000\n"
+"POT-Creation-Date: 2026-11-30 09:29+0000\n"
+"PO-Revision-Date: 2026-11-30 09:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -71,6 +71,12 @@ msgstr ""
 "%(c)s: keine freigegebene Düngebedarfsermittlung. Erforderlich, bevor mehr "
 "als %(n)s kg N oder %(p)s kg P2O5 je ha und Jahr aufgebracht werden (jetzt "
 "%(yn).1f kg N, %(yp).1f kg P2O5)."
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/nmin_reference.py:0
+msgid "%(n)s, %(r)s%(c)s, as of %(d)s (%(v)g kg N/ha %(depth)s)"
+msgstr "%(n)s, %(r)s%(c)s, Stand %(d)s (%(v)g kg N/ha %(depth)s)"
 
 #. module: farm_nutrient
 #. odoo-python
@@ -322,6 +328,7 @@ msgid "Action Needed"
 msgstr "Aktion erforderlich"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__active
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__active
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__active
 msgid "Active"
@@ -503,6 +510,11 @@ msgstr "Als Kultur"
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.product_template_form_view_nutrient
 msgid "As fertilizer (per unit of measure)"
 msgstr "Als Düngemittel (je Mengeneinheit)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__date
+msgid "As of"
+msgstr "Stand"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__association_exceeded
@@ -730,6 +742,8 @@ msgid "Compute"
 msgstr "Berechnen"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__create_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__create_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__create_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__create_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__create_uid
@@ -743,6 +757,8 @@ msgid "Created by"
 msgstr "Erstellt von"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__create_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__create_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__create_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__create_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__create_date
@@ -797,6 +813,11 @@ msgid "Crop (DüV)"
 msgstr "Kultur (DüV)"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__crop_group
+msgid "Crop / rotation"
+msgstr "Kultur / Fruchtfolge"
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__crop_cycle_id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_check__crop_cycle_id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__crop_cycle_id
@@ -812,6 +833,22 @@ msgstr "Anbau"
 #: model:ir.model,name:farm_nutrient.model_farm_crop_cycle
 msgid "Crop cycle (bed x crop/variety x harvest year)"
 msgstr "Anbau (Beet x Kultur/Sorte x Erntejahr)"
+
+#. module: farm_nutrient
+#. odoo-python
+#: code:addons/farm_nutrient/models/nmin_reference.py:0
+msgid ""
+"Current Nmin value %(v)g kg N/ha (%(n)s) differs by %(d)g kg from the value "
+"used: correct the requirement."
+msgstr ""
+"Aktueller Nmin-Wert %(v)g kg N/ha (%(n)s) weicht um %(d)g kg vom verwendeten"
+" Wert ab: Düngebedarf korrigieren."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nmin_reference__kind__current
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nmin_reference_search
+msgid "Current measuring service"
+msgstr "Aktueller Messdienst"
 
 #. module: farm_nutrient
 #. odoo-python
@@ -855,6 +892,11 @@ msgstr ""
 "Beratungsempfehlung eintragen."
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__depth
+msgid "Depth"
+msgstr "Tiefe"
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__date
 msgid "Determined on"
 msgstr "Ermittelt am"
@@ -865,6 +907,8 @@ msgstr "Ermittelt am"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_field_passport__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__display_name
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__display_name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__display_name
@@ -944,9 +988,19 @@ msgid "E.g. 'Bioland-Richtlinien 23./24.03.2026'."
 msgstr "Z. B. 'Bioland-Richtlinien 23./24.03.2026'."
 
 #. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nmin_reference__name
+msgid "E.g. 'LKSH Nitratmessdienst Teil 2'."
+msgstr "Z. B. 'LKSH Nitratmessdienst Teil 2'."
+
+#. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_nutrient_plan__nmin_reference
 msgid "E.g. 'LWK Nmin-Richtwerte 15.03.2027' or a lab report no."
 msgstr "Z. B. 'LWK Nmin-Richtwerte 15.03.2027' oder eine Laborbericht-Nr."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nmin_region__state_code
+msgid "E.g. SH"
+msgstr "Z. B. SH"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__end_day
@@ -1318,6 +1372,8 @@ msgstr "Humusabschlag (kg N/ha)"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_field_passport__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_measure__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__id
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__id
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__id
@@ -1418,6 +1474,18 @@ msgid "K2O per unit (kg)"
 msgstr "K2O je Einheit (kg)"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__kind
+msgid "Kind"
+msgstr "Art"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__state_code
+msgid "Land"
+msgstr "Land"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__write_uid
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__write_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__write_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__write_uid
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__write_uid
@@ -1431,6 +1499,8 @@ msgid "Last Updated by"
 msgstr "Zuletzt aktualisiert von"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__write_date
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__write_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__write_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__write_date
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__write_date
@@ -1447,6 +1517,15 @@ msgstr "Zuletzt aktualisiert am"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_rule_set__surcharge_max_pct
 msgid "Later surcharge max. (%)"
 msgstr "Nachträglicher Zuschlag max. (%)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_nmin_reference__crop_group
+msgid ""
+"Leave empty for a value of the whole region. Values for a crop or rotation "
+"are not chosen automatically."
+msgstr ""
+"Leer lassen für einen Wert des ganzen Naturraums. Werte für eine Kultur oder"
+" Fruchtfolge werden nicht automatisch gewählt."
 
 #. module: farm_nutrient
 #: model:ir.model.fields,help:farm_nutrient.field_farm_organic_association__verified
@@ -1496,6 +1575,11 @@ msgstr ""
 "Zuschläge."
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__url
+msgid "Link"
+msgstr "Link"
+
+#. module: farm_nutrient
 #: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nutrient_application__fertilizer_kind__liquid_manure
 #: model:ir.model.fields.selection,name:farm_nutrient.selection__product_template__farm_fertilizer_kind__liquid_manure
 msgid "Liquid manure / digestate"
@@ -1510,6 +1594,16 @@ msgid ""
 msgstr ""
 "In Anhang II der VO (EU) 2021/1165 gelistet (und ggf. vom Anbauverband "
 "zugelassen)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields.selection,name:farm_nutrient.selection__farm_nmin_reference__kind__longterm
+msgid "Long-term value (provisional planning)"
+msgstr "Langjähriger Wert (vorläufige Planung)"
+
+#. module: farm_nutrient
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nmin_reference_search
+msgid "Long-term values"
+msgstr "Langjährige Werte"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_application__measure_id
@@ -1668,6 +1762,7 @@ msgid "NH4-N per unit (kg)"
 msgstr "NH4-N je Einheit (kg)"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_blackout__name
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__name
@@ -1675,6 +1770,22 @@ msgstr "NH4-N je Einheit (kg)"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__name
 msgid "Name"
 msgstr "Name"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_field__farm_nmin_region_id
+msgid "Natural region (Nmin)"
+msgstr "Naturraum (Nmin)"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nmin_region
+msgid "Natural region for Nmin values"
+msgstr "Naturraum für Nmin-Werte"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nmin_regions
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nmin_regions
+msgid "Natural regions (Nmin)"
+msgstr "Naturräume (Nmin)"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual_line__nitrate_area
@@ -1750,9 +1861,19 @@ msgid "Nitrogen (Anlage 4 Tabelle 1 DüV), kg N/ha"
 msgstr "Stickstoff (Anlage 4 Tabelle 1 DüV), kg N/ha"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__nmin_kg_ha
+msgid "Nmin (kg N/ha)"
+msgstr "Nmin (kg N/ha)"
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_sample_id
 msgid "Nmin / humus from sample"
 msgstr "Nmin / Humus aus Probe"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_update_hint
+msgid "Nmin Update Hint"
+msgstr "Hinweis Nmin-Korrektur"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_source
@@ -1773,6 +1894,17 @@ msgstr "Nmin-Probenahme"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_crop_value__sampling_depth
 msgid "Nmin sampling depth (cm)"
 msgstr "Nmin-Probenahmetiefe (cm)"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_region__reference_ids
+msgid "Nmin values"
+msgstr "Nmin-Werte"
+
+#. module: farm_nutrient
+#: model:ir.actions.act_window,name:farm_nutrient.action_farm_nmin_references
+#: model:ir.ui.menu,name:farm_nutrient.menu_farm_nmin_references
+msgid "Nmin values (Land authority)"
+msgstr "Nmin-Werte (Landesstelle)"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__residue_late_nmin
@@ -1798,6 +1930,7 @@ msgid "Not for greenhouses"
 msgstr "Nicht für Gewächshäuser"
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__note
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__note
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__note
 msgid "Note"
@@ -2137,6 +2270,17 @@ msgid ""
 msgstr "Prüfzeugnis / Lieferschein mit Analyse (BioAbfV, DüMV, RAL/BGK)."
 
 #. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__name
+msgid "Publication"
+msgstr "Veröffentlichung"
+
+#. module: farm_nutrient
+#: model:ir.model,name:farm_nutrient.model_farm_nmin_reference
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__nmin_reference_id
+msgid "Published Nmin value"
+msgstr "Veröffentlichter Nmin-Wert"
+
+#. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_organic_association__purchased_n_limit_ha
 msgid "Purchased N limit (kg N/ha and year)"
 msgstr "Zukaufsgrenze N (kg N/ha und Jahr)"
@@ -2226,6 +2370,12 @@ msgstr "Aufzeichnungen"
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_annual__late_record_count
 msgid "Records entered late"
 msgstr "Verspätete Aufzeichnungen"
+
+#. module: farm_nutrient
+#: model:ir.model.fields,field_description:farm_nutrient.field_farm_nmin_reference__region_id
+#: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nmin_reference_search
+msgid "Region"
+msgstr "Naturraum"
 
 #. module: farm_nutrient
 #: model:ir.model.fields,field_description:farm_nutrient.field_farm_nutrient_plan__remaining_n_ha
@@ -2529,6 +2679,15 @@ msgstr "Einheit"
 #: model:ir.model.fields,help:farm_nutrient.field_product_template__farm_p2o5_removal_per_dt
 msgid "Used for the phosphate requirement (removal with the harvest)."
 msgstr "Für den Phosphatbedarf (Abfuhr mit der Ernte)."
+
+#. module: farm_nutrient
+#: model:ir.model.fields,help:farm_nutrient.field_farm_field__farm_nmin_region_id
+msgid ""
+"Used to propose the Land authority's Nmin value when the field has no own "
+"Nmin analysis."
+msgstr ""
+"Damit wird der Nmin-Wert der Landesstelle vorgeschlagen, wenn für den Schlag"
+" keine eigene Nmin-Analyse vorliegt."
 
 #. module: farm_nutrient
 #: model_terms:ir.ui.view,arch_db:farm_nutrient.view_farm_nutrient_application_search
