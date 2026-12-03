@@ -112,3 +112,16 @@ Fortsæt GAP-01 med en fokuseret audit af:
 4. Docker-produktionssikkerhed, backup og opgradering.
 
 Ingen funktionel kodeændring før disse fund er klassificeret. Opret herefter små, testbare issues/branches for bekræftede mangler.
+
+## 6. Højprioriteret integritetsfund – compliance-optegnelser
+
+**AUD-15 – HIGH / bekræftet ud fra ACL og modelkode; negativ test afventer CI.**
+
+- `farm_crop_protection/security/ir.access.csv` gav `stock.group_stock_user` adgang `cr` til `farm.ppp.application`.
+- `farm_nutrient/security/ir.access.csv` gav samme gruppe adgang `cr` til `farm.nutrient.application`.
+- `readonly=True` på felter er primært en UI-begrænsning; de to modeller havde ikke en server-side oprettelsesvalidering, der bandt en optegnelse til en korrekt bekræftet Maßnahme og de gennemførte kontroller.
+- En almindelig lagerbruger kunne derfor potentielt oprette en falsk compliance-optegnelse via ORM/RPC. Det er en integritetsrisiko, ikke blot et UI-problem.
+
+**Afhjælpning under udvikling:** Branch `fix/immutable-compliance-records` ændrer bruger-ACL til read-only og lader de interne, private serverflows oprette optegnelser med `sudo()`. Der er tilføjet negative tests for oprettelse, ændring og sletning samt tests for, at almindelig bruger stadig kan gennemføre det legitime bogføringsflow.
+
+**Status:** Implementeret på separat branch; ikke accepteret før Odoo 20 CI er grøn og testen er gennemgået. Ingen merge er udført.
