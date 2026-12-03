@@ -41,6 +41,50 @@ class FarmFertilizerAnalysis(models.Model):
             vals["state"] = "draft"
         return super().create(vals_list)
 
+
+    def _check_stock_manager(self):
+        if not self.env.user.has_group("stock.group_stock_manager"):
+            raise UserError(_("Only stock managers may review or verify fertilizer analyses."))
+
+    def action_mark_supplied(self):
+        for rec in self:
+            if rec.state != "draft":
+                raise UserError(_("Only draft analyses can be submitted."))
+            rec.with_context(allow_analysis_transition=True).write({"state": "supplied"})
+        return True
+
+    def action_mark_reviewed(self):
+        self._check_stock_manager()
+        for rec in self:
+            if rec.state != "supplied":
+                raise UserError(_("Only submitted analyses can be marked as reviewed."))
+            rec.with_context(allow_analysis_transition=True).write({
+                "state": "reviewed",
+                "reviewed_by_id": self.env.user.id,
+                "reviewed_on": fields.Datetime.now(),
+            })
+        return True
+
+    def action_verify(self):
+        self._check_stock_manager()
+        for rec in self:
+            if rec.state != "reviewed":
+                raise UserError(_("Only reviewed analyses can be verified."))
+            rec.with_context(allow_analysis_transition=True).write({"state": "verified"})
+        return True
+
+    def write(self, vals):
+        if any(rec.state == "verified" for rec in self) and not self.env.context.get("allow_analysis_transition"):
+            raise UserError(_("Verified fertilizer analyses are immutable."))
+        if "state" in vals and not self.env.context.get("allow_analysis_transition"):
+            raise UserError(_("Use the analysis workflow actions to change its state."))
+        return super().write(vals)
+
+    def unlink(self):
+        if any(rec.state == "verified" for rec in self):
+            raise UserError(_("Verified fertilizer analyses cannot be deleted."))
+        return super().unlink()
+
     @api.constrains("valid_from", "valid_to", "n_total_pct", "n_available_pct", "nh4_pct", "p2o5_pct", "k2o_pct", "dry_matter_pct")
     def _check_analysis_values(self):
         for rec in self:
