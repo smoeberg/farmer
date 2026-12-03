@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -53,3 +53,19 @@ class TestStateFertilizerRules(FarmCase):
                 "valid_from": date(2026, 1, 1),
                 "status": "source_verified",
             })
+
+    def test_missing_state_coverage_is_a_visible_warning(self):
+        self.field.farm_bundesland = False
+        measure = self.env["farm.measure"].create({
+            "measure_type": "fertilize",
+            "date_start": datetime(2026, 6, 1, 8, 0),
+            "line_ids": [(0, 0, {
+                "crop_cycle_id": self.cycles[0].id,
+                "area_ha": self.cycles[0].area_ha,
+            })],
+        })
+        results = measure._nutrient_evaluate()
+        state_warnings = [item for item in results if item.get("rule") == "state_rules_unverified"]
+        self.assertEqual(len(state_warnings), 1)
+        self.assertEqual(state_warnings[0]["level"], "warning")
+        self.assertIn("Bundesland", state_warnings[0]["message"])
