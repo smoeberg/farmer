@@ -76,7 +76,7 @@ class FarmFertilizerAnalysis(models.Model):
     def write(self, vals):
         if any(rec.state == "verified" for rec in self):
             raise UserError(_("Verified fertilizer analyses are immutable."))
-        if "state" in vals and not self.env.context.get("allow_analysis_transition"):
+        if "state" in vals:
             raise UserError(_("Use the analysis workflow actions to change its state."))
         return super().write(vals)
 
