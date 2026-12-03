@@ -42,7 +42,13 @@ class FarmNutrientApplication(models.Model):
     dry_matter_t = fields.Float("Dry matter (t)", digits=(16, 3), readonly=True)
     quality_reference = fields.Char("Quality document", readonly=True)
     analysis_id = fields.Many2one("farm.fertilizer.analysis", "Quality analysis used", readonly=True, ondelete="restrict")
-    analysis_state = fields.Selection(related="analysis_id.state", string="Analysis status", readonly=True)
+    analysis_state = fields.Selection([
+        ("draft", "Draft"),
+        ("supplied", "Evidence supplied"),
+        ("reviewed", "Reviewed"),
+        ("verified", "Verified"),
+        ("rejected", "Rejected"),
+    ], string="Analysis status at booking", readonly=True)
     analysis_issuer = fields.Char("Analysis issuer snapshot", readonly=True)
     analysis_reference = fields.Char("Analysis reference snapshot", readonly=True)
     analysis_date = fields.Date("Analysis date snapshot", readonly=True)
@@ -111,6 +117,7 @@ class FarmNutrientApplication(models.Model):
                     "dry_matter_t": tmpl._farm_dry_matter_t(qty) or 0.0,
                     "quality_reference": tmpl.farm_quality_reference,
                     "analysis_id": tmpl.farm_analysis_id.id,
+                    "analysis_state": tmpl.farm_analysis_id.state,
                     "analysis_issuer": tmpl.farm_analysis_id.issuer,
                     "analysis_reference": tmpl.farm_analysis_id.document_reference,
                     "analysis_date": tmpl.farm_analysis_id.document_date,
