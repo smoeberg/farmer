@@ -94,7 +94,9 @@ class FarmMeasure(models.Model):
         for line in self.line_ids:
             field = line.crop_cycle_id.field_id
             state = field.farm_bundesland
-            key = state or "unknown"
+            # A missing state must be reported for each affected field. For a
+            # known state, one warning per state is enough for this measure.
+            key = (state, False) if state else (False, field.id)
             if key in seen:
                 continue
             seen.add(key)
