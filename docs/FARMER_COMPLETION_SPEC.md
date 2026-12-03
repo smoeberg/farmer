@@ -85,7 +85,7 @@ Disse funktioner skal ikke genimplementeres uden en konkret audit, der viser en 
 - Ingen kendte kritiske fejl står uden ejer eller plan.
 
 ### GAP-02 – GIS og markgeometri
-**Status:** OPEN  
+**Status:** PARTIAL – import, GeoJSON-lagring og arealberegning findes allerede  
 **Modul:** Vurder separat modul `farm_gis` eller en velbegrundet udvidelse af `farm_core`.  
 **Formål:** Understøtte reelle markpolygoner og geografisk visning.
 
