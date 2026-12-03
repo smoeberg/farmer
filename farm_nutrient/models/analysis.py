@@ -90,7 +90,7 @@ class FarmFertilizerAnalysis(models.Model):
         return True
 
     def write(self, vals):
-        if "state" in vals and not self.env.context.get("_allow_fertilizer_analysis_transition"):
+        if set(vals) & {"state", "reviewed_by_id", "reviewed_on"} and not self.env.context.get("_allow_fertilizer_analysis_transition"):
             raise UserError(_("Use the evidence workflow buttons to change the verification state."))
         if any(rec.state == "verified" for rec in self):
             raise UserError(_("Verified evidence is immutable. Create a new analysis record instead."))
