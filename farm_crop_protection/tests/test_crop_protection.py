@@ -4,7 +4,7 @@ import io
 import json
 from datetime import date
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import Form, tagged
 
 from odoo.addons.farm_core.tests.common import FarmCase
@@ -504,6 +504,32 @@ class TestCropProtection(FarmCase):
         self.assertIn("Wirkstoffe", header)
         self.assertIn("Abstand Gewässer (m)", header)
         self.assertIn("Demostrobin 250 g/l", row)
+
+
+    def test_ppp_application_records_are_server_generated_and_read_only(self):
+        user = self.env["res.users"].create({
+            "name": "Feldarbeiter records", "login": "feld_records",
+            "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id,
+                                  self.env.ref("base.group_user").id])]})
+        measure = self._spray(self.carrot_cycle, self.fungicide, 1.2)
+        # A normal stock user can perform the approved workflow. The immutable
+        # compliance row is created by the trusted server-side hook using sudo.
+        measure.with_user(user).action_confirm()
+        record = measure.ppp_application_ids
+        self.assertEqual(len(record), 1)
+
+        forged = {
+            "measure_id": measure.id,
+            "crop_cycle_id": self.carrot_cycle.id,
+            "date": measure.date_start.date(),
+            "product_id": self.fungicide.id,
+        }
+        with self.assertRaises(AccessError):
+            self.env["farm.ppp.application"].with_user(user).create(forged)
+        with self.assertRaises(AccessError):
+            record.with_user(user).write({"target": "forged"})
+        with self.assertRaises(AccessError):
+            record.with_user(user).unlink()
 
 
 @tagged("post_install", "-at_install", "farm")
