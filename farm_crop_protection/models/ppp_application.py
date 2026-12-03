@@ -87,7 +87,9 @@ class FarmPppApplication(models.Model):
                     "harvest_allowed_from": day + timedelta(days=days),
                     "override_reason": measure.ppp_override_reason if measure.ppp_override_by_id else False,
                 })
-        return self.create(vals_list)
+        # Compliance records are generated only by this trusted server-side flow.
+        # Ordinary users have read-only ACLs on the record model.
+        return self.sudo().create(vals_list)
 
 
 class FarmCropCycle(models.Model):
