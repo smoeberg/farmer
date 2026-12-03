@@ -50,7 +50,7 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if rec.state != "draft":
                 raise UserError(_("Only draft analyses can be submitted."))
-            rec.with_context(allow_analysis_transition=True).write({"state": "supplied"})
+            super(FarmFertilizerAnalysis, rec).write({"state": "supplied"})
         return True
 
     def action_mark_reviewed(self):
@@ -58,7 +58,7 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if rec.state != "supplied":
                 raise UserError(_("Only submitted analyses can be marked as reviewed."))
-            rec.with_context(allow_analysis_transition=True).write({
+            super(FarmFertilizerAnalysis, rec).write({
                 "state": "reviewed",
                 "reviewed_by_id": self.env.user.id,
                 "reviewed_on": fields.Datetime.now(),
@@ -70,11 +70,11 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if rec.state != "reviewed":
                 raise UserError(_("Only reviewed analyses can be verified."))
-            rec.with_context(allow_analysis_transition=True).write({"state": "verified"})
+            super(FarmFertilizerAnalysis, rec).write({"state": "verified"})
         return True
 
     def write(self, vals):
-        if any(rec.state == "verified" for rec in self) and not self.env.context.get("allow_analysis_transition"):
+        if any(rec.state == "verified" for rec in self):
             raise UserError(_("Verified fertilizer analyses are immutable."))
         if "state" in vals and not self.env.context.get("allow_analysis_transition"):
             raise UserError(_("Use the analysis workflow actions to change its state."))
