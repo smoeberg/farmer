@@ -3,7 +3,7 @@
     "author": "Eira-Systems",
     "website": "https://eira-systems.eu",
     "maintainer": "Eira-Systems",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.2.2",
     "category": "Inventory/Agriculture",
     "summary": "Fertilizer requirement (Düngebedarfsermittlung), checks on every fertilizer "
                "application, § 10 records and the Anlage 5 annual summary (German DüV)",
@@ -17,6 +17,7 @@
         "data/organic_associations.xml",
         "data/nmin_sh.xml",
         "views/nutrient_views.xml",
+        "views/state_rule_views.xml",
         "report/anlage5_report.xml",
         "report/nutrient_passport.xml",
     ],

@@ -1,5 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
 access_farm_nutrient_rule_set_user,farm.nutrient.rule.set.user,farm.nutrient.rule.set,stock.group_stock_user,r,
+access_farm_nutrient_state_rule_set_user,farm.nutrient.state.rule.set.user,farm.nutrient.state.rule.set,stock.group_stock_user,r,
+access_farm_nutrient_state_rule_set_manager,farm.nutrient.state.rule.set.manager,farm.nutrient.state.rule.set,stock.group_stock_manager,crud,
 access_farm_nutrient_crop_value_user,farm.nutrient.crop.value.user,farm.nutrient.crop.value,stock.group_stock_user,r,
 access_farm_nutrient_blackout_user,farm.nutrient.blackout.user,farm.nutrient.blackout,stock.group_stock_user,r,
 access_farm_nutrient_plan_user,farm.nutrient.plan.user,farm.nutrient.plan,stock.group_stock_user,cru,
