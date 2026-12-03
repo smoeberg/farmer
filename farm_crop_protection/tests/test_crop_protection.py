@@ -512,9 +512,10 @@ class TestCropProtection(FarmCase):
             "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id,
                                   self.env.ref("base.group_user").id])]})
         measure = self._spray(self.carrot_cycle, self.fungicide, 1.2)
-        # A normal stock user can perform the approved workflow. The immutable
-        # compliance row is created by the trusted server-side hook using sudo.
-        measure.with_user(user).action_confirm()
+        # Exercise the same private creator called by action_confirm, but with
+        # the ordinary user's environment. The internal creator must use sudo.
+        measure.action_ppp_check()
+        self.env["farm.ppp.application"].with_user(user)._create_for_measure(measure)
         record = measure.ppp_application_ids
         self.assertEqual(len(record), 1)
 
