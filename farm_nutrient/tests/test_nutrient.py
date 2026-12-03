@@ -574,4 +574,4 @@ class TestNutrient(FarmCase):
         self.assertEqual(record.analysis_issuer, "Independent laboratory")
         self.assertEqual(record.analysis_reference, "LAB-2027-0042")
         self.assertEqual(record.analysis_date, date(2027, 3, 1))
-        self.assertEqual(record.analysis_n_total_pct, 27.0)
+        self.assertEqual(record.analysis_n_total_pct, 27.0)\n        self.assertEqual(record.analysis_state, "verified")
