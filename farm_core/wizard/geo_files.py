@@ -99,24 +99,38 @@ def to_geojson(rings):
 def _read_shp(data):
     if len(data) < 100 or struct.unpack(">i", data[:4])[0] != 9994:
         raise GeoFileError("not a shapefile (.shp)")
+    declared_size = struct.unpack(">i", data[24:28])[0] * 2
+    if declared_size < 100 or declared_size > len(data):
+        raise GeoFileError("shapefile header has an invalid file length")
     shapes = []
     pos = 100
-    while pos + 8 <= len(data):
+    while pos < declared_size:
+        if pos + 8 > declared_size:
+            raise GeoFileError("truncated shapefile record header")
         _num, length = struct.unpack(">ii", data[pos:pos + 8])
+        if length < 2 or pos + 8 + length * 2 > declared_size:
+            raise GeoFileError("shapefile record has an invalid length")
         content = data[pos + 8:pos + 8 + length * 2]
         pos += 8 + length * 2
-        if len(content) < 4:
-            break
         shape_type = struct.unpack("<i", content[:4])[0]
         if shape_type == 0:
             shapes.append([])
             continue
         if shape_type not in (5, 15, 25):
             raise GeoFileError("shape type %s is not a polygon" % shape_type)
+        if len(content) < 44:
+            raise GeoFileError("truncated polygon record")
         num_parts, num_points = struct.unpack("<ii", content[36:44])
-        parts = list(struct.unpack("<%di" % num_parts, content[44:44 + 4 * num_parts]))
+        if num_parts < 1 or num_points < 4:
+            raise GeoFileError("polygon record has no complete rings")
         start = 44 + 4 * num_parts
-        flat = struct.unpack("<%dd" % (2 * num_points), content[start:start + 16 * num_points])
+        expected_size = start + 16 * num_points
+        if expected_size != len(content):
+            raise GeoFileError("polygon record has an inconsistent point count")
+        parts = list(struct.unpack("<%di" % num_parts, content[44:start]))
+        if parts[0] != 0 or any(a >= b for a, b in zip(parts, parts[1:])) or parts[-1] >= num_points:
+            raise GeoFileError("polygon record has invalid ring offsets")
+        flat = struct.unpack("<%dd" % (2 * num_points), content[start:])
         points = list(zip(flat[0::2], flat[1::2]))
         rings = []
         for i, first in enumerate(parts):
@@ -124,8 +138,10 @@ def _read_shp(data):
             ring = points[first:last]
             if len(ring) > 1 and ring[0] == ring[-1]:
                 ring = ring[:-1]
-            if len(ring) >= 3:
-                rings.append(ring)
+            if len(ring) < 3:
+                raise GeoFileError("polygon record contains a ring with fewer than three points")
+            rings.append(ring)
+        validate_rings(rings)
         shapes.append(rings)
     return shapes
 
