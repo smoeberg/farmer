@@ -1,7 +1,7 @@
 """Phase 3: DüV fertilizer requirement, checks, records and Anlage 5."""
 from datetime import date, datetime, timedelta
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, tagged
 
 from odoo.addons.farm_core.tests.common import FarmCase
@@ -498,3 +498,29 @@ class TestNutrient(FarmCase):
         other = self.cycles.filtered(lambda c: c.bed_id.field_id == self.field and c != self.cycle)[:1]
         self.assertTrue(other)
         self.assertEqual(self._plan(cycle=other, approve=False).nmin, 31.0)
+
+
+    def test_nutrient_application_records_are_server_generated_and_read_only(self):
+        user = self.env["res.users"].create({
+            "name": "Feldarbeiter nutrient records", "login": "feld_nutrient_records",
+            "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id,
+                                  self.env.ref("base.group_user").id])]})
+        measure = self._fert_measure(self.kas, 150)
+        # This dose is below the no-plan blocking threshold. The ordinary stock
+        # user can book it, while the immutable legal record is created internally.
+        measure.with_user(user).action_confirm()
+        record = measure.nutrient_application_ids
+        self.assertEqual(len(record), 1)
+
+        forged = {
+            "measure_id": measure.id,
+            "crop_cycle_id": self.cycle.id,
+            "date": measure.date_start.date(),
+            "product_id": self.kas.id,
+        }
+        with self.assertRaises(AccessError):
+            self.env["farm.nutrient.application"].with_user(user).create(forged)
+        with self.assertRaises(AccessError):
+            record.with_user(user).write({"product_name": "forged"})
+        with self.assertRaises(AccessError):
+            record.with_user(user).unlink()
