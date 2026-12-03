@@ -16,6 +16,11 @@ Repoets rod er en Odoo **addons-sti**: læg den i `--addons-path`.
 | `archive/farm_prototype_a/` | Prototype A | Første prototype, erstattet af `farm_core`. Uden for addons-stien |
 | `docs/` | — | Specifikationer, review-svar og roadmap |
 
+## Udvikling og produktionsmodning
+
+- [Komplet udviklings- og produktionsspecifikation](docs/FARMER_COMPLETION_SPEC.md)
+- [Første baseline-audit](docs/FARMER_BASELINE_AUDIT.md)
+
 ## Krav
 
 - Odoo 20 **Community** (alle afhængigheder er LGPL-moduler fra odoo/odoo 20.0, også `project_stock_account`): `stock_account`, `project_stock_account`, `hr_timesheet`, `maintenance`, `sale_stock` (kun `farm_bi`)
