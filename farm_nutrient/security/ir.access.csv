@@ -20,5 +20,5 @@ access_farm_nmin_region_user,farm.nmin.region.user,farm.nmin.region,stock.group_
 access_farm_nmin_region_manager,farm.nmin.region.manager,farm.nmin.region,stock.group_stock_manager,crud,
 access_farm_nmin_reference_user,farm.nmin.reference.user,farm.nmin.reference,stock.group_stock_user,r,
 access_farm_nmin_reference_manager,farm.nmin.reference.manager,farm.nmin.reference,stock.group_stock_manager,crud,
-access_farm_fertilizer_analysis_user,farm.fertilizer.analysis.user,farm.fertilizer.analysis,stock.group_stock_user,r,
+access_farm_fertilizer_analysis_user,farm.fertilizer.analysis.user,farm.fertilizer.analysis,stock.group_stock_user,cru,
 access_farm_fertilizer_analysis_manager,farm.fertilizer.analysis.manager,farm.fertilizer.analysis,stock.group_stock_manager,crud,
