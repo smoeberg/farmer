@@ -50,6 +50,8 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if rec.state != "draft":
                 raise UserError(_("Only draft analyses can be submitted."))
+            if not (rec.document or rec.source_url):
+                raise ValidationError(_("Attach the certificate or provide its source URL before submitting evidence."))
             super(FarmFertilizerAnalysis, rec).write({"state": "supplied"})
         return True
 
