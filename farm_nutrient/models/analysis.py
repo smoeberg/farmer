@@ -35,6 +35,12 @@ class FarmFertilizerAnalysis(models.Model):
     reviewed_on = fields.Datetime(readonly=True, copy=False)
     review_note = fields.Text()
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals["state"] = "draft"
+        return super().create(vals_list)
+
     @api.constrains("valid_from", "valid_to", "n_total_pct", "n_available_pct", "nh4_pct", "p2o5_pct", "k2o_pct", "dry_matter_pct")
     def _check_analysis_values(self):
         for rec in self:
@@ -58,7 +64,7 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if not (rec.document or rec.source_url or rec.document_reference):
                 raise ValidationError(_("Attach the certificate or provide a source reference before submission."))
-            rec.state = "supplied"
+            rec.with_context(_allow_fertilizer_analysis_transition=True).write({"state": "supplied"})
         return True
 
     def action_mark_reviewed(self):
@@ -67,7 +73,7 @@ class FarmFertilizerAnalysis(models.Model):
         for rec in self:
             if rec.state not in ("supplied", "reviewed"):
                 raise UserError(_("Only supplied evidence can be reviewed."))
-            rec.write({"state": "reviewed", "reviewed_by_id": self.env.user.id,
+            rec.with_context(_allow_fertilizer_analysis_transition=True).write({"state": "reviewed", "reviewed_by_id": self.env.user.id,
                        "reviewed_on": fields.Datetime.now()})
         return True
 
@@ -79,12 +85,13 @@ class FarmFertilizerAnalysis(models.Model):
                 raise UserError(_("Review the evidence before verifying it."))
             if not (rec.document or rec.source_url or rec.document_reference):
                 raise ValidationError(_("Verified evidence must retain a document or source reference."))
-            rec.write({"state": "verified", "reviewed_by_id": self.env.user.id,
+            rec.with_context(_allow_fertilizer_analysis_transition=True).write({"state": "verified", "reviewed_by_id": self.env.user.id,
                        "reviewed_on": fields.Datetime.now()})
         return True
 
     def write(self, vals):
-        if any(rec.state == "verified" for rec in self) and set(vals) - {"state", "reviewed_by_id",
-                                                                          "reviewed_on", "review_note"}:
+        if "state" in vals and not self.env.context.get("_allow_fertilizer_analysis_transition"):
+            raise UserError(_("Use the evidence workflow buttons to change the verification state."))
+        if any(rec.state == "verified" for rec in self):
             raise UserError(_("Verified evidence is immutable. Create a new analysis record instead."))
         return super().write(vals)
