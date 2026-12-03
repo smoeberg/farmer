@@ -186,7 +186,7 @@ class FarmNutrientAnnual(models.Model):
         ("Behandelte Fläche (ha)", lambda r: r.area_ha),
         ("Kultur", lambda r: r.crop_cycle_id.product_id.display_name),
         ("Düngemittel", lambda r: r.product_name),
-        ("Qualitätsnachweis-Status", lambda r: dict(r._fields["analysis_state"].selection).get(r.analysis_state, "")),
+        ("Qualitätsnachweis-Status", lambda r: r.analysis_state or ""),
         ("Qualitätsnachweis-Aussteller", lambda r: r.analysis_issuer),
         ("Qualitätsnachweis-Referenz", lambda r: r.analysis_reference),
         ("Qualitätsnachweis-Datum", lambda r: r.analysis_date and r.analysis_date.strftime("%d.%m.%Y")),
