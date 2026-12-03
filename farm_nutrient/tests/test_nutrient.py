@@ -563,8 +563,10 @@ class TestNutrient(FarmCase):
             "n_total_pct": 27.0,
             "n_available_pct": 27.0,
             "p2o5_pct": 0.0,
-            "state": "verified",
         })
+        analysis.action_mark_supplied()
+        analysis.sudo().action_mark_reviewed()
+        analysis.sudo().action_verify()
         self.kas.product_tmpl_id.farm_analysis_id = analysis
         measure = self._fert_measure(self.kas, 100)
         records = self.env["farm.nutrient.application"]._create_for_measure(measure)
