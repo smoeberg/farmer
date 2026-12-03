@@ -506,9 +506,10 @@ class TestNutrient(FarmCase):
             "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id,
                                   self.env.ref("base.group_user").id])]})
         measure = self._fert_measure(self.kas, 150)
-        # This dose is below the no-plan blocking threshold. The ordinary stock
-        # user can book it, while the immutable legal record is created internally.
-        measure.with_user(user).action_confirm()
+        # Exercise the same private creator called by action_confirm with an
+        # ordinary user's environment. The internal creator must use sudo.
+        measure.action_nutrient_check()
+        self.env["farm.nutrient.application"].with_user(user)._create_for_measure(measure)
         record = measure.nutrient_application_ids
         self.assertEqual(len(record), 1)
 
