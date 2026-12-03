@@ -144,6 +144,8 @@
                 <field name="bed_id"/>
                 <field name="crop_cycle_id" optional="show"/>
                 <field name="product_name"/>
+                <field name="analysis_state" optional="show"/>
+                <field name="analysis_reference" optional="hide"/>
                 <field name="fertilizer_kind" optional="show"/>
                 <field name="quantity"/>
                 <field name="uom_id"/>
@@ -466,6 +468,8 @@
                             <field name="farm_bioabfv"/>
                             <field name="farm_bioabfv_low_metal" invisible="not farm_bioabfv"/>
                             <field name="farm_quality_reference"/>
+                            <field name="farm_analysis_id"/>
+                            <field name="farm_analysis_ids" readonly="1"/>
                             <field name="farm_quality_assured"/>
                             <field name="farm_own_production"/>
                             <field name="farm_association_ids" widget="many2many_tags"/>
