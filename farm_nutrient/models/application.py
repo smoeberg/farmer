@@ -109,7 +109,9 @@ class FarmNutrientApplication(models.Model):
                     "plan_id": cycle.nutrient_plan_id.id,
                     "override_reason": measure.nutrient_override_reason if measure.nutrient_override_by_id else False,
                 })
-        return self.create(vals_list)
+        # Compliance records are generated only by this trusted server-side flow.
+        # Ordinary users have read-only ACLs on the record model.
+        return self.sudo().create(vals_list)
 
 
 class FarmNutrientCheck(models.Model):
