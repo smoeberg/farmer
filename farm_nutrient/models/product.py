@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models\nfrom odoo.exceptions import ValidationError
 
 from .rules import ANLAGE3_DEFAULT_PCT, FERTILIZER_KINDS
 
@@ -38,6 +38,12 @@ class ProductTemplate(models.Model):
                                  help="Code of the crop in the DüV rule set (Anlage 4 Tabelle 4), e.g. moehren_wasch.")
     farm_p2o5_removal_per_dt = fields.Float("P2O5 removal (kg per dt yield)", digits=(16, 3),
                                             help="Used for the phosphate requirement (removal with the harvest).")
+
+    @api.constrains("farm_analysis_id")
+    def _check_farm_analysis_product(self):
+        for rec in self:
+            if rec.farm_analysis_id and rec.farm_analysis_id.product_tmpl_id != rec:
+                raise ValidationError(_("The selected quality analysis belongs to another product."))
 
     @api.depends("farm_n_per_unit", "farm_p2o5_per_unit")
     def _compute_farm_is_fertilizer(self):
