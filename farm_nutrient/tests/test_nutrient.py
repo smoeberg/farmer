@@ -264,6 +264,9 @@ class TestNutrient(FarmCase):
         form.crop_cycle_id = self.cycle
         form.product_id = self.kas
         form.dose_per_ha = 100
+        # Keep this compliance test independent of the CI runner's current date.
+        # 15 April is outside the DüV winter blackout period.
+        form.date = datetime(2027, 4, 15, 8, 0)
         action = form.save().action_save()
         measure = self.env["farm.measure"].browse(action["res_id"])
         self.assertEqual(measure.measure_type, "fertilize")
