@@ -8,3 +8,4 @@ from . import application
 from . import state_rules
 from . import annual
 from . import nmin_reference
+from . import analysis

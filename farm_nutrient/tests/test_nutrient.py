@@ -528,3 +528,53 @@ class TestNutrient(FarmCase):
             record.with_user(user).write({"product_name": "forged"})
         with self.assertRaises(AccessError):
             record.with_user(user).unlink()
+
+
+    def test_fertilizer_analysis_requires_reference_and_verification(self):
+        analysis = self.env["farm.fertilizer.analysis"].create({
+            "name": "KAS supplier certificate",
+            "product_tmpl_id": self.kas.product_tmpl_id.id,
+            "issuer": "Test laboratory",
+            "document_date": date(2027, 3, 1),
+            "n_total_pct": 27.0,
+            "n_available_pct": 27.0,
+        })
+        with self.assertRaises(ValidationError):
+            analysis.action_mark_supplied()
+        analysis.source_url = "https://example.invalid/certificate/123"
+        analysis.action_mark_supplied()
+        self.assertEqual(analysis.state, "supplied")
+        analysis.sudo().action_mark_reviewed()
+        self.assertEqual(analysis.state, "reviewed")
+        analysis.sudo().action_verify()
+        self.assertEqual(analysis.state, "verified")
+        self.assertTrue(analysis.reviewed_by_id)
+        with self.assertRaises(UserError):
+            analysis.write({"n_total_pct": 26.0})
+
+    def test_application_keeps_quality_evidence_snapshot(self):
+        analysis = self.env["farm.fertilizer.analysis"].create({
+            "name": "KAS batch certificate",
+            "product_tmpl_id": self.kas.product_tmpl_id.id,
+            "issuer": "Independent laboratory",
+            "document_reference": "LAB-2027-0042",
+            "document_date": date(2027, 3, 1),
+            "source_url": "https://example.invalid/lab/0042",
+            "n_total_pct": 27.0,
+            "n_available_pct": 27.0,
+            "p2o5_pct": 0.0,
+        })
+        analysis.action_mark_supplied()
+        analysis.sudo().action_mark_reviewed()
+        analysis.sudo().action_verify()
+        self.kas.product_tmpl_id.farm_analysis_id = analysis
+        measure = self._fert_measure(self.kas, 100)
+        records = self.env["farm.nutrient.application"]._create_for_measure(measure)
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record.analysis_id, analysis)
+        self.assertEqual(record.analysis_issuer, "Independent laboratory")
+        self.assertEqual(record.analysis_reference, "LAB-2027-0042")
+        self.assertEqual(record.analysis_date, date(2027, 3, 1))
+        self.assertEqual(record.analysis_n_total_pct, 27.0)
+        self.assertEqual(record.analysis_state, "verified")

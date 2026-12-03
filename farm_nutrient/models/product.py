@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 from .rules import ANLAGE3_DEFAULT_PCT, FERTILIZER_KINDS
 
@@ -26,6 +27,11 @@ class ProductTemplate(models.Model):
     farm_bioabfv_low_metal = fields.Boolean(
         "Heavy metals below § 4 (3) Satz 2 BioAbfV",
         help="Per the supplier's analysis: allows 30 instead of 20 t dry matter per ha in three years.")
+    farm_analysis_ids = fields.One2many("farm.fertilizer.analysis", "product_tmpl_id", "Quality analyses")
+    farm_analysis_id = fields.Many2one(
+        "farm.fertilizer.analysis", "Current quality analysis",
+        domain="[('product_tmpl_id', '=', id)]",
+        help="Supporting evidence only; it does not automatically overwrite nutrient master values.")
     farm_quality_reference = fields.Char(
         "Quality document", help="Prüfzeugnis / delivery note with the analysis (BioAbfV, DüMV, RAL/BGK).")
     farm_is_fertilizer = fields.Boolean("Fertilizer", compute="_compute_farm_is_fertilizer", store=True)
@@ -33,6 +39,12 @@ class ProductTemplate(models.Model):
                                  help="Code of the crop in the DüV rule set (Anlage 4 Tabelle 4), e.g. moehren_wasch.")
     farm_p2o5_removal_per_dt = fields.Float("P2O5 removal (kg per dt yield)", digits=(16, 3),
                                             help="Used for the phosphate requirement (removal with the harvest).")
+
+    @api.constrains("farm_analysis_id")
+    def _check_farm_analysis_product(self):
+        for rec in self:
+            if rec.farm_analysis_id and rec.farm_analysis_id.product_tmpl_id != rec:
+                raise ValidationError(_("The selected quality analysis belongs to another product."))
 
     @api.depends("farm_n_per_unit", "farm_p2o5_per_unit")
     def _compute_farm_is_fertilizer(self):

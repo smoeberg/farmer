@@ -17,6 +17,7 @@
         "data/organic_associations.xml",
         "data/nmin_sh.xml",
         "views/nutrient_views.xml",
+        "views/fertilizer_analysis_views.xml",
         "views/state_rule_views.xml",
         "report/anlage5_report.xml",
         "report/nutrient_passport.xml",
