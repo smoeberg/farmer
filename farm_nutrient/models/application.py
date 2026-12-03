@@ -41,6 +41,15 @@ class FarmNutrientApplication(models.Model):
     bioabfv = fields.Boolean("Bio-waste (BioAbfV)", readonly=True)
     dry_matter_t = fields.Float("Dry matter (t)", digits=(16, 3), readonly=True)
     quality_reference = fields.Char("Quality document", readonly=True)
+    analysis_id = fields.Many2one("farm.fertilizer.analysis", "Quality analysis used", readonly=True, ondelete="restrict")
+    analysis_state = fields.Selection(related="analysis_id.state", string="Analysis status", readonly=True)
+    analysis_issuer = fields.Char("Analysis issuer snapshot", readonly=True)
+    analysis_reference = fields.Char("Analysis reference snapshot", readonly=True)
+    analysis_date = fields.Date("Analysis date snapshot", readonly=True)
+    analysis_source_url = fields.Char("Analysis source snapshot", readonly=True)
+    analysis_n_total_pct = fields.Float("Analysis total N (%)", readonly=True, digits=(16, 4))
+    analysis_available_n_pct = fields.Float("Analysis available N (%)", readonly=True, digits=(16, 4))
+    analysis_p2o5_pct = fields.Float("Analysis P2O5 (%)", readonly=True, digits=(16, 4))
     fresh_mass_t = fields.Float("Fresh mass (t)", digits=(16, 3), readonly=True)
     own_production = fields.Boolean("Produced on the farm", readonly=True)
     n_total_ha = fields.Float("Total N (kg/ha)", digits=(16, 2), readonly=True)
@@ -101,6 +110,14 @@ class FarmNutrientApplication(models.Model):
                     "bioabfv": tmpl.farm_bioabfv,
                     "dry_matter_t": tmpl._farm_dry_matter_t(qty) or 0.0,
                     "quality_reference": tmpl.farm_quality_reference,
+                    "analysis_id": tmpl.farm_analysis_id.id,
+                    "analysis_issuer": tmpl.farm_analysis_id.issuer,
+                    "analysis_reference": tmpl.farm_analysis_id.document_reference,
+                    "analysis_date": tmpl.farm_analysis_id.document_date,
+                    "analysis_source_url": tmpl.farm_analysis_id.source_url,
+                    "analysis_n_total_pct": tmpl.farm_analysis_id.n_total_pct,
+                    "analysis_available_n_pct": tmpl.farm_analysis_id.n_available_pct,
+                    "analysis_p2o5_pct": tmpl.farm_analysis_id.p2o5_pct,
                     "fresh_mass_t": tmpl._farm_fresh_mass_t(qty) or 0.0,
                     "own_production": tmpl.farm_own_production,
                     "n_total_ha": nut["n_total"] / area,
