@@ -125,7 +125,7 @@ def _read_shp(data):
             raise GeoFileError("polygon record has no complete rings")
         start = 44 + 4 * num_parts
         expected_size = start + 16 * num_points
-        if expected_size != len(content):
+        if expected_size > len(content):
             raise GeoFileError("polygon record has an inconsistent point count")
         parts = list(struct.unpack("<%di" % num_parts, content[44:start]))
         if parts[0] != 0 or any(a >= b for a, b in zip(parts, parts[1:])) or parts[-1] >= num_points:
