@@ -166,6 +166,11 @@ class TestFieldImport(FarmCase):
         with self.assertRaises(geo_files.GeoFileError):
             geo_files.read_geojson(json.dumps(document(valid, "Point")).encode())
 
+    def test_rejects_truncated_shapefile(self):
+        shp = make_shp([[square(500000, 5800000, 100)]])
+        with self.assertRaises(geo_files.GeoFileError):
+            geo_files._read_shp(shp[:-12])
+
     def test_errors(self):
         with self.assertRaises(UserError):
             self._wizard(b"Kultur;Menge\nMoehre;3\n", "x.csv").action_preview()
