@@ -24,7 +24,7 @@
                 <table t-if="nrec" class="table table-sm">
                     <thead><tr><th>Date</th><th>Bed</th><th>Fertilizer</th><th class="text-end">Quantity</th>
                         <th class="text-end">Total N kg</th><th class="text-end">Available N kg</th>
-                        <th class="text-end">P2O5 kg</th><th/></tr></thead>
+                        <th class="text-end">P2O5 kg</th><th>Quality evidence</th><th/></tr></thead>
                     <tbody>
                         <tr t-foreach="nrec" t-as="r">
                             <td><span t-field="r.date"/></td>
@@ -34,6 +34,7 @@
                             <td class="text-end" t-out="'%.2f' % r.n_total_kg"/>
                             <td class="text-end" t-out="'%.2f' % r.n_available_kg"/>
                             <td class="text-end" t-out="'%.2f' % r.p2o5_kg"/>
+                            <td><t t-if="r.analysis_reference"><t t-out="r.analysis_reference"/> (<t t-out="r.analysis_state"/>)</t><t t-else="">not linked</t></td>
                             <td><t t-if="r.state == 'reversed'">reversed</t></td>
                         </tr>
                     </tbody>
