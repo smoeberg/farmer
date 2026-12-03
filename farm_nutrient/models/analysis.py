@@ -16,7 +16,7 @@ class FarmFertilizerAnalysis(models.Model):
         ("reviewed", "Reviewed"),
         ("verified", "Verified"),
         ("rejected", "Rejected"),
-    ], required=True, default="draft", tracking=True)
+    ], required=True, default="draft")
     issuer = fields.Char("Issuer / laboratory", required=True)
     document_reference = fields.Char("Certificate / report number")
     document_date = fields.Date(required=True)
@@ -35,13 +35,16 @@ class FarmFertilizerAnalysis(models.Model):
     reviewed_on = fields.Datetime(readonly=True, copy=False)
     review_note = fields.Text()
 
-    _sql_constraints = [
-        ("valid_dates", "CHECK(valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from)",
-         "The end of the validity period cannot precede its start."),
-        ("nonnegative_values", "CHECK(n_total_pct >= 0 AND n_available_pct >= 0 AND nh4_pct >= 0 AND "
-         "p2o5_pct >= 0 AND k2o_pct >= 0 AND dry_matter_pct >= 0)",
-         "Analysis values cannot be negative."),
-    ]
+    @api.constrains("valid_from", "valid_to", "n_total_pct", "n_available_pct", "nh4_pct", "p2o5_pct", "k2o_pct", "dry_matter_pct")
+    def _check_analysis_values(self):
+        for rec in self:
+            if rec.valid_from and rec.valid_to and rec.valid_to < rec.valid_from:
+                raise ValidationError(_("The end of the validity period cannot precede its start."))
+            for field_name in ("n_total_pct", "n_available_pct", "nh4_pct", "p2o5_pct", "k2o_pct",
+                               "dry_matter_pct"):
+                value = getattr(rec, field_name)
+                if value < 0 or value > 100:
+                    raise ValidationError(_("Analysis percentage values must be between 0 and 100."))
 
     @api.constrains("n_total_pct", "n_available_pct", "nh4_pct", "p2o5_pct", "k2o_pct", "dry_matter_pct")
     def _check_percentages(self):
