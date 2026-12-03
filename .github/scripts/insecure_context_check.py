@@ -13,12 +13,23 @@ base = sys.argv[1]
 chrome = subprocess.Popen(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--remote-debugging-port=9333", "--remote-allow-origins=*",
                            "--user-data-dir=/tmp/insecure_check_profile", "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 try:
-    for _ in range(50):
+    tabs = None
+    last_error = None
+    for _ in range(100):
+        if chrome.poll() is not None:
+            sys.exit(f"Chrome exited before DevTools was ready (exit {chrome.returncode})")
         try:
-            tabs = json.load(urllib.request.urlopen("http://127.0.0.1:9333/json")); break
-        except Exception:
-            time.sleep(0.2)
-    ws = websocket.create_connection([t for t in tabs if t["type"] == "page"][0]["webSocketDebuggerUrl"])
+            with urllib.request.urlopen("http://127.0.0.1:9333/json", timeout=1) as response:
+                tabs = json.load(response)
+            if any(t.get("type") == "page" for t in tabs):
+                break
+        except Exception as exc:
+            last_error = repr(exc)
+        time.sleep(0.2)
+    page_tabs = [t for t in (tabs or []) if t.get("type") == "page"]
+    if not page_tabs:
+        sys.exit(f"Chrome DevTools did not expose a page after 20s; last error: {last_error}")
+    ws = websocket.create_connection(page_tabs[0]["webSocketDebuggerUrl"], timeout=10)
     n = [0]; logs = []
     def cmd(method, **params):
         n[0] += 1; ws.send(json.dumps({"id": n[0], "method": method, "params": params}))

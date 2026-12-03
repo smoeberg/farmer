@@ -3,7 +3,7 @@ access_farm_nutrient_rule_set_user,farm.nutrient.rule.set.user,farm.nutrient.rul
 access_farm_nutrient_crop_value_user,farm.nutrient.crop.value.user,farm.nutrient.crop.value,stock.group_stock_user,r,
 access_farm_nutrient_blackout_user,farm.nutrient.blackout.user,farm.nutrient.blackout,stock.group_stock_user,r,
 access_farm_nutrient_plan_user,farm.nutrient.plan.user,farm.nutrient.plan,stock.group_stock_user,cru,
-access_farm_nutrient_application_user,farm.nutrient.application.user,farm.nutrient.application,stock.group_stock_user,cr,
+access_farm_nutrient_application_user,farm.nutrient.application.user,farm.nutrient.application,stock.group_stock_user,r,
 access_farm_nutrient_check_user,farm.nutrient.check.user,farm.nutrient.check,stock.group_stock_user,r,
 access_farm_nutrient_annual_user,farm.nutrient.annual.user,farm.nutrient.annual,stock.group_stock_user,r,
 access_farm_nutrient_annual_line_user,farm.nutrient.annual.line.user,farm.nutrient.annual.line,stock.group_stock_user,r,
