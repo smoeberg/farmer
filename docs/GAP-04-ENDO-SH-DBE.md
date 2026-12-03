@@ -145,3 +145,45 @@ Proceed first with G04-01 through G04-05 inside the existing module. Treat
 G04-06 as an integration discovery task, not as permission to guess an API.
 No statutory threshold or legal interpretation is introduced by this
 specification.
+
+
+## Implementation progress (PR #4)
+
+### G04-01 — structured fertilizer quality evidence (first slice)
+
+Implemented on the feature branch:
+- New `farm.fertilizer.analysis` model linked to a fertilizer product.
+- Issuer/laboratory, document reference/date, validity dates, source URL and
+  attached certificate file.
+- Structured analysis values for total N, available N, NH4-N, P2O5, K2O and
+  dry matter.
+- Explicit workflow: draft → supplied → reviewed → verified. Submission
+  requires a retained document or source reference; review/verification is
+  restricted to stock managers; verified records cannot be edited.
+- Product master can select a supporting analysis. This is evidence metadata
+  only: it does not silently overwrite the operational nutrient values.
+- Fertilizer application records copy the selected analysis identity and key
+  evidence values at booking time, so later product-master selection changes
+  do not rewrite the recorded reference.
+- User/manager ACLs, configuration screen and regression tests added.
+
+**Important boundary:** the selected analysis is not yet used to calculate the
+fertilizer dose or nutrient quantities. The existing product master remains the
+operational calculation source. The copied analysis values make the evidence
+visible and auditable, but a separate reconciliation step is still required
+before the system can assert that the master values match the certificate.
+
+### Remaining before GAP-04 can be accepted
+
+- [ ] Add delivery/batch-level linkage where products are received in varying
+  compositions; product-level analysis is not sufficient for every material.
+- [ ] Define reconciliation/approval of master nutrient values against the
+  selected certificate, including unit and basis conversions (fresh matter,
+  dry matter, kg, m³).
+- [ ] Verify and harden the complete DBE approval snapshot and source lineage.
+- [ ] Include evidence identifiers/status in all relevant exports and field
+  passport output.
+- [ ] Run the complete CI matrix and fix all failures.
+- [ ] Validate statutory completeness with the competent German advisory body.
+- [ ] Obtain ENDO-SH's official interface contract before implementing an
+  integration adapter.
