@@ -1,4 +1,5 @@
-from odoo import _, api, fields, models\nfrom odoo.exceptions import ValidationError
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
 
 from .rules import ANLAGE3_DEFAULT_PCT, FERTILIZER_KINDS
 
