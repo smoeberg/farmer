@@ -26,6 +26,11 @@ class ProductTemplate(models.Model):
     farm_bioabfv_low_metal = fields.Boolean(
         "Heavy metals below § 4 (3) Satz 2 BioAbfV",
         help="Per the supplier's analysis: allows 30 instead of 20 t dry matter per ha in three years.")
+    farm_analysis_ids = fields.One2many("farm.fertilizer.analysis", "product_tmpl_id", "Quality analyses")
+    farm_analysis_id = fields.Many2one(
+        "farm.fertilizer.analysis", "Current quality analysis",
+        domain="[('product_tmpl_id', '=', id)]",
+        help="Supporting evidence only; it does not automatically overwrite nutrient master values.")
     farm_quality_reference = fields.Char(
         "Quality document", help="Prüfzeugnis / delivery note with the analysis (BioAbfV, DüMV, RAL/BGK).")
     farm_is_fertilizer = fields.Boolean("Fertilizer", compute="_compute_farm_is_fertilizer", store=True)
