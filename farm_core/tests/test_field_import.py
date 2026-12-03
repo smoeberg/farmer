@@ -148,6 +148,29 @@ class TestFieldImport(FarmCase):
         self.assertAlmostEqual(line.area_ha, 1.25)
         self.assertAlmostEqual(line.geometry_area_ha, 1.0, delta=0.01)
 
+    def test_rejects_invalid_geojson_polygons(self):
+        def document(ring, geometry_type="Polygon"):
+            return {"type": "FeatureCollection", "features": [{
+                "type": "Feature", "properties": {"schlagnummer": "9"},
+                "geometry": {"type": geometry_type, "coordinates": [ring]},
+            }]}
+
+        valid = [[10.0, 52.0], [10.001, 52.0], [10.001, 52.001], [10.0, 52.0]]
+        self.assertEqual(len(geo_files.read_geojson(json.dumps(document(valid)).encode())), 1)
+        duplicate = [[10.0, 52.0], [10.0, 52.0], [10.001, 52.0], [10.0, 52.0]]
+        with self.assertRaises(geo_files.GeoFileError):
+            geo_files.read_geojson(json.dumps(document(duplicate)).encode())
+        non_finite = [[10.0, 52.0], [float("nan"), 52.0], [10.001, 52.001], [10.0, 52.0]]
+        with self.assertRaises(geo_files.GeoFileError):
+            geo_files.read_geojson(json.dumps(document(non_finite)).encode())
+        with self.assertRaises(geo_files.GeoFileError):
+            geo_files.read_geojson(json.dumps(document(valid, "Point")).encode())
+
+    def test_rejects_truncated_shapefile(self):
+        shp = make_shp([[square(500000, 5800000, 100)]])
+        with self.assertRaises(geo_files.GeoFileError):
+            geo_files._read_shp(shp[:-12])
+
     def test_errors(self):
         with self.assertRaises(UserError):
             self._wizard(b"Kultur;Menge\nMoehre;3\n", "x.csv").action_preview()

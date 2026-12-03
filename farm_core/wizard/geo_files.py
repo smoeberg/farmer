@@ -43,11 +43,31 @@ def is_geographic(rings, crs):
     return bool(points) and all(-180 <= x <= 180 and -90 <= y <= 90 for x, y in points)
 
 
+def validate_rings(rings):
+    """Reject malformed polygon rings before area calculations or GeoJSON output."""
+    if not rings:
+        raise GeoFileError("polygon has no rings")
+    for index, ring in enumerate(rings, start=1):
+        if len(ring) < 3:
+            raise GeoFileError("ring %s has fewer than three points" % index)
+        if len(set(ring)) < 3:
+            raise GeoFileError("ring %s has fewer than three distinct points" % index)
+        for point in ring:
+            if len(point) != 2 or not all(math.isfinite(value) for value in point):
+                raise GeoFileError("ring %s contains invalid coordinates" % index)
+        if any(ring[i] == ring[(i + 1) % len(ring)] for i in range(len(ring))):
+            raise GeoFileError("ring %s contains consecutive duplicate points" % index)
+        if abs(signed_area(ring)) <= 1e-12:
+            raise GeoFileError("ring %s has zero area" % index)
+    return rings
+
+
 def area_ha(rings, crs):
     """Area in ha of the rings (holes have the opposite orientation to their outer ring).
     Returns (area, approximate) - approximate when the coordinates are lon/lat."""
     if not rings:
         return 0.0, False
+    validate_rings(rings)
     approx = is_geographic(rings, crs)
     if approx:
         lat0 = sum(y for ring in rings for _x, y in ring) / sum(len(r) for r in rings)
@@ -61,6 +81,7 @@ def to_geojson(rings):
     The outer ring is the one with the larger orientation sign of the first ring."""
     if not rings:
         return False
+    validate_rings(rings)
     outer_sign = math.copysign(1, signed_area(rings[0]) or 1)
     polygons = []
     for ring in rings:
@@ -78,24 +99,38 @@ def to_geojson(rings):
 def _read_shp(data):
     if len(data) < 100 or struct.unpack(">i", data[:4])[0] != 9994:
         raise GeoFileError("not a shapefile (.shp)")
+    declared_size = struct.unpack(">i", data[24:28])[0] * 2
+    if declared_size < 100 or declared_size > len(data):
+        raise GeoFileError("shapefile header has an invalid file length")
     shapes = []
     pos = 100
-    while pos + 8 <= len(data):
+    while pos < declared_size:
+        if pos + 8 > declared_size:
+            raise GeoFileError("truncated shapefile record header")
         _num, length = struct.unpack(">ii", data[pos:pos + 8])
+        if length < 2 or pos + 8 + length * 2 > declared_size:
+            raise GeoFileError("shapefile record has an invalid length")
         content = data[pos + 8:pos + 8 + length * 2]
         pos += 8 + length * 2
-        if len(content) < 4:
-            break
         shape_type = struct.unpack("<i", content[:4])[0]
         if shape_type == 0:
             shapes.append([])
             continue
         if shape_type not in (5, 15, 25):
             raise GeoFileError("shape type %s is not a polygon" % shape_type)
+        if len(content) < 44:
+            raise GeoFileError("truncated polygon record")
         num_parts, num_points = struct.unpack("<ii", content[36:44])
-        parts = list(struct.unpack("<%di" % num_parts, content[44:44 + 4 * num_parts]))
+        if num_parts < 1 or num_points < 4:
+            raise GeoFileError("polygon record has no complete rings")
         start = 44 + 4 * num_parts
-        flat = struct.unpack("<%dd" % (2 * num_points), content[start:start + 16 * num_points])
+        expected_size = start + 16 * num_points
+        if expected_size > len(content):
+            raise GeoFileError("polygon record has an inconsistent point count")
+        parts = list(struct.unpack("<%di" % num_parts, content[44:start]))
+        if parts[0] != 0 or any(a >= b for a, b in zip(parts, parts[1:])) or parts[-1] >= num_points:
+            raise GeoFileError("polygon record has invalid ring offsets")
+        flat = struct.unpack("<%dd" % (2 * num_points), content[start:])
         points = list(zip(flat[0::2], flat[1::2]))
         rings = []
         for i, first in enumerate(parts):
@@ -103,8 +138,10 @@ def _read_shp(data):
             ring = points[first:last]
             if len(ring) > 1 and ring[0] == ring[-1]:
                 ring = ring[:-1]
-            if len(ring) >= 3:
-                rings.append(ring)
+            if len(ring) < 3:
+                raise GeoFileError("polygon record contains a ring with fewer than three points")
+            rings.append(ring)
+        validate_rings(rings)
         shapes.append(rings)
     return shapes
 
@@ -229,16 +266,22 @@ def read_geojson(data):
         elif geom.get("type") == "MultiPolygon":
             polygons = geom.get("coordinates") or []
         else:
-            polygons = []
+            raise GeoFileError("feature %s has unsupported geometry type %s" %
+                               (i + 1, geom.get("type") or "null"))
         rings = []
         for poly in polygons:
             for j, ring in enumerate(poly):
-                pts = [(float(p[0]), float(p[1])) for p in ring]
+                try:
+                    pts = [(float(p[0]), float(p[1])) for p in ring]
+                except (TypeError, ValueError, IndexError) as exc:
+                    raise GeoFileError("feature %s contains invalid coordinates" % (i + 1)) from exc
                 if len(pts) > 1 and pts[0] == pts[-1]:
                     pts = pts[:-1]
                 # GeoJSON: outer counter-clockwise, holes clockwise - normalise for area()
                 if (signed_area(pts) > 0) != (j == 0):
                     pts.reverse()
                 rings.append(pts)
+        if rings:
+            validate_rings(rings)
         out.append(Feature(i + 1, feat.get("properties") or {}, rings, crs))
     return out

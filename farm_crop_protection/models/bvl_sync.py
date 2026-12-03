@@ -53,6 +53,25 @@ class FarmPppBvl(models.AbstractModel):
 
     # ------------------------------------------------------------------ sync
     @api.model
+    def _set_config_parameter(self, key, value):
+        """Set a parameter safely when two BVL syncs start at the same time.
+
+        ir.config_parameter.set_str() performs a read-then-create for missing
+        keys. Concurrent cron/manual syncs can both observe a missing key and
+        race on the unique key constraint. Isolate that insert in a savepoint;
+        if the other transaction won, update its row instead.
+        """
+        params = self.env["ir.config_parameter"].sudo()
+        try:
+            with self.env.cr.savepoint():
+                params.set_str(key, value)
+        except psycopg2.IntegrityError:
+            parameter = params.search([("key", "=", key)], limit=1)
+            if not parameter:
+                raise
+            parameter.write({"value": value})
+
+    @api.model
     def sync_all(self):
         """Cron / button: refresh every product the farm uses and the crop tree
         above every crop it grows."""
@@ -65,11 +84,11 @@ class FarmPppBvl(models.AbstractModel):
         self.sync_crop_tree(crops)
         stand = self._get("stand")
         if stand:
-            self.env["ir.config_parameter"].sudo().set_str(
+            self._set_config_parameter(
                 "farm_crop_protection.bvl_stand", (stand[0].get("datum") or stand[0].get("DATUM") or "")[:10])
-        params = self.env["ir.config_parameter"].sudo()
-        params.set_str("farm_crop_protection.last_sync", fields.Datetime.to_string(fields.Datetime.now()))
-        params.set_str("farm_crop_protection.last_sync_errors", "; ".join(errors))
+        self._set_config_parameter(
+            "farm_crop_protection.last_sync", fields.Datetime.to_string(fields.Datetime.now()))
+        self._set_config_parameter("farm_crop_protection.last_sync_errors", "; ".join(errors))
         _logger.info("BVL sync: %s products, %s crops, %s errors", len(kennrs), len(crops), len(errors))
         return True
 
