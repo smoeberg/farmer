@@ -1,0 +1,8 @@
+dataset,provider,status_rights_note,official_url
+Vegetable statistics 2025 XLSX,Statistikamt Nord,"Official aggregated data; report permits excerpt reproduction with attribution",https://www.statistik-nord.de/fileadmin/Dokumente/C_I_3_j_25_SH.xlsx
+Vegetable statistics 2025 PDF,Statistikamt Nord,"Primary source report C I 3 - j 25 SH; published 2026-04-28",https://www.statistik-nord.de/fileadmin/Dokumente/C_I_3_j_25_SH.pdf
+Nmin Nitratmessdienst 1/2026,Landwirtschaftskammer Schleswig-Holstein,"Actual measurements; redistribution/republication requires permission per source notice; not copied into repo",https://www.lksh.de/fileadmin/PDFs/Landwirtschaft/Duengung/Nitratmessdienst_1_2026_Versuchsdatenbank.pdf
+Nmin service landing page,Landwirtschaftskammer Schleswig-Holstein,"Official current service and 2027 expansion information",https://www.lksh.de/landwirtschaft/duengung/nitratmessdienst/page
+Feldblöcke / FLIK,Umweltportal Schleswig-Holstein,"Official LPIS reference geodata; WFS/WMS; Datenlizenz Deutschland Namensnennung 2.0",https://umweltportal.schleswig-holstein.de/trefferanzeige?docuuid=C6219AFC-EEC9-4835-92FA-C7C0BF2DED37&q=GAP&type=geodata
+Bodenkarte SH 1:50.000,Umweltportal Schleswig-Holstein / LfU SH,"Soil types and layers; WFS/WMS and shape ZIP; Datenlizenz Deutschland Namensnennung 2.0",https://umweltportal.schleswig-holstein.de/freitextsuche?f=&q=Bodenkarte&type=maps%3Bgeoservice
+BVL PSM-API,Bundesamt für Verbraucherschutz und Lebensmittelsicherheit,"Official pesticide approval API; getAll/getByID; monthly updates; review terms before snapshotting",https://psm-api.bvl.bund.de/
