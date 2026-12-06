@@ -13,7 +13,6 @@
     "external_dependencies": {"python": ["requests"]},
     "data": [
         "security/ir.access.csv",
-        "security/farm_company_rules.xml",
         "data/ppp_data.xml",
         "wizard/ppp_export_views.xml",
         "views/ppp_views.xml",
