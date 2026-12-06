@@ -18,7 +18,6 @@
     ],
     "data": [
         "security/ir.access.csv",
-        "security/farm_company_rules.xml",
         "data/farm_data.xml",
         "views/farm_views.xml",
         "views/farm_phase1_views.xml",
