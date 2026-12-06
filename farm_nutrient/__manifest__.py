@@ -12,7 +12,6 @@
     "depends": ["farm_core"],
     "data": [
         "security/ir.access.csv",
-        "security/farm_company_rules.xml",
         "data/duev_2020_rules.xml",
         "data/duev_2020_crop_values.xml",
         "data/organic_associations.xml",
