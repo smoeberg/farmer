@@ -26,3 +26,5 @@ access_farm_ppp_condition_reduction_user,farm.ppp.condition.reduction.user,farm.
 access_farm_ppp_condition_reduction_manager,farm.ppp.condition.reduction.manager,farm.ppp.condition.reduction,stock.group_stock_manager,crud,
 access_farm_ppp_use_partner_user,farm.ppp.use.partner.user,farm.ppp.use.partner,stock.group_stock_user,r,
 access_farm_ppp_use_partner_manager,farm.ppp.use.partner.manager,farm.ppp.use.partner,stock.group_stock_manager,crud,
+restrict_farm_ppp_application_company,Plant protection records: allowed companies,farm.ppp.application,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_ppp_check_company,Plant protection checks: allowed companies,farm.ppp.check,,crud,"[('measure_id.company_id', 'in', company_ids)]"
