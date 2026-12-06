@@ -12,11 +12,12 @@ class TestCompanyIsolation(FarmCase):
             "name": "Farm security test B",
             "currency_id": self.company.currency_id.id,
         })
-        warehouse_b = self.env["stock.warehouse"].create({
-            "name": "Farm security test B",
-            "code": "FSB",
-            "company_id": company_b.id,
-        })
+        # Installing stock creates the company's default warehouse. Reuse it
+        # rather than creating a duplicate with the same (name, company) key.
+        warehouse_b = self.env["stock.warehouse"].search(
+            [("company_id", "=", company_b.id)], limit=1
+        )
+        self.assertTrue(warehouse_b, "Company B must have its default warehouse")
         field_b = self.env["farm.field"].create({
             "name": "Company B field",
             "field_number": "B-001",
