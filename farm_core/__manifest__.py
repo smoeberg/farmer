@@ -20,18 +20,18 @@
         "security/ir.access.csv",
         "security/farm_company_rules.xml",
         "data/farm_data.xml",
-        "data/soil_lab_profile_data.xml",
         "views/farm_views.xml",
         "views/farm_phase1_views.xml",
         "report/field_passport_report.xml",
         "wizard/field_passport_views.xml",
         "wizard/soil_import_views.xml",
         "wizard/field_import_views.xml",
+        "data/soil_lab_profile_data.xml",
     ],
     "installable": True,
     "application": True,
     "assets": {
-        # before everything else, so the fallback exists when Odoo's modules read it
+        # before everything else, so the fallback exists when the modules read it
         "web.assets_backend": [("prepend", "farm_core/static/src/js/clipboard_fallback.js")],
     },
 }
