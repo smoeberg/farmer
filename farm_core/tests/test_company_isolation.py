@@ -65,6 +65,14 @@ class TestCompanyIsolation(FarmCase):
                 self.env.ref("stock.group_stock_user").id,
             ])],
         })
+        scoped = self.env["farm.field"].with_user(user).with_context(
+            allowed_company_ids=[self.company.id]
+        )
+        self.assertTrue(
+            scoped.search([("id", "=", self.field.id)]),
+            "The user must retain access to records in their own company",
+        )
+
         checks = (
             ("farm.field", field_b),
             ("farm.bed", bed_b),
