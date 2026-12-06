@@ -60,7 +60,7 @@ class TestCompanyIsolation(FarmCase):
             "login": "farm-company-a-security-test",
             "company_id": self.company.id,
             "company_ids": [(6, 0, [self.company.id])],
-            "groups_id": [(6, 0, [
+            "group_ids": [(6, 0, [
                 self.env.ref("base.group_user").id,
                 self.env.ref("stock.group_stock_user").id,
             ])],
