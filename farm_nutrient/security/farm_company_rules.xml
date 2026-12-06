@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_farm_nutrient_plan_company" model="ir.rule">
+        <field name="name">Nutrient plans: allowed companies</field>
+        <field name="model_id" ref="model_farm_nutrient_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_farm_nutrient_application_company" model="ir.rule">
+        <field name="name">Nutrient applications: allowed companies</field>
+        <field name="model_id" ref="model_farm_nutrient_application"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_farm_nutrient_check_company" model="ir.rule">
+        <field name="name">Nutrient checks: allowed companies</field>
+        <field name="model_id" ref="model_farm_nutrient_check"/>
+        <field name="domain_force">[('measure_id.company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_farm_nutrient_annual_company" model="ir.rule">
+        <field name="name">Annual nutrient summaries: allowed companies</field>
+        <field name="model_id" ref="model_farm_nutrient_annual"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_farm_nutrient_annual_line_company" model="ir.rule">
+        <field name="name">Annual nutrient summary lines: allowed companies</field>
+        <field name="model_id" ref="model_farm_nutrient_annual_line"/>
+        <field name="domain_force">[('annual_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
