@@ -22,3 +22,8 @@ access_farm_nmin_reference_user,farm.nmin.reference.user,farm.nmin.reference,sto
 access_farm_nmin_reference_manager,farm.nmin.reference.manager,farm.nmin.reference,stock.group_stock_manager,crud,
 access_farm_fertilizer_analysis_user,farm.fertilizer.analysis.user,farm.fertilizer.analysis,stock.group_stock_user,cru,
 access_farm_fertilizer_analysis_manager,farm.fertilizer.analysis.manager,farm.fertilizer.analysis,stock.group_stock_manager,crud,
+restrict_farm_nutrient_plan_company,Nutrient plans: allowed companies,farm.nutrient.plan,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_nutrient_application_company,Nutrient applications: allowed companies,farm.nutrient.application,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_nutrient_check_company,Nutrient checks: allowed companies,farm.nutrient.check,,crud,"[('measure_id.company_id', 'in', company_ids)]"
+restrict_farm_nutrient_annual_company,Annual nutrient summaries: allowed companies,farm.nutrient.annual,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_nutrient_annual_line_company,Annual nutrient summary lines: allowed companies,farm.nutrient.annual.line,,crud,"[('annual_id.company_id', 'in', company_ids)]"

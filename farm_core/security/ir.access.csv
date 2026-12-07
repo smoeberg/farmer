@@ -32,3 +32,14 @@ access_farm_soil_import_user,farm.soil.import.user,farm.soil.import,stock.group_
 access_farm_soil_import_line_user,farm.soil.import.line.user,farm.soil.import.line,stock.group_stock_user,crud,
 access_farm_field_import_user,farm.field.import.user,farm.field.import,stock.group_stock_manager,crud,
 access_farm_field_import_line_user,farm.field.import.line.user,farm.field.import.line,stock.group_stock_manager,crud,
+restrict_farm_field_company,Farm fields: allowed companies,farm.field,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_bed_company,Farm beds: allowed companies,farm.bed,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_crop_cycle_company,Crop cycles: allowed companies,farm.crop.cycle,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_measure_company,Farm measures: allowed companies,farm.measure,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_measure_line_company,Measure lines: allowed companies,farm.measure.line,,crud,"[('measure_id.company_id', 'in', company_ids)]"
+restrict_farm_measure_input_company,Measure inputs: allowed companies,farm.measure.input,,crud,"[('measure_id.company_id', 'in', company_ids)]"
+restrict_farm_measure_employee_line_company,Measure employee lines: allowed companies,farm.measure.employee.line,,crud,"[('measure_id.company_id', 'in', company_ids)]"
+restrict_farm_measure_equipment_line_company,Measure equipment lines: allowed companies,farm.measure.equipment.line,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_harvest_company,Harvests: allowed companies,farm.harvest,,crud,"[('company_id', 'in', company_ids)]"
+restrict_farm_soil_sample_company,Soil samples: allowed companies,farm.soil.sample,,crud,"[('field_id.company_id', 'in', company_ids)]"
+restrict_farm_soil_sample_result_company,Soil sample results: allowed companies,farm.soil.sample.result,,crud,"[('sample_id.field_id.company_id', 'in', company_ids)]"

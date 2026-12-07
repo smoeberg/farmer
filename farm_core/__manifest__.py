@@ -30,7 +30,7 @@
     "installable": True,
     "application": True,
     "assets": {
-        # before everything else, so the fallback exists when Odoo's modules read it
+        # before everything else, so the fallback exists when the modules read it
         "web.assets_backend": [("prepend", "farm_core/static/src/js/clipboard_fallback.js")],
     },
 }
